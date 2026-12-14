@@ -1,5 +1,5 @@
 // "Amenities" disclosure: one aria-pressed switch per visit field that at least one loaded place has confirmed.
-// Secondary control, opened from the Amenities chip at the end of the theme row.
+// Opened from the Amenities button beside the town picker; on phones it is a section inside the Filters card (`inline`).
 import { useMemo } from 'react'
 import { useAppStore } from '../../store/useAppStore'
 import { AMENITY_LABEL, AMENITY_NOTE, availableAmenities } from './amenities'
@@ -9,7 +9,7 @@ const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
 
 export const AMENITY_PANEL_ID = 'amenity-filters'
 
-export function AmenityFilters() {
+export function AmenityFilters({ inline = false }: { inline?: boolean }) {
   const { places } = usePlaces()
   const selected = useAppStore((s) => s.amenityFilters)
   const toggleAmenity = useAppStore((s) => s.toggleAmenity)
@@ -17,11 +17,11 @@ export function AmenityFilters() {
   const options = useMemo(() => availableAmenities(places), [places])
 
   return (
-    <div id={AMENITY_PANEL_ID} className="mt-2 max-h-[40vh] overflow-y-auto rounded-card border border-line bg-white p-3 text-ink md:max-h-none">
+    <div id={AMENITY_PANEL_ID} className={`text-ink ${inline ? 'pb-1' : 'max-h-[40vh] overflow-y-auto rounded-card border border-line bg-white p-3 md:max-h-none'}`}>
       {options.length === 0 ? (
         <p className="text-sm text-ink-muted">No confirmed amenity information is available yet.</p>
       ) : (
-        <ul className="flex flex-wrap gap-2" aria-label="Filter by amenity">
+        <ul className="flex flex-wrap gap-2 md:gap-1.5" aria-label="Filter by amenity">
           {options.map(({ key, count }) => {
             const on = selected.includes(key)
             return (
@@ -30,7 +30,7 @@ export function AmenityFilters() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggleAmenity(key)}
-                  className={`inline-flex min-h-11 min-w-11 items-center gap-2 rounded-control border px-3 text-sm font-medium ${focusRing} ${
+                  className={`inline-flex min-h-11 min-w-11 items-center gap-2 rounded-control border px-3 text-sm font-medium md:min-h-8 md:rounded-lg md:px-2.5 md:text-[13px] md:pointer-coarse:min-h-11 ${focusRing} ${
                     on ? 'border-forest bg-forest-tint text-ink' : 'border-line bg-white text-ink-muted hover:bg-ground'
                   }`}
                 >
@@ -62,7 +62,7 @@ export function AmenityFilters() {
         <button
           type="button"
           onClick={clearAmenities}
-          className={`mt-2 inline-flex min-h-11 items-center rounded-control px-3 text-sm font-semibold text-link hover:bg-subtle ${focusRing}`}
+          className={`mt-2 inline-flex min-h-11 items-center rounded-control px-3 text-sm md:min-h-8 md:px-2 md:text-[13px] md:pointer-coarse:min-h-11 font-semibold text-link hover:bg-subtle ${focusRing}`}
         >
           Clear
         </button>

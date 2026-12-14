@@ -1,3 +1,4 @@
+// Rules of the nested category filter: which layers show, category switches, counts, Reset and URL limits.
 import { beforeEach, describe, expect, it } from 'vitest'
 import {
   LAYER_IDS,
@@ -5,13 +6,11 @@ import {
   canOpenTheme,
   categoriesWithData,
   countByCategory,
-  isThemeChanged,
+  isFilterChanged,
   parseLayers,
   resolveLayers,
   setThemeLayer,
-  setWholeTheme,
   shownLayers,
-  themeState,
   type LayerOverrides,
 } from '../src/features/themes/layerSelection'
 import { CATEGORY_THEME } from '../src/features/themes/themes'
@@ -54,26 +53,6 @@ describe('shownLayers and canOpenTheme', () => {
     expect(canOpenTheme('water', DATA)).toBe(false)
     expect(canOpenTheme('history', DATA)).toBe(false)
     expect(canOpenTheme(PT, ['park'])).toBe(true)
-  })
-})
-
-describe('themeState', () => {
-  it('is off for an inactive theme', () => {
-    expect(themeState('water', [], {}, DATA)).toBe('off')
-  })
-  it('reads on when all categories with data are on, art being ignored', () => {
-    expect(themeState('water', ALL, {}, DATA)).toBe('on')
-    expect(themeState(AC, ALL, { 'fire-station': true }, DATA)).toBe('on')
-  })
-  it('reads some for default Art & community because fire stations start off', () => {
-    expect(themeState(AC, ALL, {}, DATA)).toBe('some')
-  })
-  it('reads off when none is on', () => {
-    expect(themeState(AC, ALL, { community: false, library: false }, DATA)).toBe('off')
-  })
-  it('ignores geometry layers', () => {
-    expect(themeState(PT, ALL, {}, DATA)).toBe('on')
-    expect(themeState(PT, ALL, { 'park-outlines': false, 'proposed-trails': true }, DATA)).toBe('on')
   })
 })
 
@@ -137,47 +116,20 @@ describe('setThemeLayer', () => {
   })
 })
 
-describe('setWholeTheme', () => {
-  it('turns every category on and leaves proposed trails off', () => {
-    const r = setWholeTheme(ALL, { park: false }, PT, true)
-    expect(r.overrides).toEqual({})
-    expect(resolveLayers(r.themes, r.overrides)).not.toContain('proposed-trails')
+describe('isFilterChanged', () => {
+  it('is false when every theme is on and nothing overrides a default', () => {
+    expect(isFilterChanged(ALL, {})).toBe(false)
   })
-  it('keeps geometry switches as they are', () => {
-    const r = setWholeTheme(ALL, { 'proposed-trails': true, 'park-outlines': false, trail: false }, PT, true)
-    expect(r.overrides).toEqual({ 'proposed-trails': true, 'park-outlines': false })
+  it('is true when a theme is off', () => {
+    expect(isFilterChanged(ALL.filter((t) => t !== AC), {})).toBe(true)
+    expect(isFilterChanged([], {})).toBe(true)
   })
-  it('activates an inactive theme at the end and turns fire stations on', () => {
-    const themes = ALL.filter((t) => t !== AC)
-    const r = setWholeTheme(themes, {}, AC, true)
-    expect(r.themes.at(-1)).toBe(AC)
-    expect(themeState(AC, r.themes, r.overrides, DATA)).toBe('on')
+  it('is true when a layer differs from its default', () => {
+    expect(isFilterChanged(ALL, { 'fire-station': true })).toBe(true)
+    expect(isFilterChanged(ALL, { 'proposed-trails': true })).toBe(true)
   })
-  it('turning off removes the theme and clears its overrides only', () => {
-    const r = setWholeTheme(ALL, { 'fire-station': true, 'proposed-trails': true }, AC, false)
-    expect(r.themes).not.toContain(AC)
-    expect(r.overrides).toEqual({ 'proposed-trails': true })
-  })
-  it('does not mutate its inputs', () => {
-    const overrides: LayerOverrides = { trail: false }
-    setWholeTheme(ALL, overrides, PT, true)
-    setWholeTheme(ALL, overrides, PT, false)
-    expect(overrides).toEqual({ trail: false })
-    expect(ALL).toHaveLength(5)
-  })
-})
-
-describe('isThemeChanged', () => {
-  it('is false for inactive themes and untouched defaults', () => {
-    expect(isThemeChanged(AC, ALL, {}, DATA)).toBe(false)
-    expect(isThemeChanged(AC, [], { library: false }, DATA)).toBe(false)
-  })
-  it('is true when a shown layer differs from its default', () => {
-    expect(isThemeChanged(AC, ALL, { 'fire-station': true }, DATA)).toBe(true)
-    expect(isThemeChanged(PT, ALL, { 'proposed-trails': true }, DATA)).toBe(true)
-  })
-  it('ignores a differing layer that is not shown', () => {
-    expect(isThemeChanged(AC, ALL, { art: false }, DATA)).toBe(false)
+  it('ignores an override that equals the default', () => {
+    expect(isFilterChanged(ALL, { park: true, 'fire-station': false })).toBe(false)
   })
 })
 
@@ -190,7 +142,7 @@ describe('counts', () => {
 })
 
 describe('store actions fire subscribers once', () => {
-  beforeEach(() => useAppStore.setState({ activeThemes: [...ALL], layerOverrides: {} }))
+  beforeEach(() => useAppStore.setState({ activeThemes: [...ALL], layerOverrides: {}, town: null, amenityFilters: [] }))
   const calls = () => {
     let n = 0
     const off = useAppStore.subscribe(() => n++)
@@ -203,21 +155,22 @@ describe('store actions fire subscribers once', () => {
     expect(c.count()).toBe(1)
     expect(useAppStore.getState().layerOverrides).toEqual({ 'fire-station': true })
   })
-  it('switchWholeTheme, including activating a theme', () => {
-    useAppStore.setState({ activeThemes: ALL.filter((t) => t !== AC) })
+  it('resetFilters puts every theme and default back, and leaves town and amenities alone', () => {
+    useAppStore.setState({
+      activeThemes: ALL.filter((t) => t !== AC),
+      layerOverrides: { 'proposed-trails': true },
+      town: 'apex',
+      amenityFilters: ['restrooms'],
+    })
     const c = calls()
-    useAppStore.getState().switchWholeTheme(AC, true)
+    useAppStore.getState().resetFilters()
     c.off()
+    const s = useAppStore.getState()
     expect(c.count()).toBe(1)
-    expect(useAppStore.getState().activeThemes).toContain(AC)
-  })
-  it('resetThemeLayers', () => {
-    useAppStore.setState({ layerOverrides: { 'fire-station': true, 'proposed-trails': true } })
-    const c = calls()
-    useAppStore.getState().resetThemeLayers(AC)
-    c.off()
-    expect(c.count()).toBe(1)
-    expect(useAppStore.getState().layerOverrides).toEqual({ 'proposed-trails': true })
+    expect(s.activeThemes).toEqual(ALL)
+    expect(s.layerOverrides).toEqual({})
+    expect(s.town).toBe('apex')
+    expect(s.amenityFilters).toEqual(['restrooms'])
   })
 })
 

@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useAppStore } from '../../store/useAppStore'
 import { useIsDesktop } from '../../lib/useIsDesktop'
-import { DESKTOP_PANEL_WIDTH } from '../../lib/layout'
+import { DESKTOP_PANEL_WIDTH, PHONE_BAR_BOTTOM_PX } from '../../lib/layout'
 import { useFilteredPlaces } from '../places/useFilteredPlaces'
 import { usePlaces } from '../places/usePlaces'
 import { THEMES } from '../themes/themes'
@@ -140,16 +140,16 @@ export function MapNotes() {
       </Card>
     ) : null
 
-  // Desktop: the visible map starts 16px right of the side panel (or of the map edge when it is collapsed). Mobile: below the search bar, town picker and chips (~170px), plus a 14px gap.
-  const position = isDesktop ? 'right-4 top-4' : 'inset-x-4 top-[184px]'
-  const desktopOffset = isDesktop ? { left: panelCollapsed ? 16 : DESKTOP_PANEL_WIDTH + 16 } : undefined
+  // Desktop: the visible map starts 16px right of the side panel (or of the map edge when it is collapsed). Mobile: below the search box and the town and Filters line (PHONE_BAR_BOTTOM_PX), plus a 14px gap.
+  const position = isDesktop ? 'right-4 top-4' : 'inset-x-4'
+  const offset = isDesktop ? { left: panelCollapsed ? 16 : DESKTOP_PANEL_WIDTH + 16 } : { top: PHONE_BAR_BOTTOM_PX + 14 }
 
   return (
     <div
       role="status"
       aria-live="polite"
       className={`pointer-events-none absolute z-10 flex flex-col items-center gap-2 ${position}`}
-      style={desktopOffset}
+      style={offset}
     >
       {mapNote}
       {catalogNote}

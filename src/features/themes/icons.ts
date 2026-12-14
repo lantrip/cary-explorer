@@ -23,7 +23,7 @@ export const ICON_SVG_ATTRS = {
   strokeLinejoin: 'round',
 } as const
 
-/** Icon pixel sizes. sm: inside buttons, chips, rows, inline text; md: map controls and card header actions. */
+/** Icon pixel sizes. sm: inside buttons, rows, inline text; md: map controls and card header actions. */
 export const ICON_SIZE = { sm: 16, md: 20 } as const
 
 /** Round category badge diameters in pixels. */

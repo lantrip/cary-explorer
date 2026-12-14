@@ -41,7 +41,7 @@ export function PlaceCard({ place, onClose }: PlaceCardProps) {
   const officialLinkLabel = isEbird ? 'eBird page' : 'Website'
   const showOfficialLink = Boolean(place.url) && publicUrl(place.url)
   const location = [place.municipality, place.county].filter(Boolean).join(', ')
-  // Hide the category label when it repeats the theme chip (e.g. "History" / "History").
+  // Hide the category label when it repeats the theme name (e.g. "History" / "History").
   const categoryName = categoryLabel[place.category]
   const showCategory = categoryName.toLowerCase() !== theme.label.toLowerCase()
   const meta = [showCategory ? categoryName : null, location].filter(Boolean).join(' · ')

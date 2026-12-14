@@ -6,7 +6,7 @@ export interface Theme {
   id: ThemeId
   label: string
   color: string
-  /** Pale tint of the theme colour, for chips and backgrounds. */
+  /** Pale tint of the theme colour, for switches and backgrounds. */
   tint: string
 }
 
