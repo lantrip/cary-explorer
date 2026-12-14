@@ -411,6 +411,14 @@ Sources by field: Wake parks layer for `wake-park-*` places (flags, ADDRESS plus
 
 **Applies to:** `src/features/themes/ThemeList.tsx`, `ThemeFilter.tsx`, `filterText.ts`, `layerSelection.ts`, `src/features/places/PhoneFilters.tsx`, `src/store/useAppStore.ts`, `src/lib/urlState.ts`, #128.
 
+## 39. Compact side panel on desktop
+
+**Context:** After the filter became compact (decision 38), the cards and list below it looked too big beside it.
+
+**Decision:** From the `md` width up, the whole panel uses one small set of sizes: place name 20 px, card titles 15 px, text and names 13 px, details 12 px, section labels and source lines 11 px (the smallest allowed). Buttons are 32 px high and list rows 46 px. The shared sizes are constants in `src/lib/styles.ts`. Phones keep their larger sizes, and a touch screen at desktop width gets 44 px buttons (`md:pointer-coarse:`). On the place card, Save place, Website and Copy link come right after the description at every width, so nobody has to scroll past the visit details to reach them.
+
+**Applies to:** `src/lib/styles.ts`, `src/features/places/`, `src/features/collections/`, `src/features/favorites/`, `NearMeBar.tsx`, `CreditsButton.tsx`.
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.

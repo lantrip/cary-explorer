@@ -10,7 +10,7 @@ import { emptyLayersText } from '../themes/layerSelection'
 import { emptyAmenitiesText } from './amenities'
 import { THEMES, categoryLabel, getTheme } from '../themes/themes'
 import { CoverageLabel } from '../towns/CoverageLabel'
-import { ACTION_BUTTON, EMPTY_CARD } from '../../lib/styles'
+import { ACTION_BUTTON, EMPTY_CARD, PANEL_BODY, PANEL_TITLE, ROW_NAME } from '../../lib/styles'
 import { usePlaces } from './usePlaces'
 
 export function ListView() {
@@ -61,13 +61,13 @@ export function ListView() {
       <div className={`${EMPTY_CARD} space-y-3`}>
         {noThemes ? (
           <>
-            <p className="font-display text-xl font-semibold text-ink">Nothing to show yet</p>
-            <p className="text-sm leading-relaxed text-ink-muted">
+            <p className={`text-xl ${PANEL_TITLE}`}>Nothing to show yet</p>
+            <p className={`${PANEL_BODY} text-ink-muted`}>
               Turn on a theme to see places on the map and in the list.
             </p>
           </>
         ) : (
-          <p className="text-sm leading-relaxed text-ink-muted">{text}</p>
+          <p className={`${PANEL_BODY} text-ink-muted`}>{text}</p>
         )}
         {status === 'error' && (
           <button type="button" onClick={retry} className={ACTION_BUTTON}>
@@ -116,7 +116,7 @@ export function ListView() {
               }}
               data-place-id={place.id}
               aria-current={selected ? 'true' : undefined}
-              className={`grid min-h-16 w-full grid-cols-[28px_1fr_16px] items-center gap-3 border-b border-line px-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-link ${
+              className={`grid min-h-16 w-full grid-cols-[28px_1fr_16px] items-center gap-3 border-b border-line px-6 text-left md:min-h-[46px] md:gap-2.5 md:px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-link ${
                 selected
                   ? 'bg-forest-tint shadow-[inset_3px_0_0_0_var(--color-forest)]'
                   : 'bg-white hover:bg-ground'
@@ -128,12 +128,12 @@ export function ListView() {
                 size="sm"
               />
               <span className="min-w-0">
-                <span className="block truncate text-[15px] font-medium text-ink">{place.name}</span>
-                <span className="block truncate text-[13px] text-ink-muted">
+                <span className={`block truncate ${ROW_NAME}`}>{place.name}</span>
+                <span className="block truncate text-[13px] text-ink-muted md:text-xs md:leading-[15px]">
                   {categoryLabel[place.category]} · {place.municipality}
                 </span>
                 {coords && meters !== null && (
-                  <span className="block truncate text-[13px] text-ink-muted">{formatStraightLine(meters)}</span>
+                  <span className="block truncate text-[13px] text-ink-muted md:text-xs md:leading-[15px]">{formatStraightLine(meters)}</span>
                 )}
                 <CoverageLabel coverage={place.coverage} className="mt-0.5" />
               </span>
@@ -146,7 +146,7 @@ export function ListView() {
                 strokeWidth={2}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className={`h-4 w-4 shrink-0 ${selected ? 'text-forest' : 'text-ink-muted'}`}
+                className={`h-4 w-4 shrink-0 md:h-3.5 md:w-3.5 ${selected ? 'text-forest' : 'text-ink-muted'}`}
               >
                 <path d="M9 6l6 6-6 6" />
               </svg>

@@ -1,4 +1,5 @@
 // "Near me" toggle and its status message for the list header. Location is requested only when pressed.
+import { COMPACT_CONTROL, PANEL_META } from '../../lib/styles'
 import { WatershedLine } from '../watersheds/WatershedLine'
 import { NEAR_ME_UNAVAILABLE_TEXT, useLocationStore } from './locationStore'
 
@@ -12,12 +13,12 @@ export function NearMeBar() {
   const failed = status === 'denied' || status === 'unavailable' || status === 'error'
 
   return (
-    <div className="space-y-2 border-b border-line px-6 py-3">
+    <div className="space-y-2 border-b border-line px-6 py-3 md:px-0 md:pt-0 md:pb-2.5">
       <button
         type="button"
         aria-pressed={on}
         onClick={() => (on || requesting ? stop() : request())}
-        className={`inline-flex min-h-11 items-center gap-2 rounded-control border border-forest px-4 text-sm font-semibold text-forest hover:bg-forest-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link ${
+        className={`inline-flex ${COMPACT_CONTROL} items-center gap-2 rounded-control border border-forest px-4 text-sm font-semibold text-forest md:rounded-lg md:px-2.5 md:text-[13px] hover:bg-forest-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link ${
           on ? 'bg-forest-tint' : 'bg-white'
         }`}
       >
@@ -32,7 +33,7 @@ export function NearMeBar() {
           strokeWidth={2}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="shrink-0"
+          className="shrink-0 md:h-3.5 md:w-3.5"
         >
           <circle cx="12" cy="12" r="3" />
           <circle cx="12" cy="12" r="8" />
@@ -40,7 +41,7 @@ export function NearMeBar() {
         </svg>
         Near me
       </button>
-      <div role="status" className="text-[13px] leading-snug text-ink-muted">
+      <div role="status" className={`${PANEL_META} text-ink-muted`}>
         {requesting
           ? 'Finding your location…'
           : failed

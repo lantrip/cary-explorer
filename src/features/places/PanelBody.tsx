@@ -1,5 +1,5 @@
 // Panel content shared by desktop and mobile: the place card, the list view, or a hint.
-import { EMPTY_CARD } from '../../lib/styles'
+import { EMPTY_CARD, PANEL_BODY, PANEL_META, PANEL_TITLE } from '../../lib/styles'
 import { useAppStore } from '../../store/useAppStore'
 import { CollectionsEntry, CollectionView } from '../collections/CollectionsPanel'
 import { useOpenCollection } from '../collections/collections'
@@ -16,7 +16,7 @@ function MissingPlaceNote() {
   const dismiss = useAppStore((s) => s.dismissMissingPlace)
   if (!missing) return null
   return (
-    <div role="status" className="mb-3 flex items-center justify-between gap-3 rounded-card border border-line bg-subtle p-3 text-sm text-ink">
+    <div role="status" className="mb-3 flex items-center justify-between gap-3 rounded-card border border-line bg-subtle p-3 text-sm text-ink md:mb-0 md:text-xs">
       <p>That place isn&apos;t in the current data.</p>
       <button
         type="button"
@@ -40,7 +40,7 @@ function TownGapNotes() {
   const gaps = emptyThemes(places, activeThemes, town)
   if (gaps.length === 0) return null
   return (
-    <div className="mb-3 space-y-1 text-[13px] leading-snug text-ink-muted">
+    <div className={`mb-3 space-y-1 text-ink-muted md:mb-0 ${PANEL_META}`}>
       {gaps.map((theme) => (
         <p key={theme}>{emptyThemeText(getTheme(theme).label, label)}</p>
       ))}
@@ -56,9 +56,10 @@ export function PanelBody() {
   const openCollection = useOpenCollection(collectionId)
 
   // The list view shows the list even when a place is selected (its row is highlighted); the card shows in map view.
+  // md+: the cards stack in one flex column with a 10px gap, so card margins are zeroed there (no overlap or doubling).
   if (view === 'list') {
     return (
-      <>
+      <div className="md:flex md:flex-col md:gap-2.5">
         <MissingPlaceNote />
         {openCollection ? (
           <CollectionView />
@@ -69,33 +70,33 @@ export function PanelBody() {
             <ListView />
           </>
         )}
-        <div className="mt-3">
+        <div className="mt-3 md:mt-0 md:empty:hidden">
           <TownGapNotes />
         </div>
-      </>
+      </div>
     )
   }
   if (selected) return <PlaceCard key={selected.id} place={selected} onClose={() => setSelectedPlaceId(null)} />
   if (openCollection) {
     return (
-      <>
+      <div className="md:flex md:flex-col md:gap-2.5">
         <MissingPlaceNote />
         <CollectionView />
-      </>
+      </div>
     )
   }
   return (
-    <>
+    <div className="md:flex md:flex-col md:gap-2.5">
       <MissingPlaceNote />
       <TownGapNotes />
       <div className={`${EMPTY_CARD} bg-white`}>
-      <p className="font-display text-xl font-semibold text-ink">Pick a place to start</p>
-      <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-        Tap a pin on the map, search by name, or switch to the list. Long-press the map to see which watershed a spot is in, or search by coordinates.
-      </p>
+        <p className={`text-xl ${PANEL_TITLE}`}>Pick a place to start</p>
+        <p className={`mt-1 text-ink-muted ${PANEL_BODY}`}>
+          Tap a pin on the map, search by name, or switch to the list. Long-press the map to see which watershed a spot is in, or search by coordinates.
+        </p>
       </div>
       <CollectionsEntry />
       <SavedPlaces />
-    </>
+    </div>
   )
 }
