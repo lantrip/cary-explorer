@@ -12,7 +12,7 @@ describe('taxonomy', () => {
 
   it('lists layers in order', () => {
     expect(LAYER_IDS).toEqual([
-      'park', 'trail', 'park-outlines', 'proposed-trails', 'history', 'wildlife', 'water', 'art', 'community', 'fire-station', 'library',
+      'park', 'trail', 'park-outlines', 'proposed-trails', 'history', 'wildlife', 'creek', 'watershed', 'art', 'community', 'fire-station', 'library',
     ])
   })
 
@@ -27,7 +27,8 @@ describe('taxonomy', () => {
       trail: 'parks-trails',
       history: 'history',
       wildlife: 'birds-wildlife',
-      water: 'water',
+      creek: 'water',
+      watershed: 'water',
       art: 'art-community',
       community: 'art-community',
       'fire-station': 'art-community',
@@ -44,7 +45,8 @@ describe('taxonomy', () => {
       'proposed-trails': 'Proposed trails',
       history: 'History',
       wildlife: 'Wildlife',
-      water: 'Water',
+      creek: 'Creeks',
+      watershed: 'Watersheds',
       art: 'Art',
       community: 'Community',
       'fire-station': 'Community services',
@@ -58,7 +60,8 @@ describe('taxonomy', () => {
       trail: 'Trail',
       history: 'History',
       wildlife: 'Wildlife',
-      water: 'Water',
+      creek: 'Creek',
+      watershed: 'Watershed',
       art: 'Art',
       community: 'Community',
       'fire-station': 'Fire station',
@@ -71,7 +74,7 @@ describe('taxonomy', () => {
       'parks-trails': ['park', 'trail', 'park-outlines'],
       history: ['history'],
       'birds-wildlife': ['wildlife'],
-      water: ['water'],
+      water: ['creek', 'watershed'],
       'art-community': ['art', 'community', 'library'],
     })
   })

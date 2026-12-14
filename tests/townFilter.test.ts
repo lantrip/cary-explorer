@@ -17,7 +17,7 @@ import {
 } from '../src/features/towns/coverage'
 import type { CategoryId, ThemeId } from '../src/types/place'
 
-const CAT_THEME: Record<string, ThemeId> = { park: 'parks-trails', trail: 'parks-trails', history: 'history', water: 'water', art: 'art-community', community: 'art-community' }
+const CAT_THEME: Record<string, ThemeId> = { park: 'parks-trails', trail: 'parks-trails', history: 'history', creek: 'water', watershed: 'water', art: 'art-community', community: 'art-community' }
 const p = (municipality: string, theme: ThemeId, category: CategoryId = 'park') => ({ municipality, theme, category })
 const c = (municipality: string, category: CategoryId) => p(municipality, CAT_THEME[category], category)
 const ALL: ThemeId[] = ['parks-trails', 'history', 'birds-wildlife', 'water', 'art-community']
@@ -32,7 +32,7 @@ describe('towns', () => {
     expect(isTownSlug(null)).toBe(false)
   })
   it('derives status from the places a town has', () => {
-    const places = [c('Apex', 'park'), c('Apex', 'trail'), c('Apex', 'water'), c('Zebulon', 'park')]
+    const places = [c('Apex', 'park'), c('Apex', 'trail'), c('Apex', 'creek'), c('Zebulon', 'park')]
     const apex = coverageFor(places, 'apex')
     expect(apex?.themes).toEqual({ 'parks-trails': 'data', history: 'gap', 'birds-wildlife': 'gap', water: 'data', 'art-community': 'gap' })
     expect(apex?.trails).toBe('data')
@@ -62,13 +62,13 @@ describe('towns', () => {
 })
 
 describe('filtering', () => {
-  const places = [p('Cary', 'water', 'water'), p('Apex', 'water', 'water'), p('Apex', 'history', 'history'), p('Zebulon', 'water', 'water')]
+  const places = [p('Cary', 'water', 'creek'), p('Apex', 'water', 'creek'), p('Apex', 'history', 'history'), p('Zebulon', 'water', 'creek')]
   it('filters by theme and town', () => {
     expect(filterPlaces(places, ALL, null)).toHaveLength(4)
     expect(filterPlaces(places, ALL, 'apex')).toHaveLength(2)
-    expect(filterPlaces(places, ['water'], 'apex')).toEqual([p('Apex', 'water', 'water')])
+    expect(filterPlaces(places, ['water'], 'apex')).toEqual([p('Apex', 'water', 'creek')])
     expect(filterPlaces(places, ALL, 'unknown')).toHaveLength(4)
-    expect(placesInTown(places, 'cary')).toEqual([p('Cary', 'water', 'water')])
+    expect(placesInTown(places, 'cary')).toEqual([p('Cary', 'water', 'creek')])
   })
   it('reports every active theme with no places in the town', () => {
     expect(emptyThemes(places, ALL, null)).toEqual([])

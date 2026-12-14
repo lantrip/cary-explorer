@@ -70,6 +70,32 @@ describe('parseIntent: category in town', () => {
       expect(parseIntent(`parks in ${t}`, ctx)).toMatchObject({ townSlug: 'unincorporated-wake' })
     }
   })
+  it('maps creek and stream words to creeks, and watershed words to watersheds', () => {
+    for (const w of ['creeks', 'creek', 'Streams', 'stream']) {
+      expect(parseIntent(`${w} in Cary`, ctx)).toEqual({ kind: 'category-in-town', categoryIds: ['creek'], townSlug: 'cary' })
+    }
+    for (const w of ['watersheds', 'watershed']) {
+      expect(parseIntent(`${w} in Apex`, ctx)).toEqual({ kind: 'category-in-town', categoryIds: ['watershed'], townSlug: 'apex' })
+    }
+  })
+  it('maps "water" to both creeks and watersheds, in that order', () => {
+    expect(parseIntent('water in Cary', ctx)).toEqual({
+      kind: 'category-in-town',
+      categoryIds: ['creek', 'watershed'],
+      townSlug: 'cary',
+    })
+    expect(parseIntent('parks and water in Cary', ctx)).toEqual({
+      kind: 'category-in-town',
+      categoryIds: ['park', 'creek', 'watershed'],
+      townSlug: 'cary',
+    })
+    expect(parseIntent('watersheds and water in Cary', ctx)).toMatchObject({ categoryIds: ['watershed', 'creek'] })
+  })
+  it('returns null for "water" when either of its categories is not allowed', () => {
+    expect(parseIntent('water in Cary', { ...ctx, categories: ['creek'] })).toBeNull()
+    expect(parseIntent('water in Cary', { ...ctx, categories: ['watershed'] })).toBeNull()
+    expect(parseIntent('water in Cary', { ...ctx, categories: ['creek', 'watershed'] })).not.toBeNull()
+  })
   it('accepts several categories and a leading verb', () => {
     expect(parseIntent('show me parks and trails in Cary', ctx)).toEqual({
       kind: 'category-in-town',
@@ -91,6 +117,22 @@ describe('parseIntent: category in town', () => {
   })
   it('returns null for plain names and other text', () => {
     for (const t of ['', 'Bond Park', 'in Apex', 'parks Apex']) expect(parseIntent(t, ctx)).toBeNull()
+  })
+  it('keeps "my watershed" ahead of the watershed word', () => {
+    for (const t of ['which watershed am I in', 'Which watershed am I in?', 'what watershed am i in', 'What watershed is this point in']) {
+      expect(parseIntent(t, ctx)).toEqual({ kind: 'my-watershed' })
+    }
+  })
+  it('leaves place names with creek or watershed in them to plain name search', () => {
+    for (const t of ['Crabtree Creek', 'Upper Crabtree Creek watershed', 'Walnut Creek Trail', 'Black Creek Greenway']) {
+      expect(parseIntent(t, ctx), t).toBeNull()
+    }
+  })
+})
+
+describe('parseIntent: built-in object names', () => {
+  it('are plain searches, not categories, and do not throw', () => {
+    for (const text of ['constructor', 'toString', '__proto__', 'constructor in Cary']) expect(parseIntent(text, ctx)).toBeNull()
   })
 })
 
@@ -127,6 +169,18 @@ describe('parseIntent: category near place', () => {
   it('returns null for an unknown category', () => {
     expect(parseIntent('playgrounds near Bond Park', ctx)).toBeNull()
   })
+  it('accepts creek words near a known place', () => {
+    expect(parseIntent('creeks near Walnut Creek Trail', ctx)).toEqual({
+      kind: 'category-near-place',
+      categoryIds: ['creek'],
+      placeId: 'wc',
+    })
+    expect(parseIntent('water near Walnut Creek Trail', ctx)).toEqual({
+      kind: 'category-near-place',
+      categoryIds: ['creek', 'watershed'],
+      placeId: 'wc',
+    })
+  })
 })
 
 describe('intentLabel', () => {
@@ -136,6 +190,15 @@ describe('intentLabel', () => {
       'Trails near Walnut Creek Trail',
     )
     expect(intentLabel({ kind: 'category-near-place', categoryIds: ['trail'], placeId: 'gone' }, TOWNS, byId)).toBeNull()
+  })
+  it('names creeks and watersheds in the same plain way', () => {
+    expect(intentLabel({ kind: 'category-in-town', categoryIds: ['creek'], townSlug: 'cary' }, TOWNS, byId)).toBe('Show creeks in Cary')
+    expect(intentLabel({ kind: 'category-in-town', categoryIds: ['creek', 'watershed'], townSlug: 'cary' }, TOWNS, byId)).toBe(
+      'Show creeks and watersheds in Cary',
+    )
+    expect(intentLabel({ kind: 'category-near-place', categoryIds: ['creek'], placeId: 'wc' }, TOWNS, byId)).toBe(
+      'Creeks near Walnut Creek Trail',
+    )
   })
 })
 
@@ -199,6 +262,34 @@ describe('planCategoryInTown', () => {
     const plan = planCategoryInTown(townIntent(['park'], 'apex'), all, {})
     expect(plan.layerChanges).toEqual([{ id: 'trail', on: false }])
   })
+  it('"creeks in Cary" shows creeks and switches watersheds off', () => {
+    const plan = planCategoryInTown(townIntent(['creek'], 'cary'), all, {})
+    expect(plan.themes).toEqual(['water'])
+    expect(plan.layerChanges).toEqual([{ id: 'watershed', on: false }])
+    expect(visible(plan, all, {})).toEqual(['creek'])
+  })
+  it('"streams in Cary" behaves like creeks', () => {
+    const intent = parseIntent('streams in Cary', ctx) as TownIntent
+    expect(visible(planCategoryInTown(intent, all, {}), all, {})).toEqual(['creek'])
+  })
+  it('"watersheds in Apex" shows watersheds and switches creeks off', () => {
+    const plan = planCategoryInTown(townIntent(['watershed'], 'apex'), all, {})
+    expect(plan.town).toBe('apex')
+    expect(plan.layerChanges).toEqual([{ id: 'creek', on: false }])
+    expect(visible(plan, all, {})).toEqual(['watershed'])
+  })
+  it('"water in Cary" shows both creeks and watersheds', () => {
+    const intent = parseIntent('water in Cary', ctx) as TownIntent
+    const plan = planCategoryInTown(intent, all, {})
+    expect(plan.themes).toEqual(['water'])
+    expect(visible(plan, all, {})).toEqual(['creek', 'watershed'])
+  })
+  it('"creeks in Cary" switches watersheds off even when an old link turned both on', () => {
+    // layers=water from an old link sets both creek and watershed on; a creeks query must still turn watersheds off.
+    const overrides: LayerOverrides = { creek: true, watershed: true }
+    const plan = planCategoryInTown(townIntent(['creek'], 'cary'), all, overrides)
+    expect(visible(plan, all, overrides)).toEqual(['creek'])
+  })
 })
 
 describe('nearbyOfCategory', () => {
@@ -220,7 +311,7 @@ describe('nearbyOfCategory', () => {
     expect(out[1].label).toBe('Closest place: About 0.9 mi away (straight line)')
   })
   it('is empty when nothing of that category is linked', () => {
-    expect(nearbyOfCategory('bond', ['water'], index, byId)).toEqual([])
+    expect(nearbyOfCategory('bond', ['creek', 'watershed'], index, byId)).toEqual([])
     expect(noneLinkedText(['trail'], 'Bond Park')).toBe('No trails are linked to Bond Park in our data.')
   })
   it('lists same-named places once, keeping the first in sort order', () => {

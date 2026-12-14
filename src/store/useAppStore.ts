@@ -5,6 +5,7 @@ import { normalizeAmenities } from '../features/places/amenities'
 import { THEMES } from '../features/themes/themes'
 import {
   normalizeOverrides,
+  closeEmptyThemes,
   reconcileOverrides,
   setThemeLayer,
   showAllOverrides,
@@ -138,9 +139,11 @@ export const useAppStore = create<AppState>()((set) => ({
   applyUrlState: (a) =>
     set((s) => {
       const view = a.view ?? 'map'
+      // A link that switches off every category of a theme (old `layers=-water`) opens with that theme off.
+      const { themes, overrides } = closeEmptyThemes(a.themes ?? THEMES.map((t) => t.id), a.layers ?? {})
       return {
-        activeThemes: a.themes ?? THEMES.map((t) => t.id),
-        layerOverrides: normalizeOverrides(a.themes ?? THEMES.map((t) => t.id), a.layers ?? {}),
+        activeThemes: themes,
+        layerOverrides: overrides,
         amenityFilters: normalizeAmenities(a.amenities ?? []),
         searchQuery: a.searchQuery ?? '',
         town: a.town ?? null,

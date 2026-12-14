@@ -111,7 +111,7 @@ export function isGeometryShown(
   selection: readonly LayerId[],
   theme?: ThemeId,
 ): boolean {
-  // Watershed areas follow the Water theme's own category switch (already applied to the places), not park outlines.
+  // Watershed areas follow the Water theme's watershed switch (already applied to the places), not park outlines.
   if (kind === 'area') return theme === 'water' || selection.includes('park-outlines')
   return status === 'proposed' ? selection.includes('proposed-trails') : true
 }
@@ -146,6 +146,9 @@ export function serializeLayers(themes: readonly ThemeId[], overrides: LayerOver
     .join(',')
 }
 
+/** Ids from old shared links that now name several layers: `water` was one category, now creek + watershed. */
+const LEGACY_LAYER_ALIASES: Readonly<Record<string, readonly LayerId[]>> = { water: ['creek', 'watershed'] }
+
 /** Reads a `layers=` value. Unknown ids are dropped; if an id appears twice the last wins. Never throws. */
 export function parseLayers(raw: string): LayerOverrides {
   const out: LayerOverrides = {}
@@ -154,8 +157,20 @@ export function parseLayers(raw: string): LayerOverrides {
     const off = part.startsWith('-')
     const id = off ? part.slice(1) : part
     if (isLayerId(id)) out[id] = !off
+    // hasOwn: text from a URL must not reach built-in names such as "constructor".
+    else if (Object.hasOwn(LEGACY_LAYER_ALIASES, id)) for (const alias of LEGACY_LAYER_ALIASES[id]) out[alias] = !off
   }
   return out
+}
+
+/** Active themes whose categories are all switched off by the overrides are closed (and their overrides dropped), so no active theme shows nothing. */
+export function closeEmptyThemes(themes: readonly ThemeId[], overrides: LayerOverrides): Selection {
+  let open = [...themes]
+  for (const theme of themes) {
+    const cats = layersOfTheme(theme).filter((id) => !isGeometryLayer(id))
+    if (cats.length > 0 && cats.every((id) => overrides[id] === false)) open = open.filter((t) => t !== theme)
+  }
+  return { themes: open, overrides: normalizeOverrides(open, overrides) }
 }
 
 // --- Nested filter: a theme switch, and one switch per category inside it. ---

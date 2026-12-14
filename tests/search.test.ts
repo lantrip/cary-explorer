@@ -48,11 +48,11 @@ describe('regional discovery', () => {
     const search = createPlaceSearch([
       sample('park-1', 'Example Park'),
       sample('history-1', 'Example Homestead', { category: 'history' }),
-      sample('water-1', 'Example Lake', { category: 'water' }),
+      sample('creek-1', 'Example Lake', { category: 'creek' }),
     ])
     expect(search('', { themes: ['history'] }).map((p) => p.id)).toEqual(['history-1'])
     expect(search('', { themes: ['parks-trails', 'water'] }).map((p) => p.id)).toEqual([
-      'water-1',
+      'creek-1',
       'park-1',
     ])
   })

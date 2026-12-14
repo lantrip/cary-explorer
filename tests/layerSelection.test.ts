@@ -70,7 +70,7 @@ describe('applying a theme', () => {
   beforeEach(() => useAppStore.setState({ activeThemes: [...ALL], layerOverrides: {} }))
 
   it('resolves to the defaults of the active themes only', () => {
-    expect(resolveLayers(['water'], {})).toEqual(['water'])
+    expect(resolveLayers(['water'], {})).toEqual(['creek', 'watershed'])
     expect(resolveLayers(['parks-trails'], {})).toEqual(['park', 'trail', 'park-outlines'])
   })
   it('turning a theme on resets that theme to its defaults, leaving the others alone', () => {
@@ -107,11 +107,11 @@ describe('applying a theme', () => {
   it('applyUrlState normalises layers against the themes', () => {
     useAppStore.getState().applyUrlState({
       themes: ['water'],
-      layers: { 'proposed-trails': true, water: false },
+      layers: { 'proposed-trails': true, creek: false },
       selectedPlaceId: null,
       origin: 'user',
     })
-    expect(useAppStore.getState().layerOverrides).toEqual({ water: false })
+    expect(useAppStore.getState().layerOverrides).toEqual({ creek: false })
   })
 })
 
@@ -165,7 +165,7 @@ describe('empty-state naming', () => {
   })
   it('uses the singular and lists three or more', () => {
     expect(emptyLayersText(['trail'])).toBe('Trails is switched off.')
-    expect(layerNames(['park', 'trail', 'water'])).toBe('Parks, Trails and Water')
+    expect(layerNames(['park', 'trail', 'creek'])).toBe('Parks, Trails and Creeks')
     expect(emptyLayersText([])).toBeNull()
   })
   it('names nothing when no hidden place exists', () => {
@@ -197,7 +197,7 @@ describe('layers in the URL', () => {
     expect(parseLayers('x'.repeat(1000))).toEqual({})
   })
   it('drops layers of inactive themes when serialising and when applying', () => {
-    expect(serializeUrlState({ ...base, themes: ['water'], layers: { trail: false, water: false } })).toBe('?themes=water&layers=-water')
+    expect(serializeUrlState({ ...base, themes: ['water'], layers: { trail: false, creek: false, watershed: false } })).toBe('?themes=water&layers=-creek,-watershed')
     expect(normalizeOverrides(['water'], { trail: false })).toEqual({})
   })
   it('an old themes-only link falls back to the defaults', () => {
@@ -205,7 +205,7 @@ describe('layers in the URL', () => {
     expect(parsed.themes).toEqual(['parks-trails', 'water'])
     expect(parsed.layers).toBeUndefined()
     expect(serializeLayers(parsed.themes ?? [], parsed.layers ?? {})).toBe('')
-    expect(resolveLayers(parsed.themes ?? [], parsed.layers ?? {})).toEqual(['park', 'trail', 'park-outlines', 'water'])
+    expect(resolveLayers(parsed.themes ?? [], parsed.layers ?? {})).toEqual(['park', 'trail', 'park-outlines', 'creek', 'watershed'])
   })
   it('survives junk', () => {
     expect(() => parseUrlState('?layers=' + ','.repeat(10000))).not.toThrow()

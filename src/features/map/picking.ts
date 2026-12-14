@@ -19,5 +19,5 @@ export function isOnPlace(
   hits: readonly { kind: PickKind; placeId?: string }[],
   categoryOf: (placeId: string) => string | undefined,
 ): boolean {
-  return hits.some((h) => h.kind !== 'area' || h.placeId === undefined || categoryOf(h.placeId) !== 'water')
+  return hits.some((h) => h.kind !== 'area' || h.placeId === undefined || categoryOf(h.placeId) !== 'watershed')
 }

@@ -32,7 +32,7 @@ const place = (id: string, category: CategoryId): Place => ({
 })
 const ALL = [...ALL_THEME_IDS]
 // Every category except art has places, like the live catalog.
-const DATA: CategoryId[] = ['park', 'trail', 'history', 'wildlife', 'water', 'community', 'fire-station', 'library']
+const DATA: CategoryId[] = ['park', 'trail', 'history', 'wildlife', 'creek', 'watershed', 'community', 'fire-station', 'library']
 const AC: ThemeId = 'art-community'
 const PT: ThemeId = 'parks-trails'
 
@@ -45,12 +45,13 @@ describe('shownLayers and canOpenTheme', () => {
     expect(shownLayers(AC, null)).toEqual(['art', 'community', 'fire-station', 'library'])
   })
   it('returns nothing when no category has data, even for geometry', () => {
-    expect(shownLayers(PT, ['water'])).toEqual([])
+    expect(shownLayers(PT, ['creek', 'watershed'])).toEqual([])
     expect(shownLayers('history', [])).toEqual([])
   })
   it('opens only with two or more entries', () => {
     expect(canOpenTheme(AC, DATA)).toBe(true)
-    expect(canOpenTheme('water', DATA)).toBe(false)
+    expect(canOpenTheme('water', DATA)).toBe(true)
+    expect(canOpenTheme('water', ['creek'])).toBe(false)
     expect(canOpenTheme('history', DATA)).toBe(false)
     expect(canOpenTheme(PT, ['park'])).toBe(true)
   })
