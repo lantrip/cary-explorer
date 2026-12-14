@@ -13,6 +13,7 @@ import {
   chooseFocusTarget,
 } from './focusReturn'
 import { FavoriteButton } from '../favorites/FavoriteButton'
+import { PANEL_META } from '../../lib/styles'
 import { distanceMeters, formatMilesShort } from '../location/distance'
 import { useLocationStore } from '../location/locationStore'
 import { CoverageLabel } from '../towns/CoverageLabel'
@@ -127,17 +128,24 @@ export function PlaceCard({ place, onClose }: PlaceCardProps) {
       aria-labelledby={`place-${place.id}-name`}
       className="overflow-hidden rounded-card border border-line bg-white shadow-sm"
     >
-      <div className="relative h-24" style={{ backgroundColor: theme.tint }}>
-        <div aria-hidden="true" className="flex h-full items-center justify-center">
-          <CategoryBadge category={place.category} color={theme.color} size="md" />
+      <div className="relative h-24 md:flex md:h-12 md:items-center md:justify-between md:pr-2.5 md:pl-4" style={{ backgroundColor: theme.tint }}>
+        <div className="flex h-full items-center justify-center md:justify-start md:gap-2">
+          <span aria-hidden="true" className="md:hidden">
+            <CategoryBadge category={place.category} color={theme.color} size="md" />
+          </span>
+          <span aria-hidden="true" className="hidden md:inline-flex">
+            <CategoryBadge category={place.category} color={theme.color} size={24} />
+          </span>
+          {/* At md the theme name sits in the band; the body pill is hidden there so it is read once. */}
+          <span className="hidden text-xs font-semibold text-ink md:inline">{theme.label}</span>
         </div>
         <button
           type="button"
           aria-label="Close"
           onClick={handleClose}
-          className="absolute top-2 right-2 inline-flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
+          className="absolute top-2 right-2 inline-flex h-11 w-11 items-center justify-center rounded-full md:static md:h-8 md:w-8 md:pointer-coarse:h-11 md:pointer-coarse:w-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
         >
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink shadow-sm">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white md:h-7 md:w-7 text-ink shadow-sm">
             <svg
               aria-hidden="true"
               focusable="false"
@@ -148,6 +156,7 @@ export function PlaceCard({ place, onClose }: PlaceCardProps) {
               stroke="currentColor"
               strokeWidth={2}
               strokeLinecap="round"
+              className="md:h-[13px] md:w-[13px]"
             >
               <path d="M6 6l12 12M18 6L6 18" />
             </svg>
@@ -155,10 +164,10 @@ export function PlaceCard({ place, onClose }: PlaceCardProps) {
         </button>
       </div>
 
-      <div className="space-y-5 p-5">
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2 text-[13px]">
-            <span className="inline-flex h-7 items-center gap-2 rounded-full px-3 font-semibold text-ink" style={{ backgroundColor: theme.tint }}>
+      <div className="space-y-5 p-5 md:space-y-3.5 md:p-4">
+        <div className="space-y-2 md:space-y-0.5">
+          <div className={`flex flex-wrap items-center gap-2 text-[13px] ${place.localOnly ? '' : 'md:hidden'}`}>
+            <span className="inline-flex h-7 items-center gap-2 rounded-full px-3 md:hidden font-semibold text-ink" style={{ backgroundColor: theme.tint }}>
               <span
                 aria-hidden="true"
                 className="h-2 w-2 shrink-0 rounded-full"
@@ -176,47 +185,67 @@ export function PlaceCard({ place, onClose }: PlaceCardProps) {
             id={`place-${place.id}-name`}
             ref={headingRef}
             tabIndex={-1}
-            className="font-display text-[26px] leading-tight font-semibold text-ink"
+            className="font-display text-[26px] leading-tight font-semibold text-ink md:text-xl md:leading-[26px]"
           >
             {place.name}
           </h2>
           {(meta || place.coverage === 'nearby' || place.coverage === 'outside') && (
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-snug text-ink-muted">
+            <p className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-muted ${PANEL_META}`}>
               {meta}
               <CoverageLabel coverage={place.coverage} />
             </p>
           )}
           {proposedPart && (
-            <p className="text-[13px] leading-snug text-ink-muted">Dashed sections are proposed and not built yet.</p>
+            <p className={`text-ink-muted ${PANEL_META}`}>Dashed sections are proposed and not built yet.</p>
           )}
         </div>
 
         {userCoords && (
-          <p className="text-[13px] leading-snug text-ink-muted">
+          <p className={`text-ink-muted ${PANEL_META}`}>
             About {formatMilesShort(distanceMeters(userCoords, place.centroid))} from you (straight-line)
           </p>
         )}
 
-        <p className="text-[15px] leading-relaxed text-ink-soft">
+        <p className="text-[15px] leading-relaxed text-ink-soft md:text-[13px] md:leading-[19px]">
           {place.description || 'A description has not been added yet.'}
         </p>
 
-        <ConnectedPlaces place={place} />
-
-        <VisitInfo place={place} sources={sources} />
-
-        <div className="space-y-2">
-          <FavoriteButton placeId={place.id} />
-          <div className={showOfficialLink ? 'grid grid-cols-2 gap-2' : undefined}>
-            {showOfficialLink && (
-              <a
-                href={place.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-control border border-line bg-white px-4 font-semibold text-forest hover:bg-forest-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
+        <div className="space-y-2 md:space-y-0">
+          {/* At md the three buttons share one row; md:contents lets the link and copy button join it. */}
+          <div className="space-y-2 md:flex md:gap-1.5 md:space-y-0">
+            <FavoriteButton placeId={place.id} />
+            <div className={showOfficialLink ? 'grid grid-cols-2 gap-2 md:contents' : 'md:contents'}>
+              {showOfficialLink && (
+                <a
+                  href={place.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-control border border-line bg-white px-4 font-semibold text-forest hover:bg-forest-tint md:h-8 md:w-auto md:min-w-0 md:flex-1 md:gap-1.5 md:rounded-lg md:px-2.5 md:text-[13px] md:font-medium md:whitespace-nowrap md:pointer-coarse:h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
+                >
+                  {officialLinkLabel}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                  <svg
+                    aria-hidden="true"
+                    focusable="false"
+                    viewBox="0 0 24 24"
+                    width={16}
+                    height={16}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="shrink-0 md:h-3.5 md:w-3.5"
+                  >
+                    <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                  </svg>
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-control border border-line bg-white px-4 font-semibold text-ink hover:bg-subtle md:h-8 md:w-auto md:min-w-0 md:flex-1 md:gap-1.5 md:rounded-lg md:px-2.5 md:text-[13px] md:font-medium md:whitespace-nowrap md:pointer-coarse:h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
               >
-                {officialLinkLabel}
-                <span className="sr-only"> (opens in a new tab)</span>
                 <svg
                   aria-hidden="true"
                   focusable="false"
@@ -228,40 +257,19 @@ export function PlaceCard({ place, onClose }: PlaceCardProps) {
                   strokeWidth={2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="shrink-0"
+                  className="shrink-0 md:h-3.5 md:w-3.5"
                 >
-                  <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
                 </svg>
-              </a>
-            )}
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-control border border-line bg-white px-4 font-semibold text-ink hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
-            >
-              <svg
-                aria-hidden="true"
-                focusable="false"
-                viewBox="0 0 24 24"
-                width={16}
-                height={16}
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="shrink-0"
-              >
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-              </svg>
-              Copy link
-            </button>
+                Copy link
+              </button>
+            </div>
           </div>
-          <div role="status" className="min-h-5 text-[13px] font-semibold text-forest">
+          <div role="status" className="min-h-5 text-[13px] font-semibold text-forest md:min-h-0 md:not-empty:mt-2">
             {copyState === 'copied' ? 'Link copied' : null}
           </div>
           {copyState === 'fallback' && (
-            <div className="space-y-1">
+            <div className="space-y-1 md:mt-2">
               <label htmlFor={`place-${place.id}-link`} className="text-[13px] text-ink-muted">
                 Copy this link
               </label>
@@ -277,11 +285,15 @@ export function PlaceCard({ place, onClose }: PlaceCardProps) {
           )}
         </div>
 
-        <div className="space-y-4 border-t border-line pt-4 text-[13px] text-ink-muted">
+        <ConnectedPlaces place={place} />
+
+        <VisitInfo place={place} sources={sources} />
+
+        <div className="space-y-4 border-t border-line pt-4 text-[13px] text-ink-muted md:text-xs md:leading-[17px]">
           <section aria-labelledby={`place-${place.id}-sources`} className="space-y-2">
             <h3
               id={`place-${place.id}-sources`}
-              className="text-xs font-semibold tracking-wide uppercase"
+              className="text-xs font-semibold tracking-wide uppercase md:text-[11px] md:leading-4"
             >
               Sources
             </h3>
@@ -313,7 +325,7 @@ export function PlaceCard({ place, onClose }: PlaceCardProps) {
               })}
             </ul>
             {release && anySourceStale(release.sources, place.sourceIds, viewTime) && (
-              <p className="text-xs text-ink-muted">Some source data is older than expected.</p>
+              <p className="text-xs text-ink-muted md:leading-[17px]">Some source data is older than expected.</p>
             )}
             <ReleaseLine release={release} />
           </section>

@@ -5,6 +5,7 @@ import { useAppStore } from '../../store/useAppStore'
 import type { Place } from '../../types/place'
 import { CategoryBadge } from '../themes/CategoryIcon'
 import { getTheme } from '../themes/themes'
+import { PANEL_META, SECTION_LABEL } from '../../lib/styles'
 import { discoverFor } from './discover'
 import { useRelationships } from './relationships'
 import { usePlaces } from './usePlaces'
@@ -22,8 +23,8 @@ export function ConnectedPlaces({ place }: { place: Place }) {
   const { discoveries, fireStation, notes } = result
   const headingId = `place-${place.id}-discover`
   return (
-    <section aria-labelledby={headingId} className="space-y-2">
-      <h3 id={headingId} className="text-xs font-semibold tracking-wide text-ink-muted uppercase">
+    <section aria-labelledby={headingId} className="space-y-2 md:space-y-1.5">
+      <h3 id={headingId} className={SECTION_LABEL}>
         Discover
       </h3>
       {discoveries.length ? (
@@ -34,14 +35,14 @@ export function ConnectedPlaces({ place }: { place: Place }) {
                 type="button"
                 onClick={() => setSelectedPlaceId(d.place.id)}
                 aria-label={`${d.heading}: ${d.place.name}. ${d.reason} ${d.kindLabel}.`}
-                className="flex min-h-11 w-full items-center gap-3 py-2 text-left hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
+                className="flex min-h-11 w-full items-center gap-3 py-2 text-left md:min-h-0 md:gap-2.5 md:pointer-coarse:min-h-11 hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
               >
                 <CategoryBadge category={d.place.category} color={getTheme(d.place.theme).color} size="sm" />
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-semibold tracking-wide text-ink-muted uppercase">{d.heading}</span>
-                  <span className="block text-[14px] font-medium text-ink">{d.place.name}</span>
-                  <span className="block text-[13px] text-ink-muted">{d.reason}</span>
-                  <span className="block text-[12px] text-ink-muted">
+                  <span className={`block ${SECTION_LABEL}`}>{d.heading}</span>
+                  <span className="block text-[14px] font-medium text-ink md:text-[13px] md:leading-[18px]">{d.place.name}</span>
+                  <span className={`block text-ink-muted ${PANEL_META}`}>{d.reason}</span>
+                  <span className="block text-[12px] text-ink-muted md:text-[11px] md:leading-[15px]">
                     {d.kindLabel}
                     {d.vintage ? ` · ${d.vintage}` : ''}
                   </span>
@@ -57,7 +58,7 @@ export function ConnectedPlaces({ place }: { place: Place }) {
                   strokeWidth={2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="shrink-0 text-ink-muted"
+                  className="shrink-0 text-ink-muted md:h-[13px] md:w-[13px]"
                 >
                   <path d="M9 6l6 6-6 6" />
                 </svg>
@@ -67,17 +68,17 @@ export function ConnectedPlaces({ place }: { place: Place }) {
         </ul>
       ) : null}
       {notes.map((n) => (
-        <p key={n} className="text-[13px] text-ink-muted">
+        <p key={n} className={`text-ink-muted ${PANEL_META}`}>
           {n}
         </p>
       ))}
       {fireStation ? (
-        <p className="text-[13px] text-ink-muted">
+        <p className="text-[13px] text-ink-muted md:text-xs md:leading-[17px]">
           Nearest fire station:{' '}
           <button
             type="button"
             onClick={() => setSelectedPlaceId(fireStation.place.id)}
-            className="inline-flex min-h-11 items-center text-left font-medium text-link underline underline-offset-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
+            className="inline-flex min-h-11 items-center text-left font-medium md:inline md:min-h-0 md:pointer-coarse:inline-flex md:pointer-coarse:min-h-11 text-link underline underline-offset-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
           >
             {fireStation.text}
           </button>

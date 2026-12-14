@@ -7,9 +7,9 @@ import { ReleaseLine } from '../places/ReleaseLine'
 import { useRelease } from '../places/release'
 import { publicUrl } from '../../lib/guards'
 import { useCollections, useOpenCollection, resolveCollectionPlaces } from './collections'
+import { ACTION_BUTTON, PANEL_BODY, PANEL_META, PANEL_TITLE, SECTION_LABEL } from '../../lib/styles'
 
-const BUTTON =
-  'inline-flex min-h-11 items-center justify-center rounded-control border border-forest px-4 text-sm font-semibold text-forest hover:bg-forest-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link'
+const BUTTON = `inline-flex items-center justify-center ${ACTION_BUTTON}`
 
 /** "Collections" entry: one button per collection. Renders nothing when the release has none. */
 /** `compact`: a collapsed disclosure (used above the list). */
@@ -22,15 +22,18 @@ export function CollectionsEntry({ compact = false }: { compact?: boolean }) {
   const shown = places.length === 0 ? collections : collections.filter((c) => resolveCollectionPlaces(c, places).length > 0)
   if (shown.length === 0) return null
   return (
-    <section aria-labelledby="collections-heading" className={`${compact ? 'mb-2' : 'mt-4'} rounded-card border border-line bg-white p-4`}>
-      <h2 id="collections-heading" className="font-display text-lg font-semibold text-ink">
+    <section
+      aria-labelledby="collections-heading"
+      className={`${compact ? 'mb-2 md:mb-0' : 'mt-4 md:mt-0'} rounded-card border border-line bg-white p-4 md:px-3.5 ${expanded ? 'md:py-3' : 'md:py-0'}`}
+    >
+      <h2 id="collections-heading" className={`text-lg ${PANEL_TITLE}`}>
         {compact ? (
           <button
             type="button"
             aria-expanded={expanded}
             aria-controls="collections-list"
             onClick={() => setExpanded((o) => !o)}
-            className="flex min-h-11 w-full items-center justify-between gap-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
+            className="flex min-h-11 w-full items-center justify-between gap-2 text-left md:min-h-[38px] md:pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
           >
             <span>Collections</span>
             <span aria-hidden="true">{expanded ? '−' : '+'}</span>
@@ -39,16 +42,17 @@ export function CollectionsEntry({ compact = false }: { compact?: boolean }) {
           'Collections'
         )}
       </h2>
-      <ul id="collections-list" hidden={!expanded} className="mt-2 space-y-2">
+      {/* md+: plain rows separated by a top line instead of bordered boxes. */}
+      <ul id="collections-list" hidden={!expanded} className="mt-2 space-y-2 md:space-y-0">
         {shown.map((c) => (
           <li key={c.id}>
             <button
               type="button"
               onClick={() => setCollectionId(c.id)}
-              className="w-full rounded-control border border-line px-3 py-2 text-left hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
+              className="w-full rounded-control border border-line px-3 py-2 text-left hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link md:rounded-none md:border-x-0 md:border-b-0 md:px-0 md:py-2"
             >
-              <span className="block text-[15px] font-semibold text-ink">{c.title}</span>
-              <span className="block text-[13px] leading-snug text-ink-muted">{c.summary}</span>
+              <span className="block text-[15px] font-semibold text-ink md:text-[13px] md:font-medium md:leading-[18px]">{c.title}</span>
+              <span className={`block text-ink-muted ${PANEL_META}`}>{c.summary}</span>
             </button>
           </li>
         ))}
@@ -69,18 +73,18 @@ export function CollectionView() {
   const usedSourceIds = [...new Set(places.flatMap((p) => p.sourceIds))]
   return (
     <section aria-labelledby="collection-title" className="rounded-card border border-line bg-white">
-      <div className="space-y-2 p-4">
-        <h2 id="collection-title" className="font-display text-xl font-semibold text-ink">
+      <div className="space-y-2 p-4 md:px-3.5 md:py-3">
+        <h2 id="collection-title" className={`text-xl ${PANEL_TITLE}`}>
           {collection.title}
         </h2>
-        <p className="text-sm leading-relaxed text-ink-soft">{collection.summary}</p>
-        <p className="text-[13px] leading-snug text-ink-muted">How we chose these: {collection.curation}</p>
+        <p className={`${PANEL_BODY} text-ink-soft`}>{collection.summary}</p>
+        <p className={`${PANEL_META} text-ink-muted`}>How we chose these: {collection.curation}</p>
         <button type="button" onClick={() => setCollectionId(null)} className={BUTTON}>
           Close collection
         </button>
       </div>
       {places.length === 0 ? (
-        <p className="border-t border-line p-4 text-sm text-ink-muted">
+        <p className="border-t border-line p-4 text-sm text-ink-muted md:px-3.5 md:py-3 md:text-xs">
           {status === 'ready' ? 'None of this collection’s places are in the current data.' : 'Loading places…'}
         </p>
       ) : (
@@ -90,8 +94,8 @@ export function CollectionView() {
           ))}
         </ul>
       )}
-      <div className="space-y-1 border-t border-line p-4 text-[13px] text-ink-muted">
-        <h3 className="text-xs font-semibold tracking-wide uppercase">Sources</h3>
+      <div className="space-y-1 border-t border-line p-4 text-[13px] text-ink-muted md:px-3.5 md:py-3 md:text-xs">
+        <h3 className={SECTION_LABEL}>Sources</h3>
         <ul className="space-y-1">
           {usedSourceIds.map((id) => {
             const s = sources.find((x) => x.id === id)
