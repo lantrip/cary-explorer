@@ -6,7 +6,9 @@ import { THEMES } from '../features/themes/themes'
 import {
   normalizeOverrides,
   reconcileOverrides,
+  setThemeLayer,
   showAllOverrides,
+  type WithData,
   type LayerId,
   type LayerOverrides,
 } from '../features/themes/layerSelection'
@@ -81,8 +83,10 @@ interface AppState {
   setLayer: (id: LayerId, on: boolean) => void
   // Turns on every layer of the active themes.
   showAllLayers: () => void
-  // Back to the theme defaults.
-  resetLayers: () => void
+  // One category switch in one `set`, so Back undoes it in one step.
+  switchThemeLayer: (id: LayerId, on: boolean, withData: WithData) => void
+  // Every theme on and every layer at its default; town and amenities stay as they are.
+  resetFilters: () => void
   toggleAmenity: (key: AmenityKey) => void
   clearAmenities: () => void
   setSearchQuery: (query: string) => void
@@ -168,7 +172,7 @@ export const useAppStore = create<AppState>()((set) => ({
       panelCollapsed: id !== null ? false : s.panelCollapsed,
       sheetState: id !== null && s.sheetState === 'peek' ? 'half' : s.sheetState,
     })),
-  // Changing a theme chip resets that theme's layers to its defaults.
+  // Changing a theme switch resets that theme's layers to its defaults.
   setActiveThemes: (themes) =>
     set((s) => ({ activeThemes: themes, layerOverrides: reconcileOverrides(s.activeThemes, themes, s.layerOverrides) })),
   toggleTheme: (id) =>
@@ -178,7 +182,12 @@ export const useAppStore = create<AppState>()((set) => ({
     }),
   setLayer: (id, on) => set((s) => ({ layerOverrides: normalizeOverrides(s.activeThemes, { ...s.layerOverrides, [id]: on }) })),
   showAllLayers: () => set((s) => ({ layerOverrides: showAllOverrides(s.activeThemes) })),
-  resetLayers: () => set({ layerOverrides: {} }),
+  switchThemeLayer: (id, on, withData) =>
+    set((s) => {
+      const next = setThemeLayer(s.activeThemes, s.layerOverrides, id, on, withData)
+      return { activeThemes: next.themes, layerOverrides: next.overrides }
+    }),
+  resetFilters: () => set({ activeThemes: THEMES.map((t) => t.id), layerOverrides: {} }),
   toggleAmenity: (key) =>
     set((s) => ({
       amenityFilters: normalizeAmenities(

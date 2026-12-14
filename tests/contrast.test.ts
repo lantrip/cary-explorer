@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { THEMES } from '../src/features/themes/themes'
 
-// Tailwind v4 palette values (sRGB hex) used by the card, chips, list rows and panel.
+// Tailwind v4 palette values (sRGB hex) used by the card, switches, list rows and panel.
 const C = {
   white: '#ffffff',
   black: '#000000',
@@ -63,6 +63,7 @@ describe('WCAG contrast of panel colours', () => {
   const ui: [string, string, string][] = [
     ['chip / toggle / button border', C.n500, C.white],
     ['sheet handle bar', C.n500, C.white],
+    ['switch knob on the off track', C.white, T.edge],
     ['focus ring', C.blue600, C.white],
     ['selected row outline', C.blue700, C.white],
   ]

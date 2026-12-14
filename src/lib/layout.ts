@@ -8,6 +8,10 @@ export function desktopSelectionPadding(panelCollapsed: boolean): [number, numbe
   return [40, 40, 40, panelCollapsed ? 40 : DESKTOP_PANEL_WIDTH + 40]
 }
 
+// Phone top bar (search, then one line with the town picker and Filters button), measured from the top of the screen:
+// 16px padding + 48px search + 10px gap + 44px line. Notes over the map and the Filters card start below it.
+export const PHONE_BAR_BOTTOM_PX = 118
+
 // Mobile bottom sheet heights. Shared by the sheet (drag snapping) and the map (padding and control offsets).
 export type SheetSnap = 'peek' | 'half' | 'full'
 export const PEEK_SHEET_PX = 112

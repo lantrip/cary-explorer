@@ -1,10 +1,9 @@
-// Desktop (md+) left side panel: title, search, theme filters, view toggle and body. Collapsible to a floating "Places" button.
+// Desktop (md+) left side panel: title, search, town and theme filters, view toggle and body. Collapsible to a floating "Places" button.
 import { useEffect, useRef } from 'react'
 import { CreditsButton } from '../about/CreditsButton'
 import { CategoryIcon } from '../themes/CategoryIcon'
 import { SearchBox } from '../search/SearchBox'
 import { ThemeFilter } from '../themes/ThemeFilter'
-import { TownFilter } from '../towns/TownFilter'
 import { DESKTOP_PANEL_ID, DESKTOP_PANEL_WIDTH } from '../../lib/layout'
 import { useAppStore } from '../../store/useAppStore'
 import { PanelBody } from './PanelBody'
@@ -59,20 +58,20 @@ export function DesktopPanel() {
         className="absolute inset-y-0 left-0 z-20 flex flex-col border-r border-line bg-panel shadow-lg transition-transform duration-[220ms] ease-in-out"
         style={{ width: DESKTOP_PANEL_WIDTH, transform: collapsed ? 'translateX(-100%)' : 'translateX(0)' }}
       >
-        {/* Header and body share one scroll area: with Layers or Amenities open (or on a short window) the header
+        {/* Header and body share one scroll area: with Amenities open (or on a short window) the header
             alone can exceed the panel height, and a fixed header would clip it and squeeze the list to nothing.
             The search stays pinned at the top while the rest scrolls. */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          <div className="flex items-center gap-3 px-6 pt-6 pb-2">
+          <div className="flex items-center gap-2.5 px-5 pt-4 pb-2">
             <span
               aria-hidden="true"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-forest"
+              className="inline-flex size-8 shrink-0 items-center justify-center rounded-[9px] bg-forest"
             >
-              <CategoryIcon category="park" size={20} color="#FFFFFF" strokeWidth={1.8} />
+              <CategoryIcon category="park" size={17} color="#FFFFFF" strokeWidth={1.8} />
             </span>
             <div className="min-w-0 flex-1">
-              <h1 className="font-display text-[22px] leading-tight font-semibold text-ink">Cary Explorer</h1>
-              <p className="text-[13px] leading-snug text-ink-muted">
+              <h1 className="font-display text-[20px] leading-[26px] font-semibold text-ink">Cary Explorer</h1>
+              <p className="text-balance text-xs leading-snug text-ink-muted">
                 A field guide to parks, trails, birds, water and history
               </p>
             </div>
@@ -83,20 +82,19 @@ export function DesktopPanel() {
               aria-expanded={!collapsed}
               aria-controls={DESKTOP_PANEL_ID}
               onClick={() => setCollapsed(true)}
-              className={`inline-flex size-11 shrink-0 items-center justify-center rounded-control text-forest hover:bg-subtle ${focusRing}`}
+              className={`inline-flex size-8 shrink-0 items-center justify-center rounded-control text-forest hover:bg-subtle pointer-coarse:size-11 ${focusRing}`}
             >
               <PanelIcon collapse />
             </button>
           </div>
-          <div data-pinned className="sticky top-0 z-20 bg-panel px-6 pt-3 pb-2.5">
+          <div data-pinned className="sticky top-0 z-20 bg-panel px-5 pt-2 pb-2">
             <SearchBox />
           </div>
-          <div className="relative z-10 flex flex-col gap-5 border-b border-line px-6 pt-2.5 pb-5">
-            <TownFilter />
+          <div className="relative z-10 flex flex-col gap-3 border-b border-line px-5 pt-1 pb-4">
             <ThemeFilter />
             <ViewToggle />
           </div>
-          <div className="px-6 pt-5 pb-6">
+          <div className="px-5 pt-4 pb-6">
             <PanelBody />
           </div>
         </div>

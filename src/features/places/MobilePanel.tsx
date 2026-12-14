@@ -1,12 +1,11 @@
-// Mobile (below md) layout: search and theme chips floating over the map, plus a three-state bottom sheet.
+// Mobile (below md) layout: search, town picker and a Filters button floating over the map, plus a three-state bottom sheet.
 import { useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { CreditsButton } from '../about/CreditsButton'
 import { useAppStore, type SheetState } from '../../store/useAppStore'
 import { CategoryBadge } from '../themes/CategoryIcon'
 import { categoryLabel } from '../themes/themes'
 import { SearchBox } from '../search/SearchBox'
-import { ThemeFilter } from '../themes/ThemeFilter'
-import { TownFilter } from '../towns/TownFilter'
+import { PhoneFilters } from './PhoneFilters'
 import { useTownNote } from '../towns/useTownNote'
 import { sheetHeightPx } from '../../lib/layout'
 import { PanelBody } from './PanelBody'
@@ -115,13 +114,8 @@ export function MobilePanel() {
         <div className="rounded-control shadow-[0_2px_8px_rgba(31,42,36,0.12)]">
           <SearchBox />
         </div>
-        <div className="rounded-control shadow-[0_2px_8px_rgba(31,42,36,0.12)]">
-          <TownFilter compact />
-        </div>
-        {/* Single horizontally scrolling row; the bottom padding keeps focus rings from being clipped. */}
-        <div className="overflow-x-auto pb-1">
-          <ThemeFilter />
-        </div>
+        {/* Town picker and Filters button on one line; the Filters card opens just below it. Keep the height in step with PHONE_BAR_BOTTOM_PX. */}
+        <PhoneFilters />
       </div>
 
       <section

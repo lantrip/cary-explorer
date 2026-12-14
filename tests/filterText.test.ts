@@ -1,0 +1,69 @@
+// Wording and numbers for the theme list (pure functions, no DOM).
+import { describe, expect, it } from 'vitest'
+import { formatCount, placesText, sumCounts, switchName, themeCountText, themePlaces, themeSwitchName } from '../src/features/themes/filterText'
+import { resolveLayers } from '../src/features/themes/layerSelection'
+import { ALL_THEME_IDS } from '../src/lib/urlState'
+import type { CategoryId, ThemeId } from '../src/types/place'
+
+const ALL = [...ALL_THEME_IDS]
+const DATA: CategoryId[] = ['park', 'trail', 'history', 'wildlife', 'water', 'community', 'fire-station', 'library']
+const COUNTS = { park: 10, trail: 5, community: 8, 'fire-station': 89, library: 23, water: 229 }
+
+describe('filter text', () => {
+  it('formats counts with thousands separators', () => {
+    expect(formatCount(0)).toBe('0')
+    expect(formatCount(999)).toBe('999')
+    expect(formatCount(1204)).toBe('1,204')
+  })
+
+  it('says "1 place" and "n places"', () => {
+    expect(placesText(1)).toBe('1 place')
+    expect(placesText(0)).toBe('0 places')
+    expect(placesText(1204)).toBe('1,204 places')
+  })
+
+  it('names a switch with its count, or the bare label when there is none', () => {
+    expect(switchName('Libraries', 23)).toBe('Libraries, 23 places')
+    expect(switchName('Libraries', 1)).toBe('Libraries, 1 place')
+    expect(switchName('Libraries', 0)).toBe('Libraries, 0 places')
+    expect(switchName('Park outlines', null)).toBe('Park outlines')
+  })
+
+  it('sums category counts and ignores geometry layers', () => {
+    expect(sumCounts(['park', 'trail', 'park-outlines', 'proposed-trails'], { park: 10, trail: 5 })).toBe(15)
+    expect(sumCounts(['library'], { park: 10 })).toBe(0)
+    expect(sumCounts([], { park: 10 })).toBe(0)
+  })
+})
+
+describe('theme places and text', () => {
+  const AC: ThemeId = 'art-community'
+  it('counts what a partly-on theme shows against its total', () => {
+    // Fire stations start off, so Art & community shows 8 + 23 of 120.
+    const selection = resolveLayers(ALL, {})
+    expect(themePlaces(AC, DATA, selection, COUNTS)).toEqual({ shown: 31, total: 120 })
+    expect(themeCountText(31, 120)).toBe('31 of 120')
+    expect(themeSwitchName('Art & community', 31, 120)).toBe('Art & community, 31 of 120 places')
+  })
+  it('reads just the total when a theme is fully on', () => {
+    const selection = resolveLayers(ALL, {})
+    expect(themePlaces('water', DATA, selection, COUNTS)).toEqual({ shown: 229, total: 229 })
+    expect(themeCountText(229, 229)).toBe('229')
+    expect(themeSwitchName('Water', 229, 229)).toBe('Water, 229 places')
+  })
+  it('reads just the total when a theme is off, shown being 0', () => {
+    const selection = resolveLayers(ALL.filter((t) => t !== AC), {})
+    expect(themePlaces(AC, DATA, selection, COUNTS)).toEqual({ shown: 0, total: 120 })
+    expect(themeCountText(0, 120)).toBe('120')
+    expect(themeSwitchName('Art & community', 0, 120)).toBe('Art & community, 120 places')
+  })
+  it('ignores geometry layers and categories without data', () => {
+    const selection = resolveLayers(ALL, { 'proposed-trails': true })
+    expect(themePlaces('parks-trails', DATA, selection, COUNTS)).toEqual({ shown: 15, total: 15 })
+    expect(themePlaces('parks-trails', ['water'], selection, COUNTS)).toEqual({ shown: 0, total: 0 })
+  })
+  it('says "1 place" for a single place', () => {
+    expect(themeSwitchName('History', 1, 1)).toBe('History, 1 place')
+    expect(themeSwitchName('Art & community', 1, 2)).toBe('Art & community, 1 of 2 places')
+  })
+})

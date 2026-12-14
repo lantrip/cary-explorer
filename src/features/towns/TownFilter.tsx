@@ -1,19 +1,16 @@
-// Town dropdown plus the one-line coverage note for the chosen town.
+// Town dropdown. The coverage note for the chosen town is drawn by the panel that holds it. `compact` adds the pin icon (phones).
 import { useId } from 'react'
 import { useAppStore } from '../../store/useAppStore'
 import { TOWNS, isTownSlug } from './coverage'
-import { useTownNote } from './useTownNote'
 
 export function TownFilter({ compact = false }: { compact?: boolean }) {
   const town = useAppStore((s) => s.town)
   const setTown = useAppStore((s) => s.setTown)
   const id = useId()
-  const townNoteText = useTownNote()
-  const note = compact ? null : townNoteText
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className={compact ? 'sr-only' : 'text-[13px] font-medium text-ink-muted'}>
+    <div>
+      <label htmlFor={id} className="sr-only">
         Town
       </label>
       <div className="relative">
@@ -39,7 +36,7 @@ export function TownFilter({ compact = false }: { compact?: boolean }) {
           id={id}
           value={town ?? ''}
           onChange={(e) => setTown(isTownSlug(e.target.value) ? e.target.value : null)}
-          className={`h-11 w-full appearance-none rounded-control border border-line bg-white pr-10 ${compact ? 'pl-9' : 'pl-3'} text-sm font-medium text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-1`}
+          className={`h-11 w-full appearance-none rounded-control border border-line bg-white pr-10 ${compact ? 'pl-9' : 'pl-3'} text-sm font-medium text-ink md:h-8 md:rounded-lg md:pr-8 md:text-[13px] md:pointer-coarse:h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-1`}
         >
           <option value="">All towns</option>
           {TOWNS.map((t) => (
@@ -59,12 +56,11 @@ export function TownFilter({ compact = false }: { compact?: boolean }) {
           strokeWidth={2}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-ink-muted"
+          className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-ink-muted md:right-2.5"
         >
           <path d="M6 9l6 6 6-6" />
         </svg>
       </div>
-      {note && <p className="text-[13px] leading-snug text-ink-muted">{note}</p>}
     </div>
   )
 }
