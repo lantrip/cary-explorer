@@ -2,66 +2,26 @@
 // A "layer" is one category (park, trail, ...) or one of two geometry layers. Each theme has a documented default set;
 // the user's changes are kept only as overrides on top of it, so the URL and the store hold just the deviation.
 import type { CategoryId, Place, ThemeId } from '../../types/place'
-import { CATEGORY_THEME } from './themes'
+import { FLAT_LAYERS, THEME_IDS, type GeometryLayerId, type LayerId } from './taxonomy'
 
-export type GeometryLayerId = 'proposed-trails' | 'park-outlines'
-export type LayerId = CategoryId | GeometryLayerId
+export type { GeometryLayerId, LayerId }
 /** Explicit on (true) / off (false) choices; a layer with no entry follows its theme default. */
 export type LayerOverrides = Partial<Record<LayerId, boolean>>
 
-export const THEME_ORDER: readonly ThemeId[] = ['parks-trails', 'history', 'birds-wildlife', 'water', 'art-community']
+/** Theme ids in display order. */
+export const THEME_ORDER = THEME_IDS
 
 /** Every layer in display order (grouped by theme). */
-export const LAYER_IDS: readonly LayerId[] = [
-  'park',
-  'trail',
-  'park-outlines',
-  'proposed-trails',
-  'history',
-  'wildlife',
-  'water',
-  'art',
-  'community',
-  'fire-station',
-  'library',
-]
+export const LAYER_IDS: readonly LayerId[] = FLAT_LAYERS.map((l) => l.id)
 
-export const LAYER_LABEL: Record<LayerId, string> = {
-  park: 'Parks',
-  trail: 'Trails',
-  'park-outlines': 'Park outlines',
-  'proposed-trails': 'Proposed trails',
-  history: 'History',
-  wildlife: 'Wildlife',
-  water: 'Water',
-  art: 'Art',
-  community: 'Community',
-  'fire-station': 'Community services',
-  library: 'Libraries',
-}
+export const LAYER_LABEL = Object.fromEntries(FLAT_LAYERS.map((l) => [l.id, l.label])) as Record<LayerId, string>
 
-export const LAYER_THEME: Record<LayerId, ThemeId> = {
-  ...CATEGORY_THEME,
-  'proposed-trails': 'parks-trails',
-  'park-outlines': 'parks-trails',
-}
+export const LAYER_THEME = Object.fromEntries(FLAT_LAYERS.map((l) => [l.id, l.theme])) as Record<LayerId, ThemeId>
 
-/**
- * Layers on by default per theme. Rule: every category that has (or will have) places is on, except:
- * - `proposed-trails`: dashed segments of greenways that are not built yet; they would read as walkable trails.
- * - `fire-station`: off by default to keep the first view on places to visit (89 county-wide pins would crowd out parks and art).
- *   It is the "Community services" filter under Art & community; a search for fire stations switches it on.
- * - `library` is on: libraries are places to visit and there are only ~23 of them county-wide.
- * `park-outlines` is on. The catalog today holds only parks (309), trails (46) and community places (8); history, wildlife,
- * water and art have no places yet and are on so that they show as soon as data arrives.
- */
-export const THEME_DEFAULTS: Record<ThemeId, readonly LayerId[]> = {
-  'parks-trails': ['park', 'trail', 'park-outlines'],
-  history: ['history'],
-  'birds-wildlife': ['wildlife'],
-  water: ['water'],
-  'art-community': ['art', 'community', 'library'],
-}
+/** Layers on by default per theme; why each default is on or off is noted in the tree (`taxonomy.ts`). */
+export const THEME_DEFAULTS = Object.fromEntries(
+  THEME_ORDER.map((t): [ThemeId, readonly LayerId[]] => [t, FLAT_LAYERS.filter((l) => l.theme === t && l.defaultOn).map((l) => l.id)]),
+) as Record<ThemeId, readonly LayerId[]>
 
 const isLayerId = (value: string): value is LayerId => (LAYER_IDS as readonly string[]).includes(value)
 
