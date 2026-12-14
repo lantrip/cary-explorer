@@ -4,6 +4,7 @@ import { isTownSlug } from '../features/towns/coverage'
 import { parseAmenitiesParam, serializeAmenities } from '../features/places/amenities'
 import type { AmenityKey } from '../types/place'
 import { parseLayers, serializeLayers, type LayerOverrides } from '../features/themes/layerSelection'
+import { THEME_IDS } from '../features/themes/taxonomy'
 
 export type UrlView = 'map' | 'list'
 export interface UrlCamera {
@@ -41,7 +42,7 @@ export type ParsedUrlState = Partial<{
   collection: string
 }>
 
-export const ALL_THEME_IDS: readonly ThemeId[] = ['parks-trails', 'history', 'birds-wildlife', 'water', 'art-community']
+export const ALL_THEME_IDS = THEME_IDS
 export const DEFAULT_CAMERA: UrlCamera = { zoom: 12, lat: 35.7915, lon: -78.7811 }
 export const ZOOM_RANGE = { min: 8, max: 20 }
 export const LAT_RANGE = { min: 35.0, max: 36.6 }

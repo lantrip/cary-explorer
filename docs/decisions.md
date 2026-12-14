@@ -10,9 +10,9 @@ This file records where the build deliberately differs from the reference materi
 
 **Reference's position:** The reference's frontend notes do not describe a theme layer; they work with place categories directly.
 
-**Consequence:** Adding a category means adding it to `CATEGORY_THEME`, or the parser rejects it.
+**Consequence:** Adding a category means adding it to the tree (decision 37) and to the `CategoryId` type; `npm run typecheck` fails until both agree, and the parser rejects a category the tree does not hold.
 
-**Applies to:** `src/features/themes/themes.ts` (`THEMES`, `CATEGORY_THEME`), `src/features/places/catalog.ts` (`parsePlace`), `src/types/place.ts`.
+**Applies to:** `src/features/themes/taxonomy.ts` (`TAXONOMY`), `src/features/themes/themes.ts` (`THEMES`, `CATEGORY_THEME`), `src/features/places/catalog.ts` (`parsePlace`), `src/types/place.ts` (`CategoryId`).
 
 ## 2. Zustand store for shared UI state
 
@@ -246,7 +246,7 @@ Sources by field: Wake parks layer for `wake-park-*` places (flags, ADDRESS plus
 
 **Context:** Every theme chip toggled everything in its theme, and there were no finer switches (#58).
 
-**Decision:** A layer is one category, or one of two geometry layers: `proposed-trails` (dashed greenway segments) and `park-outlines` (park polygons). `THEME_DEFAULTS` (`src/features/themes/layerSelection.ts`) lists the layers on per theme: every category is on except `proposed-trails` (not built, so not walkable) and `fire-station` (off by default to keep the first view focused; it is shown with the "Community services" switch under Art & community, and a fire-station search turns it on); park outlines are on. Turning a theme chip on or off resets that theme's layers to its defaults. A "Layers" disclosure under the chips holds one `aria-pressed` 44 px switch per layer for active themes only; the app never needs it. The store keeps only overrides on top of the defaults, and `useFilteredPlaces` is the one selector for pins, geometry, list and search (the selected place keeps its own outline). Search applies the same selection and does not look into switched-off layers, except that a category search ("fire stations", "firehouse", "fire station in Cary") is an intent that switches the category's layer and theme on (the same way "parks in Apex" does), so it shows the stations; when that leaves nothing, the empty state names the layers that hold matches, with a "Show all layers" button. The URL stores the deviation as `layers=-id,id` (`-` off, bare id on, unknown ids and inactive themes dropped); a link with only `themes=` uses the defaults, and a change is a pushState.
+**Decision:** A layer is one category, or one of two geometry layers: `proposed-trails` (dashed greenway segments) and `park-outlines` (park polygons). `THEME_DEFAULTS` (`src/features/themes/layerSelection.ts`, derived from each layer's `defaultOn` in the tree, decision 37) lists the layers on per theme: every category is on except `proposed-trails` (not built, so not walkable) and `fire-station` (off by default to keep the first view focused; it is shown with the "Community services" switch under Art & community, and a fire-station search turns it on); park outlines are on. Turning a theme chip on or off resets that theme's layers to its defaults. A "Layers" disclosure under the chips holds one `aria-pressed` 44 px switch per layer for active themes only; the app never needs it. The store keeps only overrides on top of the defaults, and `useFilteredPlaces` is the one selector for pins, geometry, list and search (the selected place keeps its own outline). Search applies the same selection and does not look into switched-off layers, except that a category search ("fire stations", "firehouse", "fire station in Cary") is an intent that switches the category's layer and theme on (the same way "parks in Apex" does), so it shows the stations; when that leaves nothing, the empty state names the layers that hold matches, with a "Show all layers" button. The URL stores the deviation as `layers=-id,id` (`-` off, bare id on, unknown ids and inactive themes dropped); a link with only `themes=` uses the defaults, and a change is a pushState.
 
 **Applies to:** `src/features/themes/`, `useFilteredPlaces.ts`, `src/features/search/useLayerSearch.ts`, `src/lib/urlState.ts`, `src/app/useUrlSync.ts`, #58.
 
@@ -385,6 +385,16 @@ Sources by field: Wake parks layer for `wake-park-*` places (flags, ADDRESS plus
 **Consequence:** Hours come from the layer and may lag the library's own site, so a person should check them against each branch's page before launch. A branch whose status is set disappears from the map until the layer clears it.
 
 **Applies to:** `pipeline/lib/libraries.mjs`, `pipeline/scripts/build-catalog.mjs`, `docs/sources.md`, `docs/source-matrix.md`, #125.
+
+## 37. One category tree (#127)
+
+**Context:** Adding a theme or category meant editing several lists that had to agree: `THEMES`, `CATEGORY_THEME` and `categoryLabel` in `themes.ts`, five constants in `layerSelection.ts`, `ALL_THEME_IDS` in `urlState.ts`, and two in `towns/coverage.ts`.
+
+**Decision:** `TAXONOMY` in `src/features/themes/taxonomy.ts` is one ordered tree: each theme holds its colour, tint and layers; each layer holds its switch label and whether it is on by default. A category layer also holds its singular place label; a geometry layer (`park-outlines`, `proposed-trails`) is marked `geometry: true`. The old constants keep their names and values and are now derived from the tree. A type-level check makes `npm run typecheck` fail if a `ThemeId` or `LayerId` is missing from the tree. This changes nothing the visitor sees.
+
+**Consequence:** The reason a layer is off by default (proposed trails, fire stations) sits next to that layer in the tree. `tests/taxonomy.test.ts` pins the derived values, so a visible change needs a deliberate test edit.
+
+**Applies to:** `src/features/themes/taxonomy.ts`, `themes.ts`, `layerSelection.ts`, `src/lib/urlState.ts`, `src/features/towns/coverage.ts`, #127.
 
 ## Spike outcomes
 

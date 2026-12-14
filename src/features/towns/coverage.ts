@@ -1,5 +1,6 @@
 // Town filter options and per-town, per-theme coverage derived from the loaded catalog. Pure: no React.
 import type { Place, ThemeId } from '../../types/place'
+import { TAXONOMY, THEME_IDS } from '../themes/taxonomy'
 
 export interface Town {
   slug: string
@@ -37,14 +38,7 @@ export interface TownCoverage {
   themeCounts: Record<ThemeId, number>
 }
 
-const THEME_IDS: readonly ThemeId[] = ['parks-trails', 'history', 'birds-wildlife', 'water', 'art-community']
-const THEME_SHORT: Record<ThemeId, string> = {
-  'parks-trails': 'Parks & trails',
-  history: 'History',
-  'birds-wildlife': 'Birds & wildlife',
-  water: 'Water',
-  'art-community': 'Art & community',
-}
+const THEME_SHORT = Object.fromEntries(TAXONOMY.map((t) => [t.id, t.label])) as Record<ThemeId, string>
 
 /** Places in another county's part carry that county's name as `municipality`, so they never count toward (or show under) these towns. */
 const OTHER_COUNTY_PART: Readonly<Record<string, string>> = {
