@@ -118,10 +118,8 @@ export function MobilePanel() {
         <div className="rounded-control shadow-[0_2px_8px_rgba(31,42,36,0.12)]">
           <TownFilter compact />
         </div>
-        {/* Single horizontally scrolling row; the bottom padding keeps focus rings from being clipped. */}
-        <div className="overflow-x-auto pb-1">
-          <ThemeFilter />
-        </div>
+        {/* The chip row scrolls sideways itself and pads its own edges so focus rings are not clipped. */}
+        <ThemeFilter />
       </div>
 
       <section

@@ -6,7 +6,11 @@ import { THEMES } from '../features/themes/themes'
 import {
   normalizeOverrides,
   reconcileOverrides,
+  resetThemeLayers as resetOverridesOfTheme,
+  setThemeLayer,
+  setWholeTheme,
   showAllOverrides,
+  type WithData,
   type LayerId,
   type LayerOverrides,
 } from '../features/themes/layerSelection'
@@ -81,8 +85,11 @@ interface AppState {
   setLayer: (id: LayerId, on: boolean) => void
   // Turns on every layer of the active themes.
   showAllLayers: () => void
-  // Back to the theme defaults.
-  resetLayers: () => void
+  // Nested chips: each is one `set`, so Back undoes it in one step.
+  switchThemeLayer: (id: LayerId, on: boolean, withData: WithData) => void
+  switchWholeTheme: (theme: ThemeId, on: boolean) => void
+  // One theme's switches back to its defaults (the theme stays as it is).
+  resetThemeLayers: (theme: ThemeId) => void
   toggleAmenity: (key: AmenityKey) => void
   clearAmenities: () => void
   setSearchQuery: (query: string) => void
@@ -178,7 +185,18 @@ export const useAppStore = create<AppState>()((set) => ({
     }),
   setLayer: (id, on) => set((s) => ({ layerOverrides: normalizeOverrides(s.activeThemes, { ...s.layerOverrides, [id]: on }) })),
   showAllLayers: () => set((s) => ({ layerOverrides: showAllOverrides(s.activeThemes) })),
-  resetLayers: () => set({ layerOverrides: {} }),
+  switchThemeLayer: (id, on, withData) =>
+    set((s) => {
+      const next = setThemeLayer(s.activeThemes, s.layerOverrides, id, on, withData)
+      return { activeThemes: next.themes, layerOverrides: next.overrides }
+    }),
+  switchWholeTheme: (theme, on) =>
+    set((s) => {
+      const next = setWholeTheme(s.activeThemes, s.layerOverrides, theme, on)
+      return { activeThemes: next.themes, layerOverrides: next.overrides }
+    }),
+  resetThemeLayers: (theme) =>
+    set((s) => ({ layerOverrides: normalizeOverrides(s.activeThemes, resetOverridesOfTheme(s.layerOverrides, theme)) })),
   toggleAmenity: (key) =>
     set((s) => ({
       amenityFilters: normalizeAmenities(

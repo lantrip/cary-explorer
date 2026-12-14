@@ -1,5 +1,5 @@
 // "Amenities" disclosure: one aria-pressed switch per visit field that at least one loaded place has confirmed.
-// Secondary control, mirrors the Layers disclosure.
+// Secondary control, opened from the Amenities chip at the end of the theme row.
 import { useMemo } from 'react'
 import { useAppStore } from '../../store/useAppStore'
 import { AMENITY_LABEL, AMENITY_NOTE, availableAmenities } from './amenities'

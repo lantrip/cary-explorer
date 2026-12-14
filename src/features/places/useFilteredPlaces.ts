@@ -1,9 +1,11 @@
 // Places restricted to the active theme, layer and town selection (the one filter shared by map, search and list).
 import { useMemo } from 'react'
+import type { CategoryId } from '../../types/place'
 import { useAppStore } from '../../store/useAppStore'
-import { filterByLayers, resolveLayers, type LayerId } from '../themes/layerSelection'
+import { categoriesWithData, countByCategory, filterByLayers, resolveLayers, type LayerId } from '../themes/layerSelection'
 import { filterPlaces } from '../towns/coverage'
 import { useOpenCollection } from '../collections/collections'
+import { THEME_IDS } from '../themes/taxonomy'
 import { filterByAmenities } from './amenities'
 import { usePlaces } from './usePlaces'
 
@@ -37,4 +39,17 @@ export function useFilteredPlaces() {
     () => ({ places: filtered, layers, status, retry, amenityEmpty }),
     [filtered, layers, status, retry, amenityEmpty],
   )
+}
+
+/** Pins per category for the chosen town and amenities (themes and switches ignored); `withData` is null until the catalog is ready. */
+export function useCategoryCounts(): { counts: Partial<Record<CategoryId, number>>; withData: CategoryId[] | null } {
+  const { places, status } = usePlaces()
+  const town = useAppStore((s) => s.town)
+  const amenities = useAppStore((s) => s.amenityFilters)
+  const counts = useMemo(
+    () => countByCategory(filterByAmenities(filterPlaces(places, THEME_IDS, town), amenities)),
+    [places, town, amenities],
+  )
+  const withData = useMemo(() => (status === 'ready' ? categoriesWithData(places) : null), [places, status])
+  return useMemo(() => ({ counts, withData }), [counts, withData])
 }

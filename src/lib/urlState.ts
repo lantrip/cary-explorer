@@ -48,6 +48,8 @@ export const ZOOM_RANGE = { min: 8, max: 20 }
 export const LAT_RANGE = { min: 35.0, max: 36.6 }
 export const LON_RANGE = { min: -79.6, max: -78.0 }
 export const MAX_QUERY_LENGTH = 200
+/** Longest `themes=` value read from a URL; longer ones are ignored whole. */
+export const MAX_THEMES_LENGTH = 400
 const COLLECTION_ID = /^[a-z0-9-]{1,60}$/
 const PLACE_ID = /^[a-z0-9-]{1,120}$/
 const NUMBER = /^-?\d{1,6}(\.\d{1,12})?$/
@@ -79,7 +81,7 @@ export function parseUrlState(search: string): ParsedUrlState {
     if (place !== null && PLACE_ID.test(place)) out.place = place
 
     const themes = params.get('themes')
-    if (themes !== null && themes.length <= 200) {
+    if (themes !== null && themes.length <= MAX_THEMES_LENGTH) {
       if (themes === 'none') out.themes = []
       else {
         const wanted = new Set(themes.split(','))

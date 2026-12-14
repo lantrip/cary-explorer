@@ -1,92 +1,66 @@
-// Row of toggle chips, one per theme, that show or hide that theme on the map and list.
-// Desktop wraps the chips; below md they scroll horizontally (the mobile sheet).
-import { useState } from 'react'
+// Row of theme chips that show or hide a theme on the map and list; a theme with categories opens to its own level.
+// Desktop wraps the row; below md it scrolls sideways in one line at both levels (the mobile sheet).
+import { useEffect, useRef, useState } from 'react'
 import { CHIP } from '../../lib/styles'
 import { useAppStore } from '../../store/useAppStore'
 import { AMENITY_PANEL_ID, AmenityFilters } from '../places/AmenityFilters'
-import { LAYER_PANEL_ID, LayerSwitches } from './LayerSwitches'
-import { THEMES } from './themes'
+import { useCategoryCounts } from '../places/useFilteredPlaces'
+import type { ThemeId } from '../../types/place'
+import { canOpenTheme } from './layerSelection'
+import { ThemeChips } from './ThemeChips'
+import { ThemeLevel } from './ThemeLevel'
+import { getTheme } from './themes'
 
 export function ThemeFilter() {
-  const activeThemes = useAppStore((s) => s.activeThemes)
-  const toggleTheme = useAppStore((s) => s.toggleTheme)
-  const customised = useAppStore((s) => Object.keys(s.layerOverrides).length > 0)
   const amenitiesActive = useAppStore((s) => s.amenityFilters.length > 0)
-  const [layersOpen, setLayersOpen] = useState(false)
+  const { counts, withData } = useCategoryCounts()
+  // Which theme is open is view state only: it never goes in the URL.
+  const [opened, setOpened] = useState<ThemeId | null>(null)
   const [amenitiesOpen, setAmenitiesOpen] = useState(false)
+  const rowRef = useRef<HTMLDivElement>(null)
+  // The theme whose arrow gets focus back once the closed level is drawn again.
+  const returnTo = useRef<ThemeId | null>(null)
+  // Once data has loaded, a theme that has nothing to choose between falls back to the closed level.
+  const open = opened !== null && canOpenTheme(opened, withData) ? opened : null
+
+  // Every level change starts the row at its left edge (phones scroll sideways).
+  useEffect(() => {
+    const row = rowRef.current
+    if (!row) return
+    row.scrollLeft = 0
+    const target = returnTo.current
+    returnTo.current = null
+    if (open !== null || target === null) return
+    const arrow = row.querySelector<HTMLElement>(`[data-theme-arrow="${target}"]`) ?? row.querySelector<HTMLElement>(`[data-theme-label="${target}"]`)
+    if (!arrow) return
+    arrow.focus({ preventScroll: true })
+    // preventScroll keeps the panel still; bring the arrow into view along the row only.
+    const overshoot = arrow.getBoundingClientRect().right - row.getBoundingClientRect().right
+    if (overshoot > 0) row.scrollLeft += overshoot + 8
+  }, [open])
 
   return (
     <div>
       <div
+        ref={rowRef}
         role="group"
-        aria-label="Filter by theme"
-        className="flex gap-2 overflow-x-auto py-0.5 [scrollbar-width:none] md:flex-wrap md:overflow-visible"
+        aria-label={open ? 'Filter places' : 'Filter by theme'}
+        className="-m-1 flex items-center gap-2 overflow-x-auto p-1 [scrollbar-width:none] md:flex-wrap md:overflow-visible"
       >
-        {THEMES.map((theme) => {
-          const pressed = activeThemes.includes(theme.id)
-          return (
-            <button
-              key={theme.id}
-              type="button"
-              aria-pressed={pressed}
-              onClick={() => toggleTheme(theme.id)}
-              className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-3 text-sm font-medium whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-1 ${
-                pressed ? 'text-ink' : 'border-line bg-white text-ink-muted'
-              }`}
-              style={pressed ? { backgroundColor: theme.tint, borderColor: theme.color } : undefined}
-            >
-              {pressed ? (
-                <svg
-                  aria-hidden="true"
-                  focusable="false"
-                  width={16}
-                  height={16}
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke={theme.color}
-                  strokeWidth={2.5}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="shrink-0"
-                >
-                  <path d="M5 12l5 5L20 7" />
-                </svg>
-              ) : (
-                <span aria-hidden="true" className="flex h-4 w-4 shrink-0 items-center justify-center">
-                  <span className="h-2 w-2 rounded-full" style={{ backgroundColor: theme.color }} />
-                </span>
-              )}
-              {theme.label}
-            </button>
-          )
-        })}
-        <button
-          type="button"
-          aria-expanded={layersOpen}
-          aria-controls={layersOpen ? LAYER_PANEL_ID : undefined}
-          onClick={() => setLayersOpen((v) => !v)}
-          className={CHIP}
-        >
-          <svg
-            aria-hidden="true"
-            focusable="false"
-            width={16}
-            height={16}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="shrink-0"
-          >
-            <path d="M12 3l9 5-9 5-9-5 9-5z" />
-            <path d="M3 13l9 5 9-5" />
-          </svg>
-          Layers
-          {customised && <span className="size-2 rounded-full bg-forest" aria-hidden="true" />}
-          {customised && <span className="sr-only">(changed)</span>}
-        </button>
+        {open ? (
+          <ThemeLevel
+            key={open}
+            theme={getTheme(open)}
+            withData={withData}
+            counts={counts}
+            onBack={() => {
+              returnTo.current = open
+              setOpened(null)
+            }}
+          />
+        ) : (
+          <ThemeChips withData={withData} onOpen={setOpened} />
+        )}
         <button
           type="button"
           aria-expanded={amenitiesOpen}
@@ -114,7 +88,6 @@ export function ThemeFilter() {
           {amenitiesActive && <span className="sr-only">(filters on)</span>}
         </button>
       </div>
-      {layersOpen && <LayerSwitches />}
       {amenitiesOpen && <AmenityFilters />}
     </div>
   )

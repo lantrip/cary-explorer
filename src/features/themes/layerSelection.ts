@@ -5,6 +5,8 @@ import type { CategoryId, Place, ThemeId } from '../../types/place'
 import { FLAT_LAYERS, THEME_IDS, type GeometryLayerId, type LayerId } from './taxonomy'
 
 export type { GeometryLayerId, LayerId }
+/** Longest `layers=` value read from a URL; longer ones are ignored whole. Room for the categories still to come. */
+export const MAX_LAYERS_LENGTH = 1000
 /** Explicit on (true) / off (false) choices; a layer with no entry follows its theme default. */
 export type LayerOverrides = Partial<Record<LayerId, boolean>>
 
@@ -147,11 +149,111 @@ export function serializeLayers(themes: readonly ThemeId[], overrides: LayerOver
 /** Reads a `layers=` value. Unknown ids are dropped; if an id appears twice the last wins. Never throws. */
 export function parseLayers(raw: string): LayerOverrides {
   const out: LayerOverrides = {}
-  if (raw.length > 300) return out
+  if (raw.length > MAX_LAYERS_LENGTH) return out
   for (const part of raw.split(',')) {
     const off = part.startsWith('-')
     const id = off ? part.slice(1) : part
     if (isLayerId(id)) out[id] = !off
   }
   return out
+}
+
+// --- Nested chips: one theme opens to "All" plus one switch per child. ---
+
+/** Category ids that have at least one place; `null` = catalog not loaded yet (every category counts as having data). */
+export type WithData = readonly CategoryId[] | null
+
+export function categoriesWithData(places: readonly Pick<Place, 'category'>[]): CategoryId[] {
+  const seen = new Set<string>(places.map((p) => p.category))
+  return LAYER_IDS.filter((id): id is CategoryId => !isGeometryLayer(id) && seen.has(id))
+}
+
+export function countByCategory(places: readonly Pick<Place, 'category'>[]): Partial<Record<CategoryId, number>> {
+  const out: Partial<Record<CategoryId, number>> = {}
+  for (const p of places) out[p.category] = (out[p.category] ?? 0) + 1
+  return out
+}
+
+const hasData = (id: CategoryId, withData: WithData): boolean => withData === null || withData.includes(id)
+
+/** The theme's categories that have data. Geometry layers never count towards "All". */
+function dataCategories(theme: ThemeId, withData: WithData): CategoryId[] {
+  return layersOfTheme(theme).filter((id): id is CategoryId => !isGeometryLayer(id) && hasData(id, withData))
+}
+
+const isOn = (id: LayerId, overrides: LayerOverrides): boolean => overrides[id] ?? isDefaultOn(id)
+
+/** The theme's layers in tree order, without categories that have no data. Empty when no category has data. */
+export function shownLayers(theme: ThemeId, withData: WithData): LayerId[] {
+  if (dataCategories(theme, withData).length === 0) return []
+  return layersOfTheme(theme).filter((id) => isGeometryLayer(id) || hasData(id, withData))
+}
+
+/** A theme opens only when there is something to choose between. */
+export function canOpenTheme(theme: ThemeId, withData: WithData): boolean {
+  return shownLayers(theme, withData).length >= 2
+}
+
+/** Looks only at categories with data: 'off' when the theme is inactive or none is on, 'on' when all are on. */
+export function themeState(
+  theme: ThemeId,
+  themes: readonly ThemeId[],
+  overrides: LayerOverrides,
+  withData: WithData,
+): 'on' | 'some' | 'off' {
+  if (!themes.includes(theme)) return 'off'
+  const cats = dataCategories(theme, withData)
+  const on = cats.filter((id) => isOn(id, overrides)).length
+  if (on === 0) return 'off'
+  return on === cats.length ? 'on' : 'some'
+}
+
+interface Selection {
+  themes: ThemeId[]
+  overrides: LayerOverrides
+}
+
+/** One switch inside an open theme. Never leaves an active theme with no category on. */
+export function setThemeLayer(
+  themes: readonly ThemeId[],
+  overrides: LayerOverrides,
+  id: LayerId,
+  on: boolean,
+  withData: WithData,
+): Selection {
+  const theme = LAYER_THEME[id]
+  if (themes.includes(theme)) {
+    const next = normalizeOverrides(themes, { ...overrides, [id]: on })
+    const cats = dataCategories(theme, withData)
+    if (cats.length > 0 && !cats.some((c) => isOn(c, next))) {
+      const rest = themes.filter((t) => t !== theme)
+      return { themes: rest, overrides: normalizeOverrides(rest, resetThemeLayers(next, theme)) }
+    }
+    return { themes: [...themes], overrides: next }
+  }
+  if (!on) return { themes: [...themes], overrides: normalizeOverrides(themes, overrides) }
+  const nextThemes = [...themes, theme]
+  const base = resetThemeLayers(overrides, theme)
+  if (isGeometryLayer(id)) return { themes: nextThemes, overrides: normalizeOverrides(nextThemes, { ...base, [id]: true }) }
+  // Only the chosen category on: switching one on from a closed chip shows just that one.
+  for (const other of layersOfTheme(theme)) if (!isGeometryLayer(other)) base[other] = other === id
+  return { themes: nextThemes, overrides: normalizeOverrides(nextThemes, base) }
+}
+
+/** The "All" switch: every category on (geometry switches stay as they are), or the theme off. */
+export function setWholeTheme(themes: readonly ThemeId[], overrides: LayerOverrides, theme: ThemeId, on: boolean): Selection {
+  if (!on) {
+    const rest = themes.filter((t) => t !== theme)
+    return { themes: rest, overrides: normalizeOverrides(rest, resetThemeLayers(overrides, theme)) }
+  }
+  const nextThemes = themes.includes(theme) ? [...themes] : [...themes, theme]
+  const next: LayerOverrides = { ...overrides }
+  for (const id of layersOfTheme(theme)) if (!isGeometryLayer(id)) next[id] = true
+  return { themes: nextThemes, overrides: normalizeOverrides(nextThemes, next) }
+}
+
+/** An active theme with a shown layer that differs from its default (drives the "Reset" link). */
+export function isThemeChanged(theme: ThemeId, themes: readonly ThemeId[], overrides: LayerOverrides, withData: WithData): boolean {
+  if (!themes.includes(theme)) return false
+  return shownLayers(theme, withData).some((id) => isOn(id, overrides) !== isDefaultOn(id))
 }

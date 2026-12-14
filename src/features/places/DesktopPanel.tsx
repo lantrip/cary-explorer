@@ -59,7 +59,7 @@ export function DesktopPanel() {
         className="absolute inset-y-0 left-0 z-20 flex flex-col border-r border-line bg-panel shadow-lg transition-transform duration-[220ms] ease-in-out"
         style={{ width: DESKTOP_PANEL_WIDTH, transform: collapsed ? 'translateX(-100%)' : 'translateX(0)' }}
       >
-        {/* Header and body share one scroll area: with Layers or Amenities open (or on a short window) the header
+        {/* Header and body share one scroll area: with Amenities open (or on a short window) the header
             alone can exceed the panel height, and a fixed header would clip it and squeeze the list to nothing.
             The search stays pinned at the top while the rest scrolls. */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">

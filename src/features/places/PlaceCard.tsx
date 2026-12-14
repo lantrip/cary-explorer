@@ -54,7 +54,7 @@ export function PlaceCard({ place, onClose }: PlaceCardProps) {
   useEffect(() => {
     // preventScroll: on phones the sheet is still growing, so a scrolling focus would leave the card cut off.
     // Instead the card's scroll area starts at the top, so the band and name are visible. On desktop the panel header
-    // shares that scroll area; if it is tall enough (Layers or Amenities open) to push the card out of view, scroll
+    // shares that scroll area; if it is tall enough (Amenities open) to push the card out of view, scroll
     // to the card itself instead.
     const heading = headingRef.current
     heading?.focus({ preventScroll: true })
