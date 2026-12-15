@@ -58,7 +58,7 @@ Notes on "region-wide" cells:
 | Water | 15 | 0 | 0 | 2 (Fuquay-Varina, Cary's Durham part) |
 | Art & community | 13 | 2 | 0 | 0 |
 
-These counts overstate usable coverage. Trails alone are a `gap` in Wendell and Zebulon, and thin in Knightdale (one trail), Garner, Rolesville, Morrisville and Fuquay-Varina (updated after #67; see "Parks and trails status by town"). Public art alone has a source in only 3 rows (Cary, Raleigh, Apex). Birds have a source in every row, but only a restricted one plus a per-record one. A town chip should not read "complete" for a theme without a usable source (section 6).
+These counts overstate usable coverage. Trails alone are a `gap` in Wendell and Zebulon, and thin in Knightdale (one trail), Garner, Rolesville, Morrisville and Fuquay-Varina (updated after #67; see "Parks and trails status by town"). Public art alone has a source in only 3 rows (Cary, Raleigh, Apex). Birds have a source in every row, but only a restricted one plus a per-record one. A town in the picker should not read "complete" for a theme without a usable source (section 6).
 
 ### Parks and trails status by town
 

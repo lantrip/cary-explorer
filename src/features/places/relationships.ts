@@ -122,8 +122,8 @@ function labelFor(rel: ReleasedRelationship, placeId: string, other: Place, self
 
 const isWatershed = (r: ReleasedRelationship) => r.kind === 'contained' && r.basis === 'watershed'
 
-/** A water place that is not a watershed polygon: a named stream (USGS hydrography). */
-const isCreek = (p: Place) => p.category === 'water' && !/watershed$/i.test(p.name)
+/** A named stream (USGS hydrography). */
+const isCreek = (p: Place) => p.category === 'creek'
 
 /** Contained and along links come first, then curated, then nearby (closest first). */
 function rank(r: ReleasedRelationship): number {

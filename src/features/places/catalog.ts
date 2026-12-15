@@ -40,6 +40,15 @@ function parseSource(item: unknown, index: number, ids: Set<string>): Source {
   }
 }
 
+/**
+ * The category a released place gets in the app. The released data still says "water" for creeks and watersheds;
+ * a watershed polygon has an id starting "watershed-", every other water place is a creek. Other values pass through.
+ */
+export function appCategory(rawCategory: string, id: string): string {
+  if (rawCategory !== 'water') return rawCategory
+  return id.startsWith('watershed-') ? 'watershed' : 'creek'
+}
+
 function parsePlace(
   item: unknown,
   index: number,
@@ -56,10 +65,11 @@ function parsePlace(
   if (!Array.isArray(item.aliases) || !item.aliases.every(nonEmpty)) {
     return fail('aliases must be an array of non-empty strings')
   }
-  if (typeof item.category !== 'string' || !Object.hasOwn(CATEGORY_THEME, item.category)) {
+  const mapped = typeof item.category === 'string' ? appCategory(item.category, item.id) : undefined
+  if (mapped === undefined || !Object.hasOwn(CATEGORY_THEME, mapped)) {
     return fail(`unknown category "${String(item.category)}"`)
   }
-  const category = item.category as CategoryId
+  const category = mapped as CategoryId
   if (!nonEmpty(item.municipality)) return fail('municipality must be a non-empty string')
   if (!nonEmpty(item.county)) {
     return fail('county must be a non-empty string')

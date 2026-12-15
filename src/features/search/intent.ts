@@ -2,7 +2,8 @@
 // Anything that does not match exactly returns null, so plain name search runs unchanged.
 //
 // Category words (singular or plural, case and punctuation ignored): park, trail (also greenway), history (also historic
-// site), wildlife, water, art (also public art), community (also community center), fire station (also firehouse).
+// site), wildlife, creek (also stream), watershed, water (both creeks and watersheds), art (also public art), community
+// (also community center), fire station (also firehouse), library.
 // "playground", "restroom" and other amenities are NOT categories and are not mapped here. Several categories may be joined
 // with "and"/"or" ("parks and trails in Cary"). A leading "show (me)", "find", "list" or "all" is ignored.
 // Towns: a town label or slug ("Holly Springs", "holly-springs"), optionally after "town of"/"city of"; "unincorporated" and
@@ -32,31 +33,38 @@ export interface IntentContext {
   search?: PlaceSearch
 }
 
-const CATEGORY_WORDS: Readonly<Record<string, CategoryId>> = {
-  park: 'park',
-  parks: 'park',
-  trail: 'trail',
-  trails: 'trail',
-  greenway: 'trail',
-  greenways: 'trail',
-  history: 'history',
-  'historic site': 'history',
-  'historic sites': 'history',
-  wildlife: 'wildlife',
-  water: 'water',
-  art: 'art',
-  'public art': 'art',
-  community: 'community',
-  'community center': 'community',
-  'community centers': 'community',
-  'fire station': 'fire-station',
-  'fire stations': 'fire-station',
-  firehouse: 'fire-station',
-  firehouses: 'fire-station',
-  library: 'library',
-  libraries: 'library',
-  'public library': 'library',
-  'public libraries': 'library',
+/** A word may stand for one or more categories: "water" is both creeks and watersheds. */
+const CATEGORY_WORDS: Readonly<Record<string, readonly CategoryId[]>> = {
+  park: ['park'],
+  parks: ['park'],
+  trail: ['trail'],
+  trails: ['trail'],
+  greenway: ['trail'],
+  greenways: ['trail'],
+  history: ['history'],
+  'historic site': ['history'],
+  'historic sites': ['history'],
+  wildlife: ['wildlife'],
+  creek: ['creek'],
+  creeks: ['creek'],
+  stream: ['creek'],
+  streams: ['creek'],
+  watershed: ['watershed'],
+  watersheds: ['watershed'],
+  water: ['creek', 'watershed'],
+  art: ['art'],
+  'public art': ['art'],
+  community: ['community'],
+  'community center': ['community'],
+  'community centers': ['community'],
+  'fire station': ['fire-station'],
+  'fire stations': ['fire-station'],
+  firehouse: ['fire-station'],
+  firehouses: ['fire-station'],
+  library: ['library'],
+  libraries: ['library'],
+  'public library': ['library'],
+  'public libraries': ['library'],
 }
 
 /** Words that may sit between "near this" and the place name ("near this park Bond Park"). */
@@ -86,9 +94,12 @@ function parseCategories(text: string, allowed: readonly CategoryId[]): Category
   const stripped = text.replace(/^(?:show me|show|find|list)\s+/, '').replace(/^all\s+/, '')
   const out: CategoryId[] = []
   for (const raw of stripped.split(/\s+(?:and|or)\s+/)) {
-    const id = CATEGORY_WORDS[raw.trim()]
-    if (!id || !allowed.includes(id)) return null
-    if (!out.includes(id)) out.push(id)
+    const word = raw.trim()
+    // hasOwn: typed text must not reach built-in names such as "constructor".
+    if (!Object.hasOwn(CATEGORY_WORDS, word)) return null
+    const ids = CATEGORY_WORDS[word]
+    if (ids.some((id) => !allowed.includes(id))) return null
+    for (const id of ids) if (!out.includes(id)) out.push(id)
   }
   return out.length > 0 ? out : null
 }

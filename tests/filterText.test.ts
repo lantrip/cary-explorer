@@ -6,8 +6,8 @@ import { ALL_THEME_IDS } from '../src/lib/urlState'
 import type { CategoryId, ThemeId } from '../src/types/place'
 
 const ALL = [...ALL_THEME_IDS]
-const DATA: CategoryId[] = ['park', 'trail', 'history', 'wildlife', 'water', 'community', 'fire-station', 'library']
-const COUNTS = { park: 10, trail: 5, community: 8, 'fire-station': 89, library: 23, water: 229 }
+const DATA: CategoryId[] = ['park', 'trail', 'history', 'wildlife', 'creek', 'watershed', 'community', 'fire-station', 'library']
+const COUNTS = { park: 10, trail: 5, community: 8, 'fire-station': 89, library: 23, creek: 172, watershed: 57 }
 
 describe('filter text', () => {
   it('formats counts with thousands separators', () => {
@@ -60,7 +60,7 @@ describe('theme places and text', () => {
   it('ignores geometry layers and categories without data', () => {
     const selection = resolveLayers(ALL, { 'proposed-trails': true })
     expect(themePlaces('parks-trails', DATA, selection, COUNTS)).toEqual({ shown: 15, total: 15 })
-    expect(themePlaces('parks-trails', ['water'], selection, COUNTS)).toEqual({ shown: 0, total: 0 })
+    expect(themePlaces('parks-trails', ['creek', 'watershed'], selection, COUNTS)).toEqual({ shown: 0, total: 0 })
   })
   it('says "1 place" for a single place', () => {
     expect(themeSwitchName('History', 1, 1)).toBe('History, 1 place')

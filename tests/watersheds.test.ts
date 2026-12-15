@@ -136,8 +136,8 @@ describe('watershed relationship wording', () => {
   const byId = new Map(
     [
       place('park', 'Example Park'),
-      place('w1', 'Crabtree Creek watershed', 'water'),
-      place('w2', 'Walnut Creek watershed', 'water'),
+      place('w1', 'Crabtree Creek watershed', 'watershed'),
+      place('w2', 'Walnut Creek watershed', 'watershed'),
       place('n1', 'Near One'),
       place('n2', 'Near Two'),
       place('trail', 'Example Greenway', 'trail'),
@@ -208,7 +208,7 @@ describe('published data', () => {
   const read = (p: string) => JSON.parse(readFileSync(p, 'utf8'))
   const catalog = parseCatalog(read(release.catalogPath))
   const rels = read(release.relationshipsPath).relationships as { from: string; to: string; kind: string; basis?: string }[]
-  const water = catalog.places.filter((p) => p.category === 'water')
+  const water = catalog.places.filter((p) => p.category === 'creek' || p.category === 'watershed')
   const waterIds = new Set(water.map((p) => p.id))
   const links = rels.filter((r) => r.basis === 'watershed')
 

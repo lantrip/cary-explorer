@@ -7,7 +7,8 @@ import { selectCardFields, showsParkVisitFields } from '../src/features/places/p
 describe('which cards show the park visit fields', () => {
   it('hides the not-verified block for fire stations, watersheds and creeks (water)', () => {
     expect(showsParkVisitFields('fire-station')).toBe(false)
-    expect(showsParkVisitFields('water')).toBe(false)
+    expect(showsParkVisitFields('creek')).toBe(false)
+    expect(showsParkVisitFields('watershed')).toBe(false)
   })
   it('keeps it for parks, trails and every other category', () => {
     for (const c of ['park', 'trail', 'history', 'wildlife', 'art', 'community'] as const) expect(showsParkVisitFields(c), c).toBe(true)
@@ -37,6 +38,7 @@ describe('library category', () => {
     expect(park.unknown.map((f) => f.key)).toEqual(['restrooms'])
     expect(park.wheelchairUnknown).toBe(true)
     expect(selectCardFields('fire-station', fields).known.map((f) => f.key)).toEqual(['address'])
-    expect(selectCardFields('water', fields).unknown).toEqual([])
+    expect(selectCardFields('creek', fields).unknown).toEqual([])
+    expect(selectCardFields('watershed', fields).unknown).toEqual([])
   })
 })

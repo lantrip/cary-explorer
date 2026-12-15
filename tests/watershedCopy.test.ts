@@ -45,8 +45,8 @@ describe('basin on cards', () => {
     [
       mk('p', 'Park', 'park'),
       mk('lonely', 'Lonely Park', 'park'),
-      mk('w', 'Upper Crabtree Creek watershed', 'water', 'Part of the Neuse River Basin (HUC-8 Upper Neuse).'),
-      mk('w2', 'Foo watershed', 'water', 'USGS subwatershed 1.'),
+      mk('w', 'Upper Crabtree Creek watershed', 'watershed', 'Part of the Neuse River Basin (HUC-8 Upper Neuse).'),
+      mk('w2', 'Foo watershed', 'watershed', 'USGS subwatershed 1.'),
     ].map((p) => [p.id, p]),
   )
   const idx = indexRelationships(

@@ -15,7 +15,7 @@ function useWatershedFeatures(): WatershedFeature[] | null {
   return useMemo(() => {
     // A layer that failed to load would turn into a wrong "not in a watershed", so say nothing then.
     if (status !== 'ready') return null
-    const water = new Set(places.filter((p) => p.category === 'water').map((p) => p.id))
+    const water = new Set(places.filter((p) => p.category === 'watershed').map((p) => p.id))
     const out: WatershedFeature[] = []
     for (const f of areas) {
       const placeId = f.get('placeId') as string

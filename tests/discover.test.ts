@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { readRelease } from '../pipeline/lib/release.mjs'
+import { parseCatalog } from '../src/features/places/catalog'
 import { discoverFor, sourceVintage, type DiscoverResult } from '../src/features/places/discover'
 import { indexRelationships, parseRelationships } from '../src/features/places/relationships'
 import { CATEGORY_THEME } from '../src/features/themes/themes'
@@ -9,7 +10,7 @@ import type { Place } from '../src/types/place'
 
 const dataDir = fileURLToPath(new URL('../public/data', import.meta.url))
 const release = readRelease(dataDir)
-const catalog = JSON.parse(readFileSync(release.catalogPath, 'utf8')) as { places: Place[]; sources: { id: string; name: string; retrievedAt?: string }[] }
+const catalog = parseCatalog(JSON.parse(readFileSync(release.catalogPath, 'utf8')))
 const rels = parseRelationships(JSON.parse(readFileSync(release.relationshipsPath, 'utf8')))
 const index = indexRelationships(rels)
 const byId = new Map(catalog.places.map((p) => [p.id, p]))
@@ -68,8 +69,8 @@ describe('discoverFor selection rules', () => {
   const places = new Map<string, Place>(
     [
       mk('park', 'Test Park', 'park'),
-      mk('creek', 'Test Creek', 'water'),
-      mk('ws', 'Upper Test Creek watershed', 'water', { description: 'Part of the Neuse River Basin (HUC-8 Upper Neuse).' }),
+      mk('creek', 'Test Creek', 'creek'),
+      mk('ws', 'Upper Test Creek watershed', 'watershed', { description: 'Part of the Neuse River Basin (HUC-8 Upper Neuse).' }),
       mk('t1', 'Alpha Trail', 'trail'),
       mk('t2', 'Beta Trail', 'trail'),
       mk('cur', 'Curated Spot', 'community' as Place['category']),

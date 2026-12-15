@@ -80,13 +80,13 @@ describe('pin styles', () => {
   })
 
   it('svg carries the theme colour, white ring and the category icon path', () => {
-    const svg = buildPinSvg('water', '#2C6E9E', 'default')
+    const svg = buildPinSvg('creek', '#2C6E9E', 'default')
     expect(svg).toContain('#2C6E9E')
     expect(svg).toContain('stroke="#ffffff"')
-    expect(svg).toContain(CATEGORY_ICON.water)
-    expect(buildPinSvg('water', '#2C6E9E', 'hover')).toContain('fill-opacity')
-    expect(buildPinSvg('water', '#2C6E9E', 'selected')).toContain('#1F6F5C')
-    expect(buildPinSvg('water', '#2C6E9E', 'default')).toContain('M20 1.5C9.8 1.5')
+    expect(svg).toContain(CATEGORY_ICON.creek)
+    expect(buildPinSvg('creek', '#2C6E9E', 'hover')).toContain('fill-opacity')
+    expect(buildPinSvg('creek', '#2C6E9E', 'selected')).toContain('#1F6F5C')
+    expect(buildPinSvg('creek', '#2C6E9E', 'default')).toContain('M20 1.5C9.8 1.5')
   })
 
   it('cluster style shows the count', () => {

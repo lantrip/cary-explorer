@@ -54,7 +54,7 @@ Working choice: take county polygons from Census, Cary from Cary open data, and 
 ### Town filters (12 towns)
 
 - **Default: full incorporated limit of the town, all county parts**, because someone who picks "Apex" expects Apex. This is the same rule as Cary's core.
-- **Coverage label** under the town chip and in the info panel:
+- **Coverage label** under the town picker and in the info panel:
   - The note is built at runtime from the catalog, never typed per town: "Parks: N · Trails: N in this town's data", plus a count for each other theme that has places. A theme with no places in the town is a gap ("[Theme] places for [Town] aren't in the app yet.").
   - Towns that cross the county line (Apex, Morrisville, Raleigh, Wake Forest) add: "Part of [Town] is in [Chatham / Durham / Franklin] County; places there aren't counted here and show only if they're near Wake." Places in that part carry the county's name, so the town filter does not list them.
 - **Unincorporated Wake stays discoverable**: places inside Wake but in no town limit get town = none and appear in "All places" and an "Unincorporated Wake" filter option. Never hide them because they have no town.
