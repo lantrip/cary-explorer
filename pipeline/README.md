@@ -127,7 +127,7 @@ The team can add its own places in a Google Sheet (#132). Only the **curated pla
 |--------|--------|-----------------|
 | `id` | yes | Stable lowercase slug (a-z, 0-9, single hyphens, up to 60 characters), unique in the sheet. The place id is `team-` plus this (the prefix is not doubled). Never change it once published. |
 | `name` | yes | Place name. |
-| `category` | yes | A category id: `park`, `trail`, `history`, `wildlife`, `creek`, `watershed`, `art`, `community`, `fire-station`, `library`, `drop-off`. |
+| `category` | yes | A category id: `park`, `history`, `wildlife`, `art`, `community`, `fire-station`, `library`, `drop-off`. `trail`, `creek` and `watershed` are not allowed, because a sheet row is a single point and those need a line or an outline. |
 | `lat`, `lon` | yes | Decimal degrees (WGS84), inside the study area. |
 | `description` | yes | One or two plain sentences in our own words, up to 280 characters. |
 | `website` | no | An `https://` link. |
@@ -141,7 +141,7 @@ The team can add its own places in a Google Sheet (#132). Only the **curated pla
 
 **What the snapshot keeps.** Up to 1 MB is downloaded. Only the columns in the table are kept (names, emails or notes in extra columns never reach the repo) and only rows with `publish` = `yes`. The result is `pipeline/sources/team/curated-places/{data.json,meta.json}`; each row keeps its sheet row number. If the link is unset, an existing snapshot is left alone.
 
-**What the build rejects.** Each published row is checked, and a row with any of these problems is skipped and never published: missing, invalid or duplicate `id`; an id already used by another place; empty `name`; unknown `category`; `lat` or `lon` not a number or outside the study area; empty or too long `description`; `website` not https; `updated` not a real date; any text cell that looks like an email address or a phone number. Bad rows never fail the release.
+**What the build rejects.** Each published row is checked, and a row with any of these problems is skipped and never published: missing, invalid or duplicate `id`; an id already used by another place; empty `name`; unknown `category`; a line or area category (`trail`, `creek`, `watershed`); `lat` or `lon` not a number or outside the study area; empty or too long `description`; `website` not https; `updated` not a real date; any text cell that looks like an email address or a phone number. Bad rows never fail the release.
 
 **Where problems show up.** The build prints `team-curated-places: N curated rows skipped` with one line per problem (row number, column and reason, never the cell text) and adds `teamContent` (`published`, `skipped`, `problems`) to `pipeline/.last-run.json`. The refresh PR body quotes that file under "Refresh report", so the team sees the problems there.
 
