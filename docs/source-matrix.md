@@ -343,6 +343,18 @@ How the import works: `maps.wake.gov` still times out from this network, so the 
 [cary-facpts]: https://maps-apis.carync.gov/server/rest/services/Facilities/Facilities/FeatureServer/0
 [nc-hist]: https://services.nconemap.gov/secure/rest/services/Imagery/Orthoimagery_2010/ImageServer
 [ncnhp-managed]: https://ncnhde.natureserve.org/arcgis/rest/services/NC_Public/Managed_Areas/MapServer/0
+[cary-limits]: https://maps-apis.carync.gov/server/rest/services/Boundaries/AdministrativeAreas/FeatureServer/2
+[cary-etj]: https://maps-apis.carync.gov/server/rest/services/Boundaries/AdministrativeAreas/FeatureServer/3
+[cary-portal-limits]: https://data.townofcary.org/explore/dataset/cary-corporate-limits/
+[cary-annex]: https://data.townofcary.org/explore/dataset/annexations/
+[wake-limits]: https://maps.wake.gov/arcgis/rest/services/Jurisdictions/Jurisdictions/MapServer/0
+[wake-waste]: https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/Solid_Waste_Facilities/FeatureServer/0
+[wake-waste-item]: https://www.arcgis.com/home/item.html?id=055ab3fc32b54121bb407fe559376d39
+[cary-parking]: https://services2.arcgis.com/l4TwMwwoiuEVRPw9/arcgis/rest/services/vw_Downtown_Cary_Parking_Information/FeatureServer/0
+[cary-parking-item]: https://www.arcgis.com/home/item.html?id=27be5f60c8694d79be324713f67a4a6e
+[cary-cip]: https://maps-apis.carync.gov/server/rest/services/Projects/Projects/FeatureServer/0
+[cary-cip-item]: https://www.arcgis.com/home/item.html?id=c7807d01dff14c7ca406d9dff595c13b
+[osm]: https://www.openstreetmap.org/
 
 ## 10. USGS Watershed Boundary Dataset (#22)
 
@@ -410,9 +422,30 @@ Checked on 2026-11-16. This is research only and nothing was imported. Go means 
 
 ### Licence requests to add
 
-- Town of Cary: GoCary GTFS, public trees, easements and river buffers, facility site points.
+- Town of Cary: GoCary GTFS, public trees, easements and river buffers, facility site points, ETJ outline, downtown parking, capital projects.
 - GoTriangle: GTFS.
 - Wake County GIS: community gardens.
 - NC Geological Survey: geologic map.
 - NC OneMap: orthoimagery tiles and the historical image services.
 - NC Natural Heritage Program: managed areas.
+
+## 12. Civic layers (#137, #138, #139, #141)
+
+Checked on 2026-12-15. Research only; nothing was imported. These layers go under the Civic category (#129) once it exists.
+
+| Layer | Dataset | Publisher | Type, size | Updated | Licence (status) | Verdict |
+|-------|---------|-----------|------------|---------|------------------|---------|
+| Cary town limits | [Cary corporate limits][cary-portal-limits] (layer 2 of [Administrative Areas][cary-limits]) | Town of Cary | Polygon, 1 feature (62.4 sq mi) | Portal 2026-12-12; source layer 2026-12-11 | CC0 1.0 (open) | Can enable |
+| Cary ETJ | Layer 3 of [Administrative Areas][cary-etj] | Town of Cary | Polygon, 1 feature (about 58.0 sq mi) | No edit date; `LASTUPDATE` field not checked | Unclear (not on portal, no licence) | Blocked: licence unclear |
+| Wake drop-off sites | [Solid Waste Facilities][wake-waste] (item [here][wake-waste-item]) | Wake County GIS | Point, 21 sites (12 convenience centers) | Item 2026-03-03 | CC BY 4.0 (open, checked in item licence) | Can enable; show as nearby |
+| Downtown Cary parking | [Downtown Parking Information][cary-parking] (item [here][cary-parking-item]) | Town of Cary | Point, 13 sites | Layer edited 2026-04-10; item 2023-10-11 | Unclear (licence, access and description all empty) | Blocked: licence unclear |
+| Cary capital projects | [Capital Improvement Projects][cary-cip] (item [here][cary-cip-item]) | Town of Cary | Polygon, 378 projects | Item 2026-04-02; last edit 2026-03-04 | Unclear (licence empty) | Blocked: licence unclear |
+| Plate-reader cameras | Nodes tagged `surveillance:type=ALPR` in [OpenStreetMap][osm] | OpenStreetMap contributors (community-mapped) | Point, about 93 nodes in a box around Cary, Raleigh, Morrisville and Apex | Live, volunteer edits (the copy queried was dated 2026-07-28) | ODbL (open; not yet approved, see #142) | Team decision needed |
+| Wake County corporate limits (extra) | [Jurisdictions, layer 0][wake-limits] | Wake County GIS | Polygon, count not checked (host did not respond) | Item 2026-12-14 | Unclear (liability disclaimer only) | Not needed; Cary's limits are open |
+
+### Notes
+
+- **#137:** Town limits are open (CC0 1.0 on Cary's portal), so they can be enabled. The ETJ layer is not on the portal and has no licence, so it stays blocked until Cary states its terms. Both layers use NC State Plane feet, so request WGS84 from the service, and label the map as approximate, not a legal boundary. A later add could be the portal's [annexations][cary-annex] dataset (CC0, 927 records) for recent annexations.
+- **#138:** None of the 21 sites is in Cary (nearest are in Morrisville, Apex and New Hill), so show them as nearby, and say the 12 convenience centers are for Wake residents only (`OPENTO`). Use the production service (fields `HOURS`, `ADDRESS`, `MATERIALS`) and skip the TEST/dev copy. Downtown parking stays blocked: every row says Free in `ParkingCost`, but there is no licence, and the time limits in `ParkingHours` must show too.
+- **#139:** There is no licence, so it stays blocked. Budget is filled on 124 of 378 rows, there are no start or end dates, and `Status` cannot tell finished projects from planned ones. If it is ever enabled, call the field a budget, not a cost, and drop `created_user`, `last_edited_user` and `CATNO`.
+- **#141:** No official source publishes camera locations: Cary and Wake publish none, and Raleigh publishes only policy and counts. The only location source is OpenStreetMap (ODbL, pending #142), with about 93 mapped nodes in a box around Cary, Raleigh, Morrisville and Apex; these are volunteer-mapped and likely incomplete. Go or no-go is a team decision; if it goes ahead, use a saved snapshot, not live Overpass queries.
