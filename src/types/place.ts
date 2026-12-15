@@ -64,4 +64,6 @@ export interface Source {
   url: string
   license?: string
   retrievedAt?: string
+  /** When the publisher last changed the data, if the release states it. */
+  sourceModified?: string
 }

@@ -72,6 +72,10 @@ Code that reads published data resolves paths through `pipeline/lib/release.mjs`
 
 Every feature in `layers/greenways.<h>.geojson` has `{ placeId, status, outsideCore }`, with `status` either `"existing"` or `"proposed"`. A greenway place gets its existing lines first, then its proposed lines (each split into core and outside-core parts). Proposed segments are included only when their normalized name matches a greenway that already became a place, so proposed-only greenways add no places or features. Place centroid, bbox and visit fields come from existing segments only.
 
+## Town limits layer
+
+`cary/cary-corporate-limits` (source id `cary-town-limits`, Town of Cary open data portal, CC0 1.0) is the one polygon of Cary's corporate limits. `build-catalog.mjs` simplifies it to 10 m (`TOWN_LIMITS_SIMPLIFY_M`), rounds to 5 decimals and writes `layers/town-limits.<h>.geojson`: one MultiPolygon feature with only `{ source }` (no name, area or placeId). It is an outline, not a place: no catalog place, id, search result or town assignment uses it. The source is listed in the catalog sources (so Credits show it) with `recordCount` 0, and `validateRelease` checks the layer holds exactly one polygon feature inside the study area. The ETJ is not included (no licence). Refresh just this source with `npm run data:snapshot -- --only cary-town-limits`.
+
 ## Regional trails (Wake greenways)
 
 `wake/greenways` (Wake County, CC BY 4.0) feeds trail places outside Cary. `build-catalog.mjs` leaves out Cary-owned and private segments, groups the rest by `TRAIL_NAME` (else `CORRIDOR_NAME`), keeps groups of at least 0.5 mi that are not connectors, street-side paths or street names, and skips a trail whose name matches an existing place with a vertex within 1 km of it (logged as `dedupe skip: Wake greenway ...`). Kept trails become `wake-greenway-<slug>` places (category `trail`, town by Census place point-in-polygon) and `existing` features in the greenways layer, simplified to 5 m (`WAKE_GREENWAY_SIMPLIFY_M`) to stay inside the layer budget. Park entrances are not turned into places.

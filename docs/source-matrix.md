@@ -105,6 +105,7 @@ Duplicate and stale layers that lost to a better one are listed in section 4.
 | nhd | [USGS NHD flowlines][nhd] | US Geological Survey | [REST][nhd] | Line | Cary bbox about 1,881 | not stated | open (USGS, public domain by default; terms page not read) | polygon intersect |
 | cary-pts | [Cary park points][cary-pts] | Town of Cary | [REST][cary-pts] | Point | 36 | 2026-10-31 | open (CC0) | whole layer is Cary |
 | cary-poly | [Cary park polygons][cary-poly] | Town of Cary | [REST][cary-poly] | Polygon | 34 | not stated | unclear (not in catalog) | whole layer is Cary |
+| cary-town-limits | [Cary corporate limits][cary-portal-limits] | Town of Cary | [portal][cary-portal-limits] | Polygon | 1 (29 parts) | 2026-12-12 | open (CC0 1.0) | whole layer is Cary. Outline only (#137), not a place source |
 | cary-gw | [Cary greenways, existing and proposed][cary-gw] | Town of Cary | [REST][cary-gw] | Line | 1,098 (648 existing, 450 proposed) | 2026-12-13 weekly | open (CC0) | whole layer; Chatham/Durham by point-in-polygon |
 | cary-art | [Cary public art][cary-art] | Town of Cary | [REST][cary-art] | Point | 48 | 2022-03-09 | unclear (no licence, not in catalog) | whole layer is Cary |
 | cary-hydro | [Cary NaturalResources/Hydro][cary-hydro] | Town of Cary | [REST][cary-hydro] | Line / polygon | Wake creeks 96,107; Chatham creeks 6,094 | not stated | unclear (no licence stated) | separate Wake and Chatham layers |
@@ -436,7 +437,7 @@ Checked on 2026-12-15. Research only; nothing was imported. These layers go unde
 
 | Layer | Dataset | Publisher | Type, size | Updated | Licence (status) | Verdict |
 |-------|---------|-----------|------------|---------|------------------|---------|
-| Cary town limits | [Cary corporate limits][cary-portal-limits] (layer 2 of [Administrative Areas][cary-limits]) | Town of Cary | Polygon, 1 feature (62.4 sq mi) | Portal 2026-12-12; source layer 2026-12-11 | CC0 1.0 (open) | Can enable |
+| Cary town limits | [Cary corporate limits][cary-portal-limits] (layer 2 of [Administrative Areas][cary-limits]) | Town of Cary | Polygon, 1 feature (62.4 sq mi) | Portal 2026-12-12; source layer 2026-12-11 | CC0 1.0 (open) | Imported (#137) as an outline layer |
 | Cary ETJ | Layer 3 of [Administrative Areas][cary-etj] | Town of Cary | Polygon, 1 feature (about 58.0 sq mi) | No edit date; `LASTUPDATE` field not checked | Unclear (not on portal, no licence) | Blocked: licence unclear |
 | Wake drop-off sites | [Solid Waste Facilities][wake-waste] (item [here][wake-waste-item]) | Wake County GIS | Point, 21 sites (12 convenience centers) | Item 2026-03-03 | CC BY 4.0 (open, checked in item licence) | Imported (#138): 20 places, 1 businesses-only site skipped |
 | Downtown Cary parking | [Downtown Parking Information][cary-parking] (item [here][cary-parking-item]) | Town of Cary | Point, 13 sites | Layer edited 2026-04-10; item 2023-10-11 | Unclear (licence, access and description all empty) | Blocked: licence unclear |

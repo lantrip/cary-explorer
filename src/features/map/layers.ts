@@ -34,7 +34,7 @@ const projectLine = (line: number[][]) => line.map(project)
 const projectPolygon = (rings: number[][][]) => rings.map(projectLine)
 
 /** GeoJSON geometry (EPSG:4326) to an OpenLayers geometry (EPSG:3857), or null when it is not a usable line or polygon. */
-function buildGeometry(raw: unknown): { geometry: Geometry; kind: GeometryKind } | null {
+export function buildGeometry(raw: unknown): { geometry: Geometry; kind: GeometryKind } | null {
   if (!isRecord(raw)) return null
   const c = raw.coordinates
   switch (raw.type) {

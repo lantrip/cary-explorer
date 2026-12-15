@@ -12,6 +12,7 @@ import { emptyAmenitiesText } from '../places/amenities'
 import { useLayerSearch } from '../search/useLayerSearch'
 import { useMapStatus } from './mapStatus'
 import { useGeometryLayers } from './layers'
+import { sourceDateOf, TOWN_LIMITS_SOURCE_ID, townLimitsNoteText, useTownLimits } from './townLimits'
 
 const cardClass =
   'pointer-events-auto w-full max-w-sm rounded-2xl border border-line bg-white p-6 text-ink shadow-md'
@@ -33,8 +34,8 @@ function Card({ title, body, children }: { title: string; body: string; children
 
 export function MapNotes() {
   const isDesktop = useIsDesktop()
-  const { status, error, retry } = usePlaces()
-  const { places: visible, amenityEmpty } = useFilteredPlaces()
+  const { status, error, retry, sources } = usePlaces()
+  const { places: visible, amenityEmpty, layers: layerSelection } = useFilteredPlaces()
   const amenityFilters = useAppStore((s) => s.amenityFilters)
   const panelCollapsed = useAppStore((s) => s.panelCollapsed)
   const noThemes = useAppStore((s) => s.activeThemes.length === 0)
@@ -120,6 +121,15 @@ export function MapNotes() {
       </div>
     ) : null
 
+  // Only once the outline has loaded, so a release without the file shows nothing.
+  const townLimits = useTownLimits(layerSelection.includes('town-limits'))
+  const townLimitsNote =
+    layerSelection.includes('town-limits') && townLimits.status === 'ready' ? (
+      <p className="pointer-events-auto rounded-2xl border border-line bg-white px-4 py-2 text-sm text-ink-muted shadow-md">
+        {townLimitsNoteText(sourceDateOf(sources.find((s) => s.id === TOWN_LIMITS_SOURCE_ID)))}
+      </p>
+    ) : null
+
   const mapNote =
     mapStatus.state === 'unavailable' ? (
       <Card
@@ -154,6 +164,7 @@ export function MapNotes() {
       {mapNote}
       {catalogNote}
       {layerNote}
+      {townLimitsNote}
     </div>
   )
 }

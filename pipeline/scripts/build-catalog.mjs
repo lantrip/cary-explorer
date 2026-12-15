@@ -57,6 +57,9 @@ export function registryLicenceStatus(registry, catalogId) {
 
 const PARK_LEVELS = new Set(['Existing Park', 'Natural Area', 'Community Use Facility'])
 const GREENWAY_MIN_MILES = 0.5
+/** The town-limits outline: Douglas-Peucker tolerance in metres and published precision (about 1 m). */
+export const TOWN_LIMITS_SIMPLIFY_M = 10
+const TOWN_LIMITS_DECIMALS = 5
 const GREENWAY_EXCLUDE = /connector|street-side|sidewalk|side path/i
 const COORD_DECIMALS = 6
 const WATER_COORD_DECIMALS = 5
@@ -304,6 +307,13 @@ const fmtNumber = (n) => {
   if (n >= 10) return String(Math.round(n))
   const r = Math.round(n * 10) / 10
   return r === 0 ? 'under 0.1' : String(r)
+}
+
+/** The corporate-limits snapshot as one simplified MultiPolygon feature (no name or area properties, no place). */
+export function townLimitsFeatures(features) {
+  const polygons = features.flatMap((f) => (f.geometry?.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry?.type === 'MultiPolygon' ? f.geometry.coordinates : []))
+  const simplified = simplifyPolygons(polygons, TOWN_LIMITS_SIMPLIFY_M)
+  return [{ type: 'Feature', properties: { source: 'cary-town-limits' }, geometry: { type: 'MultiPolygon', coordinates: simplified } }]
 }
 
 function roundGeometry(geometry, decimals) {
@@ -567,6 +577,8 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
   })
   const parksMeta = readJson(join(cary('parks-and-recreation-feature-polygons'), 'meta.json'))
   const greenMeta = readJson(join(cary('proposed-greenway-trails'), 'meta.json'))
+  const limitsMeta = readJson(join(cary('cary-corporate-limits'), 'meta.json'))
+  const limitsData = readJson(join(cary('cary-corporate-limits'), 'data.geojson'))
   const idsPath = join(ROOT, 'pipeline', 'ids.json')
   const aliasPath = join(ROOT, 'pipeline', 'aliases.json')
   const aliasMap = readOptional(aliasPath, {})
@@ -1146,6 +1158,16 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
     })
   }
 
+  // The town-limits outline is a layer only (no place, id or search result). Its source is listed so Credits show it.
+  sources.push({
+    id: 'cary-town-limits',
+    title: title('cary-town-limits'),
+    name: 'Town of Cary',
+    url: limitsMeta.url,
+    license: 'CC0 1.0',
+    retrievedAt: limitsMeta.retrievedAt,
+  })
+
   const placeIds = new Set(places.map((p) => p.id))
   const details = buildDetails(places, visitCtx, entrancesData.features, aliasMap, {
     wake: verifiedDate(wakeMeta),
@@ -1182,7 +1204,7 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
   }
   // Registry fields for the release manifest (decision 19): credit string, publisher modified date, coverage.
   const metaBySource = {
-    'cary-parks': parksMeta, 'cary-greenways': greenMeta, 'cary-park-features': featuresMeta, 'wake-parks': wakeMeta,
+    'cary-parks': parksMeta, 'cary-greenways': greenMeta, 'cary-town-limits': limitsMeta, 'cary-park-features': featuresMeta, 'wake-parks': wakeMeta,
     'wake-park-entrances': entrancesMeta, 'wake-fire-stations': fireMeta, 'wake-libraries': libMeta, 'wake-solid-waste': wasteMeta, 'wake-greenways': wakeGreenMeta,
     'usgs-wbd-huc12': wbdMeta, 'usgs-3dhp-streams': streamsMeta,
   }
@@ -1204,12 +1226,12 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
   // Every geometry that reaches a published layer is repaired (after rounding, so rounding collapses are caught too).
   const sourceOfPlace = new Map(places.map((p) => [p.id, p.sourceIds?.[0]]))
   const geometryRepair = newReport()
-  const layer = (features, decimals) =>
+  const layer = (features, decimals, sourceOf = (f) => sourceOfPlace.get(f.properties.placeId)) =>
     ({
       type: 'FeatureCollection',
       features: repairFeatures(
         features.map((f) => ({ ...f, geometry: roundGeometry(f.geometry, decimals) })),
-        (f) => sourceOfPlace.get(f.properties.placeId),
+        sourceOf,
         { into: geometryRepair },
       ).features,
     })
@@ -1219,6 +1241,7 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
     'layers/parks.geojson': JSON.stringify(layer(parkFeatures, COORD_DECIMALS)) + '\n',
     'layers/greenways.geojson': JSON.stringify(layer(greenFeatures, COORD_DECIMALS)) + '\n',
     'layers/water.geojson': JSON.stringify(layer(waterFeatures, WATER_COORD_DECIMALS)) + '\n',
+    'layers/town-limits.geojson': JSON.stringify(layer(townLimitsFeatures(limitsData.features), TOWN_LIMITS_DECIMALS, () => 'cary-town-limits')) + '\n',
     'relationships.json': JSON.stringify(relationships, null, 1) + '\n',
     'collections.json': JSON.stringify(buildCollections(catalog.places, details, { trailMiles }), null, 1) + '\n',
   }

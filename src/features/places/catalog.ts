@@ -37,6 +37,8 @@ function parseSource(item: unknown, index: number, ids: Set<string>): Source {
     url: item.url,
     license: item.license as string | undefined,
     retrievedAt: item.retrievedAt as string | undefined,
+    // Optional; an unparseable value is dropped rather than failing the catalog.
+    sourceModified: typeof item.sourceModified === 'string' && Number.isFinite(Date.parse(item.sourceModified)) ? item.sourceModified : undefined,
   }
 }
 

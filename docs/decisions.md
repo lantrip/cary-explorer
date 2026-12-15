@@ -437,6 +437,16 @@ Sources by field: Wake parks layer for `wake-park-*` places (flags, ADDRESS plus
 
 **Applies to:** `pipeline/lib/dropoffs.mjs`, `pipeline/scripts/build-catalog.mjs`, `src/features/themes/taxonomy.ts`, `src/features/search/intent.ts`, `docs/sources.md`, #138.
 
+## 42. Cary town limits outline (#137)
+
+**Context:** Visitors need to see where Cary's edge is. Cary publishes its corporate limits on the open data portal (`cary-corporate-limits`, CC0 1.0, portal modified 2026-12-12). The extraterritorial jurisdiction (ETJ) layer has no licence, so it is not used.
+
+**Decision:** The snapshot `cary-town-limits` (`pipeline/sources/cary/cary-corporate-limits/`) is published as a layer artifact, `layers/town-limits.<hash>.geojson`, with one feature. It is simplified at 10 m with 5 decimals: about 2,700 vertices, about 56 KB (15 KB gzipped). The release validator accepts it with no `placeId`, because it has exactly one polygon feature. The app shows it as a geometry layer `town-limits`, "Cary town limits", under Art & community (it moves to Civic with #129), off by default. It loads only when switched on. If the file is missing, the app works as before. It is drawn as a 2.25 px dashed dark-grey line with no fill, just above the basemap and under everything else, and it is never clickable. It adds no places and no search results, and it changes no place's town. When it is on, a map note says it is an approximate Town of Cary outline, not a legal boundary, with the publisher's change date (the source's `sourceModified`, else `retrievedAt`). Catalog source entries may now carry an optional `sourceModified`.
+
+**Consequence:** The outline is for display only. Town membership still comes from decision 17. The ETJ stays out until Cary states its terms (`docs/source-matrix.md`, section 12). Moving the layer to Civic happens with #129.
+
+**Applies to:** `pipeline/scripts/build-catalog.mjs`, `pipeline/lib/validate.mjs`, `src/features/map/townLimits.ts`, `src/features/map/geometryStyles.ts`, `src/features/themes/taxonomy.ts`, #137.
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.

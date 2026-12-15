@@ -1,12 +1,13 @@
 {
- "version": "6c53b07cef50438a",
- "generatedFrom": "2026-12-15T06:59:57.772Z",
+ "version": "574e977c30c48072",
+ "generatedFrom": "2026-12-15T07:32:21.550Z",
  "artifacts": {
-  "catalog": "catalog.81a99c57e03b.json",
+  "catalog": "catalog.1e3991a34d59.json",
   "relationships": "relationships.dda84234074c.json",
   "layers": {
    "greenways": "layers/greenways.2b0764aa38f1.geojson",
    "parks": "layers/parks.d1eed74e5cda.geojson",
+   "town-limits": "layers/town-limits.8e7e34aa592c.geojson",
    "water": "layers/water.acb6378cc0b1.geojson"
   },
   "places": "places/48974aa10325/",
@@ -54,6 +55,21 @@
    "sourceModified": "2026-11-30T23:00:56+00:00",
    "coverage": "Town of Cary",
    "lastSuccess": "2026-12-15T05:58:52.559Z",
+   "ok": true,
+   "cadence": "weekly",
+   "cadenceDays": 7
+  },
+  {
+   "id": "cary-town-limits",
+   "title": "Cary corporate limits",
+   "attribution": "Town of Cary Open Data (CC0 1.0)",
+   "recordCount": 0,
+   "retrievedAt": "2026-12-15T07:32:21.550Z",
+   "licence": "CC0 1.0",
+   "licenceStatus": "open",
+   "sourceModified": "2026-12-12T07:00:33+00:00",
+   "coverage": "Town of Cary",
+   "lastSuccess": "2026-12-15T07:32:21.550Z",
    "ok": true,
    "cadence": "weekly",
    "cadenceDays": 7

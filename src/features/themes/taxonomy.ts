@@ -2,7 +2,7 @@
 // Everything else (colours, labels, defaults, theme and layer lists) is derived from TAXONOMY. Types only are imported, so no cycles.
 import type { CategoryId, ThemeId } from '../../types/place'
 
-export type GeometryLayerId = 'proposed-trails' | 'park-outlines'
+export type GeometryLayerId = 'proposed-trails' | 'park-outlines' | 'town-limits'
 export type LayerId = CategoryId | GeometryLayerId
 
 interface LayerBase {
@@ -87,6 +87,8 @@ export const TAXONOMY = [
       // Off: a utility (where to take recycling and hazardous waste), not a place to explore; a search for recycling switches it on.
       // Sits here for now and moves to Civic when #129 lands.
       { id: 'drop-off', label: 'Drop-off sites', placeLabel: 'Drop-off site', defaultOn: false },
+      // Off: an outline for context, not a place to visit. Moves to Civic with #129.
+      { id: 'town-limits', label: 'Cary town limits', geometry: true, defaultOn: false },
     ],
   },
 ] as const satisfies readonly ThemeNode[]

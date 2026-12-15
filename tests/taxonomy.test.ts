@@ -12,7 +12,7 @@ describe('taxonomy', () => {
 
   it('lists layers in order', () => {
     expect(LAYER_IDS).toEqual([
-      'park', 'trail', 'park-outlines', 'proposed-trails', 'history', 'wildlife', 'creek', 'watershed', 'art', 'community', 'fire-station', 'library', 'drop-off',
+      'park', 'trail', 'park-outlines', 'proposed-trails', 'history', 'wildlife', 'creek', 'watershed', 'art', 'community', 'fire-station', 'library', 'drop-off', 'town-limits',
     ])
   })
 
@@ -35,7 +35,7 @@ describe('taxonomy', () => {
       library: 'art-community',
       'drop-off': 'art-community',
     })
-    expect(LAYER_THEME).toEqual({ ...CATEGORY_THEME, 'proposed-trails': 'parks-trails', 'park-outlines': 'parks-trails' })
+    expect(LAYER_THEME).toEqual({ ...CATEGORY_THEME, 'proposed-trails': 'parks-trails', 'park-outlines': 'parks-trails', 'town-limits': 'art-community' })
   })
 
   it('keeps the switch labels', () => {
@@ -53,6 +53,7 @@ describe('taxonomy', () => {
       'fire-station': 'Community services',
       library: 'Libraries',
       'drop-off': 'Drop-off sites',
+      'town-limits': 'Cary town limits',
     })
   })
 

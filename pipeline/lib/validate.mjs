@@ -9,6 +9,7 @@ const REQUIRED_COUNTY = 'Wake'
 const OPTIONAL_COUNTIES = ['Chatham', 'Durham']
 const LAYERED_CATEGORIES = new Set(['park', 'trail', 'water'])
 // Sources that publish layer geometry; their park/trail places need at least one layer feature.
+const TOWN_LIMITS_LAYER = 'town-limits'
 export const GREENWAY_STATUSES = new Set(['existing', 'proposed'])
 export const LAYER_SOURCES = new Set(['cary-parks', 'cary-greenways', 'wake-greenways', 'usgs-wbd-huc12'])
 
@@ -81,6 +82,23 @@ export function validateRelease({
   // Layers
   const featureCount = new Map()
   for (const [name, fc] of Object.entries(layers)) {
+    if (name === TOWN_LIMITS_LAYER) {
+      // An outline only: one polygon feature from its own source, never tied to a place.
+      const fs = fc?.features ?? []
+      if (fs.length !== 1) errors.push(`layer "${name}": expected exactly 1 feature, got ${fs.length}`)
+      for (const [i, f] of fs.entries()) {
+        if (f?.geometry?.type !== 'Polygon' && f?.geometry?.type !== 'MultiPolygon') errors.push(`layer "${name}" feature ${i}: geometry must be a Polygon or MultiPolygon`)
+        if (f?.properties?.placeId !== undefined) errors.push(`layer "${name}" feature ${i}: must not carry a placeId`)
+        for (const pos of positions(f?.geometry?.coordinates)) {
+          if (!inBounds(pos)) {
+            errors.push(`layer "${name}" feature ${i}: coordinate outside study area`)
+            break
+          }
+        }
+      }
+      if (!sources.some((s) => s.id === 'cary-town-limits')) errors.push(`layer "${name}": source "cary-town-limits" is not in the catalog sources`)
+      continue
+    }
     for (const [i, f] of (fc?.features ?? []).entries()) {
       const placeId = f?.properties?.placeId
       if (!ids.has(placeId)) errors.push(`layer "${name}" feature ${i}: placeId "${placeId}" not in catalog`)

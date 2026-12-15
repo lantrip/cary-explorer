@@ -38,11 +38,11 @@ const PT: ThemeId = 'parks-trails'
 
 describe('shownLayers and canOpenTheme', () => {
   it('leaves out categories without data and keeps geometry layers', () => {
-    expect(shownLayers(AC, DATA)).toEqual(['community', 'fire-station', 'library', 'drop-off'])
+    expect(shownLayers(AC, DATA)).toEqual(['community', 'fire-station', 'library', 'drop-off', 'town-limits'])
     expect(shownLayers(PT, DATA)).toEqual(['park', 'trail', 'park-outlines', 'proposed-trails'])
   })
   it('treats a null catalog as every category having data', () => {
-    expect(shownLayers(AC, null)).toEqual(['art', 'community', 'fire-station', 'library', 'drop-off'])
+    expect(shownLayers(AC, null)).toEqual(['art', 'community', 'fire-station', 'library', 'drop-off', 'town-limits'])
   })
   it('returns nothing when no category has data, even for geometry', () => {
     expect(shownLayers(PT, ['creek', 'watershed'])).toEqual([])

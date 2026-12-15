@@ -4,8 +4,8 @@ import type { ThemeId } from '../../types/place'
 import { getTheme } from '../themes/themes'
 import type { GeometryKind, GeometryStatus } from './layers'
 
-/** Layer z-index, bottom to top: basemap, park areas, trail lines, point clusters, selected geometry, selected pin. */
-export const LAYER_Z = { basemap: 0, areas: 1, lines: 2, clusters: 3, selectedGeometry: 4, selectedPin: 5 } as const
+/** Layer z-index, bottom to top: basemap, town limits outline, park areas, trail lines, point clusters, selected geometry, selected pin. */
+export const LAYER_Z = { basemap: 0, townLimits: 1, areas: 2, lines: 3, clusters: 4, selectedGeometry: 5, selectedPin: 6 } as const
 /** Park areas show from this zoom (OpenLayers' minZoom is exclusive, so sit just under it). */
 export const AREA_MIN_ZOOM = 13
 export const AREA_LAYER_MIN_ZOOM = AREA_MIN_ZOOM - 0.001
@@ -20,6 +20,14 @@ export const CASING_WIDTH = 7
 export const SELECTED_LINE_WIDTH = 4
 export const SELECTED_AREA_STROKE_WIDTH = 2
 const CASING_COLOR = '#ffffff'
+
+/** Town limits: dashed, neutral dark grey, no fill; just thick enough to read over the street map. */
+export const TOWN_LIMITS_COLOR = '#3F454C'
+export const TOWN_LIMITS_WIDTH = 2.25
+export const TOWN_LIMITS_DASH = [8, 6]
+export const townLimitsStyle = new Style({
+  stroke: new Stroke({ color: TOWN_LIMITS_COLOR, width: TOWN_LIMITS_WIDTH, lineDash: TOWN_LIMITS_DASH }),
+})
 
 export function withAlpha(hex: string, alpha: number): string {
   const n = parseInt(hex.slice(1), 16)

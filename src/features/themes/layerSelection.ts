@@ -27,7 +27,7 @@ export const THEME_DEFAULTS = Object.fromEntries(
 
 const isLayerId = (value: string): value is LayerId => (LAYER_IDS as readonly string[]).includes(value)
 
-export const isGeometryLayer = (id: LayerId): id is GeometryLayerId => id === 'proposed-trails' || id === 'park-outlines'
+export const isGeometryLayer = (id: LayerId): id is GeometryLayerId => id === 'proposed-trails' || id === 'park-outlines' || id === 'town-limits'
 
 export function layersOfTheme(theme: ThemeId): LayerId[] {
   return LAYER_IDS.filter((id) => LAYER_THEME[id] === theme)
