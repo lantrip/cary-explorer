@@ -26,5 +26,6 @@ export function readRelease(dataDir) {
     layerPaths,
     placesDir: artifactPath(dataDir, a.places),
     collectionsPath: a.collections ? artifactPath(dataDir, a.collections) : undefined,
+    neighborhoodsPath: a.neighborhoods ? artifactPath(dataDir, a.neighborhoods) : undefined,
   }
 }

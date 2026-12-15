@@ -22,6 +22,11 @@ export interface CameraRequest {
   zoom: number
   seq: number
 }
+export interface BoundsRequest {
+  bbox: [number, number, number, number]
+  seq: number
+}
+
 export interface FitRequest {
   seq: number
 }
@@ -70,6 +75,9 @@ interface AppState {
   // One-shot request to fit the map to the filtered places of the chosen town (applied by `seq`).
   fitRequest: FitRequest | null
   requestFit: () => void
+  // One-shot request to fit the map to a lon/lat box (applied by `seq`).
+  boundsRequest: BoundsRequest | null
+  requestBounds: (bbox: [number, number, number, number]) => void
   requestCamera: (center: [number, number], zoom: number) => void
   dismissMissingPlace: () => void
   applyUrlState: (apply: UrlApply) => void
@@ -132,6 +140,8 @@ export const useAppStore = create<AppState>()((set) => ({
   closeAbout: () => set({ aboutOpen: false }),
   cameraRequest: null,
   fitRequest: null,
+  boundsRequest: null,
+  requestBounds: (bbox) => set((s) => ({ boundsRequest: { bbox, seq: (s.boundsRequest?.seq ?? 0) + 1 } })),
   requestFit: () => set((s) => ({ fitRequest: { seq: (s.fitRequest?.seq ?? 0) + 1 } })),
   requestCamera: (center, zoom) =>
     set((s) => ({ cameraRequest: { center, zoom, seq: (s.cameraRequest?.seq ?? 0) + 1 } })),

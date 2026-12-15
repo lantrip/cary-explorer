@@ -20,7 +20,7 @@ const serialize = (value) => JSON.stringify(value, null, 1) + '\n'
 const referenced = (m) => {
   const a = m?.artifacts
   if (!a) return new Set()
-  return new Set([a.catalog, a.relationships, a.collections, ...Object.values(a.layers ?? {}), String(a.places ?? '').replace(/\/$/, '')])
+  return new Set([a.catalog, a.relationships, a.collections, a.neighborhoods, ...Object.values(a.layers ?? {}), String(a.places ?? '').replace(/\/$/, '')])
 }
 
 /** Deletes artifact files and folders that neither the new nor the previous manifest references. */
@@ -33,7 +33,7 @@ function prune(outDir, next, previous) {
       if (test(name) && !keep.has(rel)) rmSync(join(dir, name), { recursive: true, force: true })
     }
   }
-  sweep(outDir, '', (n) => /^(catalog|relationships|collections)(\..+)?\.json(\.tmp-.*)?$/.test(n) || /^manifest\.json\.tmp-/.test(n))
+  sweep(outDir, '', (n) => /^(catalog|relationships|collections|neighborhoods)(\..+)?\.json(\.tmp-.*)?$/.test(n) || /^manifest\.json\.tmp-/.test(n))
   sweep(join(outDir, 'layers'), 'layers', () => true)
   sweep(join(outDir, 'places'), 'places', () => true)
 }
@@ -55,7 +55,7 @@ export function publish({
     return fail()
   }
 
-  let catalogText, catalog, layers = {}, layerTexts = {}, relText, relationships, collTexts, collections
+  let catalogText, catalog, layers = {}, layerTexts = {}, relText, relationships, collTexts, collections, hoodTexts, neighborhoods
   const details = {}
   const detailTexts = {}
   try {
@@ -88,6 +88,10 @@ export function publish({
     if (existsSync(join(stagingDir, 'collections.json'))) {
       collTexts = readFileSync(join(stagingDir, 'collections.json'), 'utf8')
       collections = JSON.parse(collTexts)
+    }
+    if (existsSync(join(stagingDir, 'neighborhoods.json'))) {
+      hoodTexts = readFileSync(join(stagingDir, 'neighborhoods.json'), 'utf8')
+      neighborhoods = JSON.parse(hoodTexts)
     }
   } catch (e) {
     errors.push(`could not read staging: ${e.message}`)
@@ -124,7 +128,7 @@ export function publish({
     }
   } else warnings.push('no .last-run.json; source failure gate skipped')
 
-  const result = validateRelease({ catalog, layers, relationships, details, collections, previousManifest, lastRun, env, allowStale })
+  const result = validateRelease({ catalog, layers, relationships, details, collections, neighborhoods, previousManifest, lastRun, env, allowStale })
   errors.push(...result.errors)
   warnings.push(...result.warnings)
   if (errors.length) return fail()
@@ -136,6 +140,8 @@ export function publish({
   hash.update(`\0relationships\0${relText}`)
   for (const id of Object.keys(detailTexts).sort()) hash.update(`\0place\0${id}\0${detailTexts[id]}`)
   if (collTexts !== undefined) hash.update(`\0collections\0${collTexts}`)
+  // Hashed only when present, so a release without neighbourhoods keeps the version it had.
+  if (hoodTexts !== undefined) hash.update(`\0neighborhoods\0${hoodTexts}`)
   const failed = new Map((lastRun?.sources ?? []).filter((s) => !s.ok).map((s) => [s.id, s]))
   const prevById = new Map((previousManifest?.sources ?? []).map((s) => [s.id, s]))
   const counts = countBySource(catalog, details)
@@ -181,6 +187,10 @@ export function publish({
   if (collTexts !== undefined) {
     artifacts.collections = `collections.${h12(collTexts)}.json`
     files[artifacts.collections] = collTexts
+  }
+  if (hoodTexts !== undefined) {
+    artifacts.neighborhoods = `neighborhoods.${h12(hoodTexts)}.json`
+    files[artifacts.neighborhoods] = hoodTexts
   }
   for (const name of Object.keys(layerTexts).sort()) {
     const base = name.replace(/\.geojson$/, '')

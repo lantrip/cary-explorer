@@ -29,6 +29,7 @@ export function checkBudgets({
   const c = add(a.catalog, read(a.catalog), budgets.catalog)
   const r = add(a.relationships, read(a.relationships), budgets.relationships)
   if (a.collections && budgets.collections) add(a.collections, read(a.collections), budgets.collections)
+  if (a.neighborhoods && budgets.neighborhoods) add(a.neighborhoods, read(a.neighborhoods), budgets.neighborhoods)
   for (const rel of Object.values(a.layers)) add(rel, read(rel), budgets.layer)
   const folder = a.places.replace(/\/$/, '')
   let placeCount = 0

@@ -24,6 +24,7 @@ export function validateRegistry(sources) {
     if (!LICENCE_STATUS.has(s.licenceStatus)) errors.push(`${where}: bad licenceStatus ${s.licenceStatus}`)
     if (!CADENCE.has(s.cadence)) errors.push(`${where}: bad cadence ${s.cadence}`)
     if (s.where !== undefined && (typeof s.where !== 'string' || !s.where.trim())) errors.push(`${where}: where must be a non-empty string`)
+    if (s.bboxOnly !== undefined && typeof s.bboxOnly !== 'boolean') errors.push(`${where}: bboxOnly must be boolean`)
     if (s.bbox !== undefined && !(Array.isArray(s.bbox) && s.bbox.length === 4 && s.bbox.every((n) => Number.isFinite(n)) && s.bbox[0] < s.bbox[2] && s.bbox[1] < s.bbox[3])) errors.push(`${where}: bbox must be [west, south, east, north]`)
     if (s.type === 'arcgis-hub' && !/^[0-9a-f]{32}$/.test(String(s.hubItemId ?? ''))) errors.push(`${where}: arcgis-hub needs hubItemId (32 hex)`)
     if (!Array.isArray(s.fields)) errors.push(`${where}: fields must be an array`)
@@ -38,13 +39,33 @@ export function validateRegistry(sources) {
   return errors
 }
 
-/** Keep only allowlisted properties (those present on the feature). */
-export function applyAllowlist(feature, fields) {
+function* coords(c) {
+  if (Array.isArray(c) && typeof c[0] === 'number') yield c
+  else if (Array.isArray(c)) for (const x of c) yield* coords(x)
+}
+
+/** The geometry's bounding box as a closed rectangle (5 decimals), or null when it has no positions. Keeps big polygon sets small. */
+export function bboxPolygon(geometry) {
+  let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity
+  for (const [x, y] of coords(geometry?.coordinates)) {
+    w = Math.min(w, x)
+    e = Math.max(e, x)
+    s = Math.min(s, y)
+    n = Math.max(n, y)
+  }
+  if (!Number.isFinite(w)) return null
+  const r = (v) => Math.round(v * 1e5) / 1e5
+  const [rw, rs, re, rn] = [w, s, e, n].map(r)
+  return { type: 'Polygon', coordinates: [[[rw, rs], [re, rs], [re, rn], [rw, rn], [rw, rs]]] }
+}
+
+/** Keep only allowlisted properties (those present on the feature). `bboxOnly` swaps the geometry for its bounding rectangle. */
+export function applyAllowlist(feature, fields, { bboxOnly = false } = {}) {
   const props = feature.properties ?? {}
   return {
     type: 'Feature',
     properties: Object.fromEntries(fields.filter((k) => k in props).map((k) => [k, props[k]])),
-    geometry: feature.geometry,
+    geometry: bboxOnly ? bboxPolygon(feature.geometry) : feature.geometry,
   }
 }
 
@@ -75,10 +96,11 @@ export async function snapshotSource(source, { fetch: fetchFn = globalThis.fetch
     throw new Error(`${source.id}: fetched ${raw.features.length} features, expected ${raw.expectedCount}`)
   }
   const idField = raw.idField
+  const opts = { bboxOnly: source.bboxOnly === true }
   // Sources without an id field (opendatasoft exports come back in arbitrary order) sort by their canonical JSON.
-  let items = raw.features.map((f) => ({ id: idField ? (f.properties?.[idField] ?? f.id) : JSON.stringify(applyAllowlist(f, source.fields)), f }))
+  let items = raw.features.map((f) => ({ id: idField ? (f.properties?.[idField] ?? f.id) : JSON.stringify(applyAllowlist(f, source.fields, opts)), f }))
   items = sortById(items)
-  const features = items.map(({ f }) => applyAllowlist(f, source.fields))
+  const features = items.map(({ f }) => applyAllowlist(f, source.fields, opts))
   const meta = {
     sourceId: source.id,
     url: source.url,

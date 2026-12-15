@@ -17,7 +17,7 @@ import VectorSource from 'ol/source/Vector'
 import Cluster from 'ol/source/Cluster'
 import type { FeatureLike } from 'ol/Feature'
 import type BaseLayer from 'ol/layer/Base'
-import { fromLonLat, toLonLat } from 'ol/proj'
+import { fromLonLat, toLonLat, transformExtent } from 'ol/proj'
 import { useAppStore } from '../../store/useAppStore'
 import { useLocationStore } from '../location/locationStore'
 import type { SheetState } from '../../store/useAppStore'
@@ -56,6 +56,8 @@ const CONTROL_GAP_PX = 12
 const ZOOM_ANIMATION_MS = 200
 const TOWN_FIT_ANIMATION_MS = 300
 const TOWN_FIT_MAX_ZOOM = 15
+// A neighbourhood box never zooms in past about street level, however small it is.
+const AREA_FIT_MAX_ZOOM = 15
 
 // Same order as OpenLayers padding: [top, right, bottom, left], in pixels.
 type Padding = [number, number, number, number]
@@ -651,6 +653,22 @@ export function MapView() {
       duration: prefersReducedMotion() ? 0 : TOWN_FIT_ANIMATION_MS,
     })
   }, [fitRequest, visiblePlaces, placesStatus])
+
+  // Fit the map to a searched neighbourhood's box once per request. No pin, no outline.
+  const boundsRequest = useAppStore((s) => s.boundsRequest)
+  const appliedBoundsSeqRef = useRef(0)
+  useEffect(() => {
+    const map = mapRef.current
+    if (!map || !boundsRequest || boundsRequest.seq === appliedBoundsSeqRef.current) return
+    appliedBoundsSeqRef.current = boundsRequest.seq
+    movedRef.current = true
+    const { isDesktop: desktop, sheetState: sheet } = framingRef.current
+    map.getView().fit(transformExtent(boundsRequest.bbox, 'EPSG:4326', 'EPSG:3857'), {
+      padding: selectionPadding(desktop, useAppStore.getState().panelCollapsed, sheet),
+      maxZoom: AREA_FIT_MAX_ZOOM,
+      duration: prefersReducedMotion() ? 0 : TOWN_FIT_ANIMATION_MS,
+    })
+  }, [boundsRequest])
 
   const zoomBy = (delta: number) => {
     const view = mapRef.current?.getView()
