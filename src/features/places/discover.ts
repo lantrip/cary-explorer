@@ -43,8 +43,8 @@ const METRES_PER_MILE = 1609.344
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 const miles = (m: number) => `${Math.max(0.1, Math.round((m / METRES_PER_MILE) * 10) / 10).toFixed(1)} mi`
-const isWatershedPlace = (p: Place) => p.category === 'water' && /watershed$/i.test(p.name)
-const isCreek = (p: Place) => p.category === 'water' && !isWatershedPlace(p)
+const isWatershedPlace = (p: Place) => p.category === 'watershed'
+const isCreek = (p: Place) => p.category === 'creek'
 const isWatershedLink = (r: ReleasedRelationship) => r.kind === 'contained' && r.basis === 'watershed'
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, ' ').trim()
 

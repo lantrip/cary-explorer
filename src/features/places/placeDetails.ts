@@ -247,7 +247,8 @@ interface CardFieldRule {
 const PARK_RULE: CardFieldRule = { keys: 'all', notVerified: true }
 const CARD_FIELD_RULES: Partial<Record<CategoryId, CardFieldRule>> = {
   'fire-station': { keys: 'all', notVerified: false },
-  water: { keys: 'all', notVerified: false },
+  creek: { keys: 'all', notVerified: false },
+  watershed: { keys: 'all', notVerified: false },
   library: { keys: ['address', 'hours'], notVerified: false },
 }
 

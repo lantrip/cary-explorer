@@ -400,7 +400,7 @@ Sources by field: Wake parks layer for `wake-park-*` places (flags, ADDRESS plus
 
 **Context:** The "Layers" panel was a second place to look for categories, apart from the theme filter (#128). The theme chips then wrapped to three rows on desktop, and up to ten themes are coming, so a row of chips does not scale.
 
-**Decision:** One bordered list, "Show on the map", shared by desktop and phone. Each theme is a row: colour dot, name, a small arrow if it has two or more things to choose between (categories with data, and geometry layers), its count, and a switch. The name opens that theme's categories under its row, one theme at a time; it is a button with `aria-expanded` and `aria-controls`, and plain text when there is nothing to open. A category row is one `role="switch"` button over the whole row, with its count (none for park outlines and proposed trails).
+**Decision:** One bordered list, "Show on the map", shared by desktop and phone. Each theme is a row: colour dot, name, a small arrow if it has two or more things to choose between (categories with data, and geometry layers), its count, and a switch. The name opens that theme's categories under its row, one theme at a time; it is a button with `aria-expanded` and `aria-controls`, and plain text when there is nothing to open. A category row is one `role="switch"` button over the whole row, with its count (none for park outlines and proposed trails). The category switches sit in this main list, where the project brief had them as a secondary control; that is on purpose, so one list is the only place to look.
 - The theme switch turns the theme off, or on with its defaults. A switch has no "mixed" state, so a theme with only some categories on is checked, and its count reads "31 of 120"; an off or fully on theme shows only the total. Names read "Art & community, 31 of 120 places" and "Water, 229 places".
 - Turning off the last category of a theme turns the theme off. Switching a category on in an off theme turns the theme on with only that category. Proposed trails stay off until chosen, and they never decide whether a theme counts as on, because they are not built.
 - Counts follow the chosen town and the amenity filters, not the theme switches, and show only once the catalog has loaded.
@@ -415,9 +415,17 @@ Sources by field: Wake parks layer for `wake-park-*` places (flags, ADDRESS plus
 
 **Context:** After the filter became compact (decision 38), the cards and list below it looked too big beside it.
 
-**Decision:** From the `md` width up, the whole panel uses one small set of sizes: place name 20 px, card titles 15 px, text and names 13 px, details 12 px, section labels and source lines 11 px (the smallest allowed). Buttons are 32 px high and list rows 46 px. The shared sizes are constants in `src/lib/styles.ts`. Phones keep their larger sizes, and a touch screen at desktop width gets 44 px buttons (`md:pointer-coarse:`). On the place card, Save place, Website and Copy link come right after the description at every width, so nobody has to scroll past the visit details to reach them.
+**Decision:** From the `md` width up, the whole panel uses one small set of sizes: place name 20 px, card titles 15 px, text and names 13 px, details 12 px, section labels and source lines 11 px (the smallest allowed). Buttons are 32 px high and list rows 46 px. The shared sizes are constants in `src/lib/styles.ts`. Phones keep their larger sizes, and a touch screen at desktop width gets 44 px buttons (`md:pointer-coarse:`). The 32 px buttons are a deliberate exception to the roughly 44 px target rule, for a mouse only. On the place card, Save place, Website and Copy link come right after the description at every width, so nobody has to scroll past the visit details to reach them.
 
 **Applies to:** `src/lib/styles.ts`, `src/features/places/`, `src/features/collections/`, `src/features/favorites/`, `NearMeBar.tsx`, `CreditsButton.tsx`.
+
+## 40. Water splits into creeks and watersheds (#131)
+
+**Context:** The Water theme had one switch for creeks and watersheds together, so a visitor could not show one without the other.
+
+**Decision:** Inside the Water theme there are two switches, Creeks (172 in the committed catalog) and Watersheds (57), both on by default. The released data still says `water`. When the catalog loads, the app sets a `water` place to `watershed` if its id starts with `watershed-`, and to `creek` otherwise. So no new data release was needed, and place ids stay the same. The app also accepts `creek` and `watershed` directly, so a later release can use them. Old links with `layers=-water` still work: both switches off, which turns the Water theme off. Search understands creeks, streams and watersheds, and "water" means both.
+
+**Applies to:** `src/features/places/catalog.ts`, `src/features/themes/taxonomy.ts`, `src/features/themes/layerSelection.ts`, `src/features/search/intent.ts`, #131.
 
 ## Spike outcomes
 

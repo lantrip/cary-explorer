@@ -152,10 +152,10 @@ describe('creek wording and the connected slots', () => {
   const byId = new Map(
     [
       place('trail', 'Swift Creek Greenway', 'trail'),
-      place('creek', 'Swift Creek', 'water'),
+      place('creek', 'Swift Creek', 'creek'),
       place('park', 'Hemlock Bluffs Nature Preserve'),
-      place('w1', 'Lake Wheeler-Swift Creek watershed', 'water'),
-      place('w2', 'Lake Benson-Swift Creek watershed', 'water'),
+      place('w1', 'Lake Wheeler-Swift Creek watershed', 'watershed'),
+      place('w2', 'Lake Benson-Swift Creek watershed', 'watershed'),
       place('bad', 'Bad', 'trail'),
     ].map((p) => [p.id, p]),
   )
@@ -201,13 +201,13 @@ describe('creek wording and the connected slots', () => {
     const names = new Map(
       [
         place('t', 'Long Greenway', 'trail'),
-        place('w1', 'A watershed', 'water'),
-        place('w2', 'B watershed', 'water'),
-        place('w3', 'C watershed', 'water'),
+        place('w1', 'A watershed', 'watershed'),
+        place('w2', 'B watershed', 'watershed'),
+        place('w3', 'C watershed', 'watershed'),
         place('p1', 'Park One'),
         place('p2', 'Park Two'),
         place('p3', 'Park Three'),
-        place('c1', 'Some Creek', 'water'),
+        place('c1', 'Some Creek', 'creek'),
       ].map((p) => [p.id, p]),
     )
     const c = connectionsFor('t', many, names)
@@ -259,7 +259,7 @@ describe('published creeks', () => {
     const kinds = new Map<string, string>()
     for (const f of features) kinds.set(f.properties.placeId, f.geometry.type)
     for (const c of creeks) {
-      expect(c.category).toBe('water')
+      expect(c.category).toBe('creek')
       expect(c.sourceIds).toEqual(['usgs-3dhp-streams'])
       expect(c.description).toMatch(/^(Stream|River), about [\d.]+ miles? in this area \(USGS hydrography\)\./)
       expect(kinds.get(c.id), c.id).toBe('MultiLineString')

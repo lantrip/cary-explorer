@@ -66,7 +66,10 @@ export const TAXONOMY = [
     label: 'Water',
     color: '#2A6CA6',
     tint: '#E4EEF6',
-    layers: [{ id: 'water', label: 'Water', placeLabel: 'Water', defaultOn: true }],
+    layers: [
+      { id: 'creek', label: 'Creeks', placeLabel: 'Creek', defaultOn: true },
+      { id: 'watershed', label: 'Watersheds', placeLabel: 'Watershed', defaultOn: true },
+    ],
   },
   {
     id: 'art-community',

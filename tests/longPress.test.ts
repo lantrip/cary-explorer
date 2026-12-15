@@ -82,7 +82,7 @@ describe('picked point shows like a typed coordinate', () => {
 })
 
 describe('isOnPlace (what counts as a place under a picked spot)', () => {
-  const cat = (id: string) => ({ ws: 'water', creek: 'water', park: 'park' })[id as 'ws']
+  const cat = (id: string) => ({ ws: 'watershed', creek: 'creek', park: 'park' })[id as 'ws']
   it('a watershed area alone is not a place', () => {
     expect(isOnPlace([{ kind: 'area', placeId: 'ws' }], cat)).toBe(false)
     expect(isOnPlace([], cat)).toBe(false)

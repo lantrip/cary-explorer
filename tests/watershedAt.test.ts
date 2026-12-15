@@ -73,7 +73,7 @@ describe('watershedAt on the published water layer', () => {
 })
 
 describe('"which watershed am I in" intent', () => {
-  const ctx: IntentContext = { towns: TOWNS, categories: ['park', 'water'], places: [] }
+  const ctx: IntentContext = { towns: TOWNS, categories: ['park', 'creek', 'watershed'], places: [] }
   it.each(['which watershed am I in', 'What watershed am I in?', '  WHAT WATERSHED IS THIS POINT IN!! ', 'what watershed is this point in'])(
     'parses %j',
     (text) => {
