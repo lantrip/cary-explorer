@@ -1,4 +1,5 @@
 // Google Sheets "Publish to web" CSV adapter (#132). The link comes from an env var, never the repo, and is never logged.
+import { FEATURED_REQUIRED, FEATURED_SOURCE_ID } from './featured.mjs'
 import { readSheet } from './team-content.mjs'
 
 export const MAX_CSV_BYTES = 1_000_000
@@ -36,7 +37,7 @@ export async function fetchSheetCsv(url, { fetch: fetchFn = globalThis.fetch } =
  */
 export async function fetchSheet(source, { url, fetch: fetchFn } = {}) {
   const text = await fetchSheetCsv(url, { fetch: fetchFn })
-  const { columns, rows } = readSheet(text, source.fields)
+  const { columns, rows } = readSheet(text, source.fields, source.id === FEATURED_SOURCE_ID ? FEATURED_REQUIRED : undefined)
   const published = rows.filter((r) => String(r.publish ?? '').trim().toLowerCase() === 'yes')
   return { columns, rows: published, drafts: rows.length - published.length }
 }

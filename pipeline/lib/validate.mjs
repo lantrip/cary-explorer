@@ -1,4 +1,5 @@
 import { validateCollections } from './collections.mjs'
+import { validateFeaturedFile } from './featured.mjs'
 import { validateNeighborhoods } from './neighborhoods.mjs'
 import { amenitiesOf, validateDetail } from './visit.mjs'
 
@@ -51,6 +52,7 @@ export function validateRelease({
   details = null,
   collections = null,
   neighborhoods = null,
+  featured = null,
   previousManifest = null,
   lastRun = null,
   env = process.env,
@@ -156,6 +158,9 @@ export function validateRelease({
 
   // Neighbourhoods (optional artifact): unique ids, names present, bbox inside the study area, point inside its bbox
   if (neighborhoods) errors.push(...validateNeighborhoods(neighborhoods, BOUNDS))
+
+  // Featured place dates (optional artifact): real dates in order, every place in the catalog
+  if (featured) errors.push(...validateFeaturedFile(featured, ids))
 
   // Counties
   const countyCounts = {}

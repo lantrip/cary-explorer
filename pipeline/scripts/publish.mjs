@@ -20,7 +20,7 @@ const serialize = (value) => JSON.stringify(value, null, 1) + '\n'
 const referenced = (m) => {
   const a = m?.artifacts
   if (!a) return new Set()
-  return new Set([a.catalog, a.relationships, a.collections, a.neighborhoods, ...Object.values(a.layers ?? {}), String(a.places ?? '').replace(/\/$/, '')])
+  return new Set([a.catalog, a.relationships, a.collections, a.neighborhoods, a.featured, ...Object.values(a.layers ?? {}), String(a.places ?? '').replace(/\/$/, '')])
 }
 
 /** Deletes artifact files and folders that neither the new nor the previous manifest references. */
@@ -33,7 +33,7 @@ function prune(outDir, next, previous) {
       if (test(name) && !keep.has(rel)) rmSync(join(dir, name), { recursive: true, force: true })
     }
   }
-  sweep(outDir, '', (n) => /^(catalog|relationships|collections|neighborhoods)(\..+)?\.json(\.tmp-.*)?$/.test(n) || /^manifest\.json\.tmp-/.test(n))
+  sweep(outDir, '', (n) => /^(catalog|relationships|collections|neighborhoods|featured)(\..+)?\.json(\.tmp-.*)?$/.test(n) || /^manifest\.json\.tmp-/.test(n))
   sweep(join(outDir, 'layers'), 'layers', () => true)
   sweep(join(outDir, 'places'), 'places', () => true)
 }
@@ -55,7 +55,7 @@ export function publish({
     return fail()
   }
 
-  let catalogText, catalog, layers = {}, layerTexts = {}, relText, relationships, collTexts, collections, hoodTexts, neighborhoods
+  let catalogText, catalog, layers = {}, layerTexts = {}, relText, relationships, collTexts, collections, hoodTexts, neighborhoods, featuredTexts, featured
   const details = {}
   const detailTexts = {}
   try {
@@ -93,6 +93,11 @@ export function publish({
       hoodTexts = readFileSync(join(stagingDir, 'neighborhoods.json'), 'utf8')
       neighborhoods = JSON.parse(hoodTexts)
     }
+    // Optional: written only when the team's featured tab has a live entry.
+    if (existsSync(join(stagingDir, 'featured.json'))) {
+      featuredTexts = readFileSync(join(stagingDir, 'featured.json'), 'utf8')
+      featured = JSON.parse(featuredTexts)
+    }
   } catch (e) {
     errors.push(`could not read staging: ${e.message}`)
     return fail()
@@ -128,7 +133,7 @@ export function publish({
     }
   } else warnings.push('no .last-run.json; source failure gate skipped')
 
-  const result = validateRelease({ catalog, layers, relationships, details, collections, neighborhoods, previousManifest, lastRun, env, allowStale })
+  const result = validateRelease({ catalog, layers, relationships, details, collections, neighborhoods, featured, previousManifest, lastRun, env, allowStale })
   errors.push(...result.errors)
   warnings.push(...result.warnings)
   if (errors.length) return fail()
@@ -142,6 +147,7 @@ export function publish({
   if (collTexts !== undefined) hash.update(`\0collections\0${collTexts}`)
   // Hashed only when present, so a release without neighbourhoods keeps the version it had.
   if (hoodTexts !== undefined) hash.update(`\0neighborhoods\0${hoodTexts}`)
+  if (featuredTexts !== undefined) hash.update(`\0featured\0${featuredTexts}`)
   const failed = new Map((lastRun?.sources ?? []).filter((s) => !s.ok).map((s) => [s.id, s]))
   const prevById = new Map((previousManifest?.sources ?? []).map((s) => [s.id, s]))
   const counts = countBySource(catalog, details)
@@ -191,6 +197,10 @@ export function publish({
   if (hoodTexts !== undefined) {
     artifacts.neighborhoods = `neighborhoods.${h12(hoodTexts)}.json`
     files[artifacts.neighborhoods] = hoodTexts
+  }
+  if (featuredTexts !== undefined) {
+    artifacts.featured = `featured.${h12(featuredTexts)}.json`
+    files[artifacts.featured] = featuredTexts
   }
   for (const name of Object.keys(layerTexts).sort()) {
     const base = name.replace(/\.geojson$/, '')

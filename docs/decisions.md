@@ -469,6 +469,16 @@ Rows are rejected and reported by row, column and reason. The cell text is never
 
 **Applies to:** `pipeline/lib/team-content.mjs`, `pipeline/lib/fetch-sheet.mjs`, `pipeline/scripts/build-catalog.mjs`, `.github/workflows/data-refresh.yml`, #132.
 
+## 45. Featured place (#134)
+
+**Context:** The team wants one place featured on the start panel on chosen dates, without a new app release. The team has not yet answered #145 question 6 (what to do when dates overlap and which clock to use).
+
+**Decision:** Featured place: dates checked in the app, Eastern time, newest start wins on overlap (default until the team answers #145 question 6). The team keeps a featured tab in the same Google Sheet (columns place_id, start, end, note, publish). The link comes from the repository variable `CONTENT_SHEET_FEATURED_CSV` and is never stored in the repo. The build keeps rows that name a place in the catalog, have real dates with start on or before end and at most 92 days between them, and have a note of 140 characters or fewer with no email address or phone number. Other rows are skipped and reported by row, column and reason, never by cell text. Rows that ended before the build date are dropped without a warning. When at least one entry is left, the release gets a hashed `featured.<hash>.json` listed in the manifest; with none, nothing is published and the release is unchanged. The app picks the entry whose start and end days include today in Eastern time; if two overlap, the later start wins, and a tie goes to the higher sheet row. See [Featured tab](../pipeline/README.md#featured-tab).
+
+**Consequence:** A new row shows after the next weekly data refresh is merged. Until the team answers #145 question 6, the overlap rule and the Eastern clock are defaults and may change.
+
+**Applies to:** `pipeline/lib/featured.mjs`, `pipeline/lib/fetch-sheet.mjs`, `pipeline/scripts/build-catalog.mjs`, `pipeline/scripts/publish.mjs`, `pipeline/scripts/check-budgets.mjs`, `.github/workflows/data-refresh.yml`, #134.
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.

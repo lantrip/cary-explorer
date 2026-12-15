@@ -27,7 +27,9 @@ export interface TeamPlace {
   updated?: string
 }
 export function parseCsv(input: string): string[][]
-export function readSheet(csvText: string, wanted?: string[]): { columns: string[]; rows: SheetRow[] }
+export const EMAIL: RegExp
+export const PHONE: RegExp
+export function readSheet(csvText: string, wanted?: string[], required?: string[]): { columns: string[]; rows: SheetRow[] }
 export function validateTeamRows(
   rows: SheetRow[],
   opts?: { existingIds?: Set<string>; coverageOf?: (pt: Position) => 'core' | 'nearby' | 'outside' },

@@ -44,6 +44,8 @@ export interface Release {
   collectionsUrl?: string
   /** Neighbourhood names and boxes for search; absent or unsafe means none. */
   neighborhoodsUrl?: string
+  /** Featured place by date (`artifacts.featured`); absent or unsafe means none. */
+  featuredUrl?: string
   /** Parsed and kept; nothing loads these yet. */
   layerUrls: Record<string, string>
   /** Sources behind this release; entries without a string id are skipped. */
@@ -107,6 +109,7 @@ export function parseManifest(raw: unknown): Release {
     artifacts.collections === undefined ? undefined : resolve(artifacts.collections, 'artifacts.collections')
   // Optional extra: a bad path is ignored rather than failing the whole manifest.
   const neighborhoodsUrl = isSafePath(artifacts.neighborhoods) ? DATA_ROOT + artifacts.neighborhoods : undefined
+  const featuredUrl = isSafePath(artifacts.featured) ? DATA_ROOT + artifacts.featured : undefined
   const layerUrls: Record<string, string> = {}
   if (artifacts.layers !== undefined) {
     if (!isRecord(artifacts.layers)) throw new Error('Manifest "artifacts.layers" must be an object.')
@@ -126,6 +129,7 @@ export function parseManifest(raw: unknown): Release {
     placesBaseUrl,
     collectionsUrl,
     neighborhoodsUrl,
+    featuredUrl,
     layerUrls,
     sources: parseSources(raw.sources),
   }
