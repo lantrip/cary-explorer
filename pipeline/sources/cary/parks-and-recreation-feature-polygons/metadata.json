@@ -168,9 +168,9 @@
   "dataset_uid": "da_l681dx",
   "has_records": true,
   "features": [
-    "timeserie",
     "geo",
-    "analyze"
+    "analyze",
+    "timeserie"
   ],
   "attachments": [],
   "alternative_exports": [],
@@ -190,7 +190,7 @@
       "license": "CC0 1.0 Universal",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "language": "en",
-      "modified": "2026-10-31T23:00:59+00:00",
+      "modified": "2026-11-30T23:00:56+00:00",
       "publisher": "Cary",
       "references": "https://maps-apis.carync.gov/server/rest/services/ParksRecreation/Parks/FeatureServer/5",
       "attributions": null,
@@ -226,7 +226,7 @@
         },
         "properties": {}
       },
-      "data_processed": "2026-10-31T23:00:59+00:00",
+      "data_processed": "2026-11-30T23:00:56+00:00",
       "federated": false,
       "geographic_reference": [
         "us_80_3701520",
@@ -240,7 +240,7 @@
       "metadata_languages": [
         "en"
       ],
-      "metadata_processed": "2026-10-31T23:00:59.570000+00:00",
+      "metadata_processed": "2026-11-30T23:00:56.906000+00:00",
       "modified_updates_on_data_change": true,
       "modified_updates_on_metadata_change": true,
       "parent_domain": null,
