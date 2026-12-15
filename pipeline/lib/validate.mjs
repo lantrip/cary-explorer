@@ -1,5 +1,6 @@
 import { validateCollections } from './collections.mjs'
 import { validateFeaturedFile } from './featured.mjs'
+import { validateEventsFile } from './events.mjs'
 import { validateStoriesFile } from './stories.mjs'
 import { validateNeighborhoods } from './neighborhoods.mjs'
 import { amenitiesOf, validateDetail } from './visit.mjs'
@@ -55,6 +56,7 @@ export function validateRelease({
   neighborhoods = null,
   featured = null,
   stories = null,
+  events = null,
   previousManifest = null,
   lastRun = null,
   env = process.env,
@@ -165,6 +167,8 @@ export function validateRelease({
   if (featured) errors.push(...validateFeaturedFile(featured, ids))
   // Stories on the place card (optional artifact): well-formed stories, every place in the catalog
   if (stories) errors.push(...validateStoriesFile(stories, ids))
+  // Events (optional artifact): well-formed events, every place in the catalog
+  if (events) errors.push(...validateEventsFile(events, ids))
 
   // Counties
   const countyCounts = {}

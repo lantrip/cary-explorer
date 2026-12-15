@@ -119,7 +119,7 @@ The registry fields and the geometry repair log are explained in `docs/decisions
 
 ## Team content sheet
 
-The team can add its own places in a Google Sheet (#132). The **curated places**, **featured** and **stories** tabs are wired up so far; events come later. Until the link below is set, nothing changes: the snapshot step prints `team-curated-places: no sheet configured, skipped`, and the release is the same as before.
+The team can add its own places in a Google Sheet (#132). The **curated places**, **featured**, **stories** and **events** tabs are wired up. Until the link below is set, nothing changes: the snapshot step prints `team-curated-places: no sheet configured, skipped`, and the release is the same as before.
 
 **Columns** (the first row is the header; names are not case sensitive; any other column is ignored):
 
@@ -191,6 +191,30 @@ The stories tab lists video, broadcast and article links about a place (#133). I
 **Where it shows up.** The build prints `team-stories: N stories on M places, K rows skipped` with one line per problem (row, column, reason, never the cell text) and adds `stories` (`stories`, `places`, `skipped`, `problems`) to `pipeline/.last-run.json`. When at least one story is left, the release gets one extra file, `stories.<hash>.json` (`{ "places": { "<placeId>": [...] } }`, newest first), listed as `artifacts.stories` in the manifest. With none there is no file and no manifest field.
 
 **When it appears.** A new or changed row shows on the place card after the next weekly data refresh is merged. The app only links to the story: nothing is loaded from the linked site until someone taps the link.
+
+### Events tab
+
+The events tab lists things happening at a place (#135). It makes no places: each row points at a place that already exists. Until its link is set, the snapshot step prints `team-events: no sheet configured, skipped`, and the release is the same as before.
+
+**Columns** (first row is the header; names are not case sensitive; any other column is ignored; `start_time` and `end_time` may be left out):
+
+| Column | What goes in it |
+|--------|-----------------|
+| `place_id` | The id of a place in the catalog. |
+| `title` | The event's title as plain text, up to 120 characters. No email addresses or phone numbers. |
+| `date` | The day, `YYYY-MM-DD`, New York time. Not more than 366 days ahead. |
+| `start_time` | Optional, 24-hour `HH:MM` New York time (for example `18:30`). Leave empty for an all-day event. |
+| `end_time` | Optional, 24-hour `HH:MM`, after the start time. Needs a start time. |
+| `url` | An `https://` link, up to 500 characters, with no username or password in it. |
+| `publish` | `yes` to publish. Anything else is a draft and is left out with no warning. |
+
+**Publish the tab as CSV** the same way as the other tabs (File, Share, Publish to web, pick the events tab, CSV). Put the link in the repository variable `CONTENT_SHEET_EVENTS_CSV` (Settings, Secrets and variables, Actions, Variables). For a local run set the same environment variable (`CONTENT_SHEET_EVENTS_CSV=... npm run data:snapshot -- --only team-events`). The result is `pipeline/sources/team/events/{data.json,meta.json}`.
+
+**What the build rejects.** A row is skipped, and never fails the release, when: `place_id` is missing or not a place in the built catalog; `title` is missing, over 120 characters, or looks like an email address or phone number; `date` is missing, not a real date, or more than 366 days ahead; `start_time` or `end_time` is not `HH:MM` (00:00 to 23:59), `end_time` has no `start_time`, or `end_time` is not after `start_time`; `url` is missing, not `https://`, has a username or password, or is over 500 characters. A row with the same place, date, start time and title as an earlier row is skipped. A place keeps its 20 soonest upcoming events; later ones are skipped. Rows dated before today are left out quietly and only counted.
+
+**Where it shows up.** The build prints `team-events: N upcoming events on M places, K rows skipped, P past` with one line per problem (row, column, reason, never the cell text) and adds `events` (`events`, `places`, `skipped`, `past`, `problems`) to `pipeline/.last-run.json`. When at least one upcoming event is left, the release gets one extra file, `events.<hash>.json` (`{ "events": [...] }`, soonest first), listed as `artifacts.events` in the manifest. With none there is no file and no manifest field.
+
+**When it appears.** A new or changed row shows in the app after the next weekly data refresh is merged. Past events hide automatically in the app: an event goes once its end time has passed, or at the end of its day when it has no end time. The app only links to the event: nothing is loaded from the linked site until someone taps the link.
 
 ## Weekly workflow
 

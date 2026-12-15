@@ -489,6 +489,16 @@ Rows are rejected and reported by row, column and reason. The cell text is never
 
 **Applies to:** `pipeline/lib/stories.mjs`, `pipeline/lib/fetch-sheet.mjs`, `pipeline/scripts/build-catalog.mjs`, `pipeline/scripts/publish.mjs`, `pipeline/scripts/check-budgets.mjs`, `.github/workflows/data-refresh.yml`, #133.
 
+## 47. Events from the team sheet (#135)
+
+**Context:** The team wants to show upcoming events at a place, in the app, without a new app release. Same approach as stories (decision 46) and the featured place (decision 45).
+
+**Decision:** The team keeps an events tab in the same Google Sheet (columns place_id, title, date, start_time, end_time, url, publish; the two time columns are optional). The link comes from the repository variable `CONTENT_SHEET_EVENTS_CSV` and is never stored in the repo. Dates and times are Eastern (America/New_York), written as `YYYY-MM-DD` and 24-hour `HH:MM`. The build drops rows dated before the build date (counted, not reported as problems) and skips rows with an unknown place, a title over 120 characters or with an email address or phone number, a bad date or time, an end time with no start time or not after the start time, a date more than 366 days ahead, a repeat of the same place, date, start time and title, or a link that is not a plain `https://` link with no username or password. Events are links only: nothing is loaded from the linked site until someone taps. A place keeps its 20 soonest upcoming events. When at least one event is left, the release gets a hashed `events.<hash>.json` (`{ "events": [...] }`) listed in the manifest as `artifacts.events`; with none, nothing is published and the release is unchanged. The app hides an event once its end time has passed, or at the end of its day when it has no end time, so an event disappears without waiting for the next refresh. The app shows one list of upcoming events in the start panel, plus an "Events" section on the place card. The app loads the events file only when the start panel or a place card first mounts. See [Events tab](../pipeline/README.md#events-tab).
+
+**Consequence:** A new row shows after the next weekly data refresh is merged. The events file has a size budget of 64 KiB gzipped.
+
+**Applies to:** `pipeline/lib/events.mjs`, `pipeline/lib/fetch-sheet.mjs`, `pipeline/scripts/build-catalog.mjs`, `pipeline/scripts/publish.mjs`, `pipeline/scripts/check-budgets.mjs`, `.github/workflows/data-refresh.yml`, #135.
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.

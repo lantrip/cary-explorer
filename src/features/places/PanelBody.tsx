@@ -3,6 +3,7 @@ import { EMPTY_CARD, PANEL_BODY, PANEL_META, PANEL_TITLE } from '../../lib/style
 import { useAppStore } from '../../store/useAppStore'
 import { CollectionsEntry, CollectionView } from '../collections/CollectionsPanel'
 import { useOpenCollection } from '../collections/collections'
+import { EventsEntry, EventsView } from '../events/EventsPanel'
 import { FeaturedBlock } from '../featured/FeaturedBlock'
 import { SavedPlaces } from '../favorites/SavedPlaces'
 import { emptyThemeText, emptyThemes, townBySlug } from '../towns/coverage'
@@ -55,6 +56,7 @@ export function PanelBody() {
   const setSelectedPlaceId = useAppStore((s) => s.setSelectedPlaceId)
   const collectionId = useAppStore((s) => s.collectionId)
   const openCollection = useOpenCollection(collectionId)
+  const eventsOpen = useAppStore((s) => s.eventsOpen)
 
   // The list view shows the list even when a place is selected (its row is highlighted); the card shows in map view.
   // md+: the cards stack in one flex column with a 10px gap, so card margins are zeroed there (no overlap or doubling).
@@ -62,7 +64,9 @@ export function PanelBody() {
     return (
       <div className="md:flex md:flex-col md:gap-2.5">
         <MissingPlaceNote />
-        {openCollection ? (
+        {eventsOpen ? (
+          <EventsView />
+        ) : openCollection ? (
           <CollectionView />
         ) : (
           <>
@@ -78,6 +82,14 @@ export function PanelBody() {
     )
   }
   if (selected) return <PlaceCard key={selected.id} place={selected} onClose={() => setSelectedPlaceId(null)} />
+  if (eventsOpen) {
+    return (
+      <div className="md:flex md:flex-col md:gap-2.5">
+        <MissingPlaceNote />
+        <EventsView />
+      </div>
+    )
+  }
   if (openCollection) {
     return (
       <div className="md:flex md:flex-col md:gap-2.5">
@@ -97,6 +109,7 @@ export function PanelBody() {
         </p>
       </div>
       <FeaturedBlock />
+      <EventsEntry />
       <CollectionsEntry />
       <SavedPlaces />
     </div>

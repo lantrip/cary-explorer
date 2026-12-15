@@ -48,6 +48,8 @@ export interface Release {
   featuredUrl?: string
   /** Team stories per place (`artifacts.stories`); absent or unsafe means none. */
   storiesUrl?: string
+  /** Team events (`artifacts.events`); absent or unsafe means none. */
+  eventsUrl?: string
   /** Parsed and kept; nothing loads these yet. */
   layerUrls: Record<string, string>
   /** Sources behind this release; entries without a string id are skipped. */
@@ -113,6 +115,7 @@ export function parseManifest(raw: unknown): Release {
   const neighborhoodsUrl = isSafePath(artifacts.neighborhoods) ? DATA_ROOT + artifacts.neighborhoods : undefined
   const featuredUrl = isSafePath(artifacts.featured) ? DATA_ROOT + artifacts.featured : undefined
   const storiesUrl = isSafePath(artifacts.stories) ? DATA_ROOT + artifacts.stories : undefined
+  const eventsUrl = isSafePath(artifacts.events) ? DATA_ROOT + artifacts.events : undefined
   const layerUrls: Record<string, string> = {}
   if (artifacts.layers !== undefined) {
     if (!isRecord(artifacts.layers)) throw new Error('Manifest "artifacts.layers" must be an object.')
@@ -134,6 +137,7 @@ export function parseManifest(raw: unknown): Release {
     neighborhoodsUrl,
     featuredUrl,
     storiesUrl,
+    eventsUrl,
     layerUrls,
     sources: parseSources(raw.sources),
   }
