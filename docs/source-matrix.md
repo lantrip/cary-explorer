@@ -357,6 +357,13 @@ How the import works: `maps.wake.gov` still times out from this network, so the 
 [cary-cip]: https://maps-apis.carync.gov/server/rest/services/Projects/Projects/FeatureServer/0
 [cary-cip-item]: https://www.arcgis.com/home/item.html?id=c7807d01dff14c7ca406d9dff595c13b
 [osm]: https://www.openstreetmap.org/
+[cary-permits]: https://data.townofcary.org/explore/dataset/permit-applications/
+[cary-devs]: https://data.townofcary.org/explore/dataset/developments/
+[wake-rest-portal]: https://data.townofcary.org/explore/dataset/wake-county-restaurants/
+[wake-rest-hub]: https://data-wake.opendata.arcgis.com/datasets/Wake::restaurants-in-wake-county/about
+[cary-resbound]: https://data.townofcary.org/explore/dataset/residential-boundaries/
+[cary-resbound-l8]: https://maps-apis.carync.gov/server/rest/services/LandUse/LandUseOperations/FeatureServer/8
+[wake-subdiv]: https://www.arcgis.com/home/item.html?id=f9499f7dea9d4797a4e580516054dfea
 
 ## 10. USGS Watershed Boundary Dataset (#22)
 
@@ -424,7 +431,7 @@ Checked on 2026-11-16. This is research only and nothing was imported. Go means 
 
 ### Licence requests to add
 
-- Town of Cary: GoCary GTFS, public trees, easements and river buffers, facility site points, ETJ outline, downtown parking, capital projects.
+- Town of Cary: GoCary GTFS, public trees, easements and river buffers, facility site points, ETJ outline, downtown parking, capital projects, HOA status layer (LandUseOperations layer 8).
 - GoTriangle: GTFS.
 - Wake County GIS: community gardens.
 - NC Geological Survey: geologic map.
@@ -451,3 +458,22 @@ Checked on 2026-12-15. Research only; nothing was imported. These layers go unde
 - **#138:** None of the 21 sites is in Cary (nearest are in Morrisville, Apex and New Hill), so show them as nearby, and say the 12 convenience centers are for Wake residents only (`OPENTO`). Use the production service (fields `HOURS`, `ADDRESS`, `MATERIALS`) and skip the TEST/dev copy. Downtown parking stays blocked: every row says Free in `ParkingCost`, but there is no licence, and the time limits in `ParkingHours` must show too.
 - **#139:** There is no licence, so it stays blocked. Budget is filled on 124 of 378 rows, there are no start or end dates, and `Status` cannot tell finished projects from planned ones. If it is ever enabled, call the field a budget, not a cost, and drop `created_user`, `last_edited_user` and `CATNO`.
 - **#141:** No official source publishes camera locations: Cary and Wake publish none, and Raleigh publishes only policy and counts. The only location source is OpenStreetMap (ODbL, pending #142), with about 93 mapped nodes in a box around Cary, Raleigh, Morrisville and Apex; these are volunteer-mapped and likely incomplete. Go or no-go is a team decision; if it goes ahead, use a saved snapshot, not live Overpass queries.
+
+## 13. More local-guide sources (#140, #143, #144)
+
+Checked on 2026-12-15. Research only; nothing was imported.
+
+| Layer | Dataset | Publisher | Type, size | Updated | Licence (status) | Verdict |
+|-------|---------|-----------|------------|---------|------------------|---------|
+| Cary permit applications | [Building Permit Applications][cary-permits] | Town of Cary | Point, 88,782 rows (85,800 in Cary); 9,682 issued in the last 12 months | Portal 2026-12-11; issue dates lag about 2 weeks | CC0 1.0 (open) | Can enable, after dropping personal fields |
+| Cary developments | [Developments][cary-devs] | Town of Cary | Point and polygon, 11,353 rows (202 applied in the last 12 months) | Portal 2026-12-13 | CC0 1.0 (open) | Can enable; better fit for plans in review |
+| Wake/Cary restaurants | [Wake County Restaurants][wake-rest-portal] (Hub copy [here][wake-rest-hub]) | Wake County GIS, mirrored on Cary's portal | No geometry in the portal copy; 4,194 rows (635 in Cary) | Daily; portal 2026-12-15 | CC0 1.0 on the portal, CC BY 4.0 on the Hub (open) | Partial: basic list only |
+| Cary residential boundaries | [Residential Boundaries][cary-resbound] | Town of Cary | Polygon, 1,419 records (about 790 distinct residential names) | Portal 2026-12-14 | CC0 1.0 (open) | Can enable |
+| Cary HOA layer 8 | [Layer 8 of LandUseOperations][cary-resbound-l8] | Town of Cary | Polygon, 785 records, with a yes/no `HOAActive` flag | No edit date on the layer | Unclear (no licence text, not on the portal) | Blocked: licence unclear |
+| Wake subdivisions | [Subdivisions in Wake County][wake-subdiv] | Wake County GIS | Not verified (host did not respond) | Item 2026-12-15 | CC BY 4.0 per the item, unverified | Not needed; Cary's own layer is open |
+
+### Notes
+
+- **#140:** Drop owner and contractor names, addresses and phone numbers, plus `description` and `pin`, before use. Use `permitclassmapped`, `workclassmapped` and `jurisdiction='TC'`. Candidate "notable" rules, with counts for the last 12 months: non-residential new construction at $1,000,000 or more (7 rows); any permit at $5,000,000 or more (7 rows); new housing with `housingunits` filled (10 rows). The first and third together give about 17 rows a year. One HVAC change-out shows a cost of about $23.7M, so cost rules need a sanity cap. Say "recently issued", not "live", and never name owners or contractors.
+- **#143:** The portal copy has no points, hours or cuisine, only a text address. Filter out facility types a visitor would not visit: school lunch rooms, institutional food service, elderly nutrition, mobile food and push carts. Never show inspection data as a rating (this dataset has none anyway). Label places as permitted food-service facilities, not "open now". Leave out `phonenumber`, and credit Wake County. Any use of OpenStreetMap for points depends on #142; see [OpenStreetMap licence review](osm-licence-review.md).
+- **#144:** The portal layer has 1,419 CC0 polygons, with about 790 distinct residential names. It needs cleanup before listing: keep `type` = Residential (maybe Mix), drop churches, schools and other non-residential types, review about 366 null types, flip "Highlands, The" to "The Highlands", fix UPPERCASE placeholders and plat-style tails such as "Ph 1", and remove duplicates. It has no contact fields. A record is a residential area, not an HOA. Use "approximate, not legal plat lines" wording on the map. Skip layer 8 until the Town confirms its terms.
