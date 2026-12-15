@@ -9,3 +9,5 @@ Technical decisions, including where the build differs from the reference materi
 Spike results: [geographic scope](scope.md), [eBird rules](ebird.md), [sources and licences](sources.md).
 
 Per-town source coverage (which source supplies which theme in which town): [source-matrix.md](source-matrix.md).
+
+Turning on the "Ask us to feature this place" link: [feature-form.md](feature-form.md).

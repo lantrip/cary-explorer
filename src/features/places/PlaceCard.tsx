@@ -24,6 +24,7 @@ import { anySourceStale } from './freshness'
 import { hasProposedPart, useGeometryLayers } from '../map/layers'
 import { usePlaces } from './usePlaces'
 import { VisitInfo } from './VisitInfo'
+import { featureFormLink } from '../about/featureForm'
 
 interface PlaceCardProps {
   place: Place
@@ -41,6 +42,7 @@ export function PlaceCard({ place, onClose }: PlaceCardProps) {
   const isEbird = place.sourceIds.includes('ebird')
   const officialLinkLabel = isEbird ? 'eBird page' : 'Website'
   const showOfficialLink = Boolean(place.url) && publicUrl(place.url)
+  const featureLink = featureFormLink(place.name)
   const location = [place.municipality, place.county].filter(Boolean).join(', ')
   // Hide the category label when it repeats the theme name (e.g. "History" / "History").
   const categoryName = categoryLabel[place.category]
@@ -288,6 +290,19 @@ export function PlaceCard({ place, onClose }: PlaceCardProps) {
         <ConnectedPlaces place={place} />
 
         <VisitInfo place={place} sources={sources} />
+
+        {featureLink && (
+          // Secondary text link at the bottom of the body; min-h-11 keeps a 44px tap target on phones.
+          <a
+            href={featureLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center text-[13px] font-medium text-link underline underline-offset-2 hover:text-ink md:min-h-0 md:pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
+          >
+            Ask us to feature this place
+            <span className="sr-only"> (opens a Google Form in a new tab)</span>
+          </a>
+        )}
 
         <div className="space-y-4 border-t border-line pt-4 text-[13px] text-ink-muted md:text-xs md:leading-[17px]">
           <section aria-labelledby={`place-${place.id}-sources`} className="space-y-2">

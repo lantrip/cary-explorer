@@ -2,6 +2,8 @@
 // Facts were checked by searching src/ for geolocation, localStorage, sessionStorage, cookie, analytics, sendBeacon, XMLHttpRequest, WebSocket, fetch( and navigator.
 // localStorage is used only by src/features/favorites/favoritesStore.ts (saved place ids).
 // If any of these change (analytics, saved settings, a new third-party request), update this text.
+import { featureFormLink } from './featureForm'
+
 export function PrivacyNotice({ headingId }: { headingId: string }) {
   return (
     <section aria-labelledby={headingId} className="space-y-3">
@@ -34,6 +36,12 @@ export function PrivacyNotice({ headingId }: { headingId: string }) {
           &quot;Copy link&quot; writes the current address to your clipboard only when you press it. Links to other sites
           (such as source pages) leave this app, and those sites have their own policies.
         </li>
+        {featureFormLink('') && (
+          <li>
+            &quot;Ask us to feature this place&quot; opens a Google Form in a new tab. The form is outside this app: what
+            you type there goes to Google and the Cary Explorer team, not to this app. The link only passes the place name.
+          </li>
+        )}
       </ul>
     </section>
   )
