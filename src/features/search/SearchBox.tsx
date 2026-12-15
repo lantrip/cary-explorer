@@ -8,6 +8,7 @@ import { LAYER_IDS, emptyLayersText, resolveLayers, type LayerId } from '../them
 import { CATEGORY_THEME } from '../themes/themes'
 import { TOWNS } from '../towns/coverage'
 import type { CategoryId, Place, ThemeId } from '../../types/place'
+import { matchNeighborhoods, useNeighborhoods, type Neighborhood } from '../neighborhoods/neighborhoods'
 import { useLocationStore } from '../location/locationStore'
 import { MyWatershedPanel } from '../watersheds/MyWatershedPanel'
 import { CoordinatePanel } from './CoordinatePanel'
@@ -58,11 +59,15 @@ export function SearchBox() {
   // Same selection as the map and list: hidden layers are not searched, but named when they hold the matches.
   const { results, hiddenLayers } = useLayerSearch(query, MAX_RESULTS, true)
 
+  // Neighbourhoods load on the first typed character and sit below place results (never above an intent or point).
   const hasQuery = query.trim() !== ''
+  const hoods = useNeighborhoods(hasQuery)
+  const hoodMatches = useMemo(() => (point || intent ? [] : matchNeighborhoods(query, hoods)), [point, intent, query, hoods])
+  const [hoodStatus, setHoodStatus] = useState<string | null>(null)
   // The suggested intent row is option 0 when the text parses; place results follow it.
   // A parsed coordinate is always option 0 (a point text never parses as an intent, but stay safe).
   const offset = pointText || intentText ? 1 : 0
-  const total = results.length + offset
+  const total = results.length + offset + hoodMatches.length
   const expanded = open && total > 0
   const noThemes = activeThemes.length === 0
   // Why the results area is empty. Loading and failure take priority over "No places found".
@@ -144,11 +149,24 @@ export function SearchBox() {
     setView('map')
   }
 
+  function pickHood(h: Neighborhood) {
+    setSearchQuery('')
+    setOpen(false)
+    setNear(null)
+    setApplied(null)
+    setAsksWatershed(false)
+    setHoodStatus(`Showing the ${h.name} area. Boundaries are approximate.`)
+    useAppStore.getState().requestBounds(h.bbox)
+    setView('map')
+  }
+
   function select(i: number) {
     if (point && pointText && i === 0) return goToPoint(point)
     if (intent && intentText && i === 0) return applyIntent(intent)
     const place = results[i - offset]
-    if (place) pickPlace(place)
+    if (place) return pickPlace(place)
+    const hood = hoodMatches[i - offset - results.length]
+    if (hood) pickHood(hood)
   }
 
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
@@ -207,6 +225,7 @@ export function SearchBox() {
         value={query}
         onChange={(e) => {
           setSearchQuery(e.target.value)
+          setHoodStatus(null)
           setNear(null)
           setActiveIndex(0)
           setOpen(true)
@@ -266,6 +285,28 @@ export function SearchBox() {
           </li>
           )
         })}
+        {hoodMatches.map((h, k) => {
+          const i = k + offset + results.length
+          return (
+            <li
+              key={h.id}
+              id={optionId(i)}
+              role="option"
+              aria-selected={i === active}
+              aria-label={`${h.name}, neighbourhood in Cary`}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => select(i)}
+              className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-control px-3 text-sm ${
+                i === active ? 'bg-forest-tint' : ''
+              }`}
+            >
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-medium text-ink">{h.name}</span>
+                <span className="block truncate text-[13px] text-ink-muted">Neighbourhood · Cary</span>
+              </span>
+            </li>
+          )
+        })}
       </ul>
       {near && <NearPanel near={near} placesById={placesById} onPick={pickPlace} onClose={() => setNear(null)} />}
       {showEmpty && (
@@ -294,6 +335,11 @@ export function SearchBox() {
       </div>
       <CoordinatePanel onPick={pickPlace} />
       {asksWatershed && <MyWatershedPanel onClose={() => setAsksWatershed(false)} />}
+      {hoodStatus && !hasQuery && (
+        <div role="status" className="mt-2 rounded-control bg-forest-tint px-3 py-2 text-sm text-ink">
+          {hoodStatus}
+        </div>
+      )}
       {applied && town === applied.town && <IntentConfirmation text={applied.text} onUndo={undoTown} />}
     </div>
   )

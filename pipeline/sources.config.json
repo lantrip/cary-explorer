@@ -958,5 +958,28 @@
     "dir": "usgs/3dhp-streams",
     "enabled": true,
     "geometryPrecision": 5
+  },
+  {
+    "id": "cary-residential-boundaries",
+    "publisher": "Town of Cary",
+    "title": "Residential boundaries",
+    "type": "ods",
+    "url": "https://data.townofcary.org/explore/dataset/residential-boundaries/",
+    "licence": "CC0-1.0",
+    "licenceStatus": "open",
+    "attribution": "Town of Cary Open Data (CC0 1.0)",
+    "cadence": "weekly",
+    "fields": [
+      "areaname",
+      "subdivcode1",
+      "subdivcode2",
+      "type",
+      "subtype",
+      "recordupdated",
+      "cadnum"
+    ],
+    "dir": "cary/residential-boundaries",
+    "enabled": true,
+    "bboxOnly": true
   }
 ]

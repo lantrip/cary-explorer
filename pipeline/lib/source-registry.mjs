@@ -11,6 +11,7 @@ export const COVERAGE = {
   'cary-greenways': 'Town of Cary',
   'cary-town-limits': 'Town of Cary',
   'cary-park-features': 'Town of Cary',
+  'cary-residential-boundaries': 'Town of Cary',
   'wake-parks': 'Wake County',
   'wake-park-entrances': 'Wake County',
   'wake-fire-stations': 'Wake County',

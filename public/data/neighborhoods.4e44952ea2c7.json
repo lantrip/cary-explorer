@@ -1,0 +1,10939 @@
+{
+ "sourceId": "cary-residential-boundaries",
+ "neighborhoods": [
+  {
+   "id": "cary-hood-310-wood-street-subdivision",
+   "name": "310 Wood Street Subdivision",
+   "bbox": [
+    -78.78785,
+    35.78921,
+    -78.7872,
+    35.79014
+   ],
+   "point": [
+    -78.78752,
+    35.78968
+   ]
+  },
+  {
+   "id": "cary-hood-abberly-alston",
+   "name": "Abberly Alston",
+   "bbox": [
+    -78.89468,
+    35.84009,
+    -78.88974,
+    35.84347
+   ],
+   "point": [
+    -78.89221,
+    35.84178
+   ]
+  },
+  {
+   "id": "cary-hood-adams-park",
+   "name": "Adams Park",
+   "bbox": [
+    -78.77614,
+    35.7851,
+    -78.77547,
+    35.78543
+   ],
+   "point": [
+    -78.7758,
+    35.78526
+   ]
+  },
+  {
+   "id": "cary-hood-addison-park",
+   "name": "Addison Park",
+   "bbox": [
+    -78.8443,
+    35.8189,
+    -78.83962,
+    35.82254
+   ],
+   "point": [
+    -78.84196,
+    35.82072
+   ]
+  },
+  {
+   "id": "cary-hood-allenbrook",
+   "name": "Allenbrook",
+   "bbox": [
+    -78.77317,
+    35.77433,
+    -78.7697,
+    35.77728
+   ],
+   "point": [
+    -78.77143,
+    35.77581
+   ]
+  },
+  {
+   "id": "cary-hood-alston-landing",
+   "name": "Alston Landing",
+   "bbox": [
+    -78.9032,
+    35.85554,
+    -78.89852,
+    35.85741
+   ],
+   "point": [
+    -78.90086,
+    35.85648
+   ]
+  },
+  {
+   "id": "cary-hood-alston-ridge-townes",
+   "name": "Alston Ridge Townes",
+   "bbox": [
+    -78.89125,
+    35.83992,
+    -78.8892,
+    35.84344
+   ],
+   "point": [
+    -78.89022,
+    35.84168
+   ]
+  },
+  {
+   "id": "cary-hood-alston-village",
+   "name": "Alston Village",
+   "bbox": [
+    -78.89111,
+    35.83066,
+    -78.88393,
+    35.8354
+   ],
+   "point": [
+    -78.88752,
+    35.83303
+   ]
+  },
+  {
+   "id": "cary-hood-amberly-glen",
+   "name": "Amberly Glen",
+   "bbox": [
+    -78.91317,
+    35.83337,
+    -78.90417,
+    35.83838
+   ],
+   "point": [
+    -78.90867,
+    35.83588
+   ]
+  },
+  {
+   "id": "cary-hood-amberly-waters-edge-subdivision",
+   "name": "Amberly Waters Edge Subdivision",
+   "bbox": [
+    -78.91613,
+    35.82381,
+    -78.9086,
+    35.8282
+   ],
+   "point": [
+    -78.91236,
+    35.82601
+   ]
+  },
+  {
+   "id": "cary-hood-amberton-at-stonewater",
+   "name": "Amberton at Stonewater",
+   "bbox": [
+    -78.89961,
+    35.84575,
+    -78.89488,
+    35.85044
+   ],
+   "point": [
+    -78.89724,
+    35.8481
+   ]
+  },
+  {
+   "id": "cary-hood-amberwood-at-lochmere-apts",
+   "name": "Amberwood at Lochmere Apts",
+   "bbox": [
+    -78.75688,
+    35.73842,
+    -78.75184,
+    35.74143
+   ],
+   "point": [
+    -78.75436,
+    35.73993
+   ]
+  },
+  {
+   "id": "cary-hood-ambiance-place",
+   "name": "Ambiance Place",
+   "bbox": [
+    -78.77492,
+    35.73747,
+    -78.77349,
+    35.7416
+   ],
+   "point": [
+    -78.7742,
+    35.73954
+   ]
+  },
+  {
+   "id": "cary-hood-amesbury",
+   "name": "Amesbury",
+   "bbox": [
+    -78.83983,
+    35.77713,
+    -78.83752,
+    35.78072
+   ],
+   "point": [
+    -78.83867,
+    35.77893
+   ]
+  },
+  {
+   "id": "cary-hood-andover",
+   "name": "Andover",
+   "bbox": [
+    -78.82155,
+    35.772,
+    -78.81305,
+    35.77792
+   ],
+   "point": [
+    -78.8173,
+    35.77496
+   ]
+  },
+  {
+   "id": "cary-hood-annadale-east",
+   "name": "Annadale East",
+   "bbox": [
+    -78.78739,
+    35.74131,
+    -78.78269,
+    35.74641
+   ],
+   "point": [
+    -78.78504,
+    35.74386
+   ]
+  },
+  {
+   "id": "cary-hood-applecross-townhomes",
+   "name": "Applecross Townhomes",
+   "bbox": [
+    -78.81623,
+    35.75518,
+    -78.80899,
+    35.7604
+   ],
+   "point": [
+    -78.81261,
+    35.75779
+   ]
+  },
+  {
+   "id": "cary-hood-appleton-acres",
+   "name": "Appleton Acres",
+   "bbox": [
+    -78.79774,
+    35.81185,
+    -78.79494,
+    35.8126
+   ],
+   "point": [
+    -78.79634,
+    35.81223
+   ]
+  },
+  {
+   "id": "cary-hood-arbors-at-cary",
+   "name": "Arbors at Cary",
+   "bbox": [
+    -78.79071,
+    35.76468,
+    -78.78653,
+    35.76767
+   ],
+   "point": [
+    -78.78862,
+    35.76618
+   ]
+  },
+  {
+   "id": "cary-hood-ardmore-at-reedy-creek",
+   "name": "Ardmore at Reedy Creek",
+   "bbox": [
+    -78.76748,
+    35.79938,
+    -78.76421,
+    35.80201
+   ],
+   "point": [
+    -78.76585,
+    35.8007
+   ]
+  },
+  {
+   "id": "cary-hood-arlington-park-amberly",
+   "name": "Arlington Park @ Amberly",
+   "bbox": [
+    -78.90995,
+    35.82236,
+    -78.90447,
+    35.82646
+   ],
+   "point": [
+    -78.90721,
+    35.82441
+   ]
+  },
+  {
+   "id": "cary-hood-arlington-ridge",
+   "name": "Arlington Ridge",
+   "bbox": [
+    -78.8366,
+    35.78355,
+    -78.83225,
+    35.79139
+   ],
+   "point": [
+    -78.83443,
+    35.78747
+   ]
+  },
+  {
+   "id": "cary-hood-ashbourne",
+   "name": "Ashbourne",
+   "bbox": [
+    -78.8696,
+    35.7881,
+    -78.86501,
+    35.7914
+   ],
+   "point": [
+    -78.8673,
+    35.78975
+   ]
+  },
+  {
+   "id": "cary-hood-ashbourne-estates",
+   "name": "Ashbourne Estates",
+   "bbox": [
+    -78.86956,
+    35.78677,
+    -78.8648,
+    35.78865
+   ],
+   "point": [
+    -78.86718,
+    35.78771
+   ]
+  },
+  {
+   "id": "cary-hood-ashcroft",
+   "name": "Ashcroft",
+   "bbox": [
+    -78.82253,
+    35.77553,
+    -78.82008,
+    35.77871
+   ],
+   "point": [
+    -78.8213,
+    35.77712
+   ]
+  },
+  {
+   "id": "cary-hood-ashcroft-townhomes",
+   "name": "Ashcroft Townhomes",
+   "bbox": [
+    -78.82374,
+    35.77627,
+    -78.82016,
+    35.77873
+   ],
+   "point": [
+    -78.82195,
+    35.7775
+   ]
+  },
+  {
+   "id": "cary-hood-ashley-meadows",
+   "name": "Ashley Meadows",
+   "bbox": [
+    -78.8768,
+    35.78133,
+    -78.87168,
+    35.78414
+   ],
+   "point": [
+    -78.87424,
+    35.78274
+   ]
+  },
+  {
+   "id": "cary-hood-ashley-woods",
+   "name": "Ashley Woods",
+   "bbox": [
+    -78.8777,
+    35.78195,
+    -78.87374,
+    35.78695
+   ],
+   "point": [
+    -78.87572,
+    35.78445
+   ]
+  },
+  {
+   "id": "cary-hood-ashton-woods-apartments",
+   "name": "Ashton Woods Apartments",
+   "bbox": [
+    -78.78965,
+    35.76254,
+    -78.7867,
+    35.76495
+   ],
+   "point": [
+    -78.78817,
+    35.76375
+   ]
+  },
+  {
+   "id": "cary-hood-ashworth",
+   "name": "Ashworth",
+   "bbox": [
+    -78.7798,
+    35.77511,
+    -78.77563,
+    35.77576
+   ],
+   "point": [
+    -78.77771,
+    35.77544
+   ]
+  },
+  {
+   "id": "cary-hood-autumn-wood-ii",
+   "name": "Autumn Wood II",
+   "bbox": [
+    -78.9173,
+    35.7794,
+    -78.91369,
+    35.78231
+   ],
+   "point": [
+    -78.91549,
+    35.78086
+   ]
+  },
+  {
+   "id": "cary-hood-autumnwood-north-subdivision",
+   "name": "Autumnwood North Subdivision",
+   "bbox": [
+    -78.92225,
+    35.78177,
+    -78.91849,
+    35.78385
+   ],
+   "point": [
+    -78.92037,
+    35.78281
+   ]
+  },
+  {
+   "id": "cary-hood-autumnwood-subdivision",
+   "name": "Autumnwood Subdivision",
+   "bbox": [
+    -78.9149,
+    35.77706,
+    -78.9109,
+    35.78252
+   ],
+   "point": [
+    -78.9129,
+    35.77979
+   ]
+  },
+  {
+   "id": "cary-hood-avalon",
+   "name": "Avalon",
+   "bbox": [
+    -78.8376,
+    35.77279,
+    -78.83505,
+    35.77652
+   ],
+   "point": [
+    -78.83632,
+    35.77465
+   ]
+  },
+  {
+   "id": "cary-hood-aventon-kit-creek-apartments",
+   "name": "Aventon Kit Creek Apartments",
+   "bbox": [
+    -78.89842,
+    35.85815,
+    -78.89441,
+    35.86087
+   ],
+   "point": [
+    -78.89641,
+    35.85951
+   ]
+  },
+  {
+   "id": "cary-hood-aventura-crossroads",
+   "name": "Aventura Crossroads",
+   "bbox": [
+    -78.73306,
+    35.75488,
+    -78.72918,
+    35.75871
+   ],
+   "point": [
+    -78.73112,
+    35.75679
+   ]
+  },
+  {
+   "id": "cary-hood-azalea-at-the-park",
+   "name": "Azalea at the Park",
+   "bbox": [
+    -78.88873,
+    35.82317,
+    -78.88462,
+    35.82603
+   ],
+   "point": [
+    -78.88667,
+    35.8246
+   ]
+  },
+  {
+   "id": "cary-hood-bailey-park",
+   "name": "Bailey Park",
+   "bbox": [
+    -78.79434,
+    35.80759,
+    -78.79172,
+    35.81
+   ],
+   "point": [
+    -78.79303,
+    35.8088
+   ]
+  },
+  {
+   "id": "cary-hood-baileys-creek",
+   "name": "Baileys Creek",
+   "bbox": [
+    -78.79114,
+    35.80702,
+    -78.78815,
+    35.80995
+   ],
+   "point": [
+    -78.78965,
+    35.80849
+   ]
+  },
+  {
+   "id": "cary-hood-bainbridge-place-townhomes",
+   "name": "Bainbridge Place Townhomes",
+   "bbox": [
+    -78.8192,
+    35.76309,
+    -78.81844,
+    35.76496
+   ],
+   "point": [
+    -78.81882,
+    35.76403
+   ]
+  },
+  {
+   "id": "cary-hood-bali-at-stonewater",
+   "name": "Bali at Stonewater",
+   "bbox": [
+    -78.90968,
+    35.84265,
+    -78.90559,
+    35.84527
+   ],
+   "point": [
+    -78.90763,
+    35.84396
+   ]
+  },
+  {
+   "id": "cary-hood-barrington-park",
+   "name": "Barrington Park",
+   "bbox": [
+    -78.80445,
+    35.71949,
+    -78.79748,
+    35.72306
+   ],
+   "point": [
+    -78.80096,
+    35.72128
+   ]
+  },
+  {
+   "id": "cary-hood-battery-at-high-house",
+   "name": "Battery at High House",
+   "bbox": [
+    -78.81636,
+    35.78051,
+    -78.81317,
+    35.7839
+   ],
+   "point": [
+    -78.81476,
+    35.78221
+   ]
+  },
+  {
+   "id": "cary-hood-baybrook",
+   "name": "Baybrook",
+   "bbox": [
+    -78.75907,
+    35.72517,
+    -78.75335,
+    35.72978
+   ],
+   "point": [
+    -78.75621,
+    35.72748
+   ]
+  },
+  {
+   "id": "cary-hood-beacon-cove",
+   "name": "Beacon Cove",
+   "bbox": [
+    -78.80157,
+    35.76591,
+    -78.79846,
+    35.76817
+   ],
+   "point": [
+    -78.80001,
+    35.76704
+   ]
+  },
+  {
+   "id": "cary-hood-beaver-pond",
+   "name": "Beaver Pond",
+   "bbox": [
+    -78.76206,
+    35.76033,
+    -78.75481,
+    35.76179
+   ],
+   "point": [
+    -78.75844,
+    35.76106
+   ]
+  },
+  {
+   "id": "cary-hood-bedford-twin-lakes",
+   "name": "Bedford @ Twin Lakes",
+   "bbox": [
+    -78.84184,
+    35.82813,
+    -78.83714,
+    35.83062
+   ],
+   "point": [
+    -78.83949,
+    35.82938
+   ]
+  },
+  {
+   "id": "cary-hood-beechtree",
+   "name": "Beechtree",
+   "bbox": [
+    -78.7854,
+    35.82038,
+    -78.77087,
+    35.82474
+   ],
+   "point": [
+    -78.77813,
+    35.82256
+   ]
+  },
+  {
+   "id": "cary-hood-bellewood-manor",
+   "name": "Bellewood Manor",
+   "bbox": [
+    -78.90674,
+    35.79545,
+    -78.89981,
+    35.7996
+   ],
+   "point": [
+    -78.90328,
+    35.79753
+   ]
+  },
+  {
+   "id": "cary-hood-belmont",
+   "name": "Belmont",
+   "bbox": [
+    -78.75194,
+    35.66129,
+    -78.74875,
+    35.66923
+   ],
+   "point": [
+    -78.75035,
+    35.66526
+   ]
+  },
+  {
+   "id": "cary-hood-benedum-place",
+   "name": "Benedum Place",
+   "bbox": [
+    -78.75995,
+    35.75396,
+    -78.75496,
+    35.75686
+   ],
+   "point": [
+    -78.75745,
+    35.75541
+   ]
+  },
+  {
+   "id": "cary-hood-bennington-woods-apts",
+   "name": "Bennington Woods Apts",
+   "bbox": [
+    -78.75563,
+    35.73785,
+    -78.75174,
+    35.74136
+   ],
+   "point": [
+    -78.75368,
+    35.7396
+   ]
+  },
+  {
+   "id": "cary-hood-bent-creek",
+   "name": "Bent Creek",
+   "bbox": [
+    -78.80422,
+    35.76814,
+    -78.80216,
+    35.76939
+   ],
+   "point": [
+    -78.80319,
+    35.76877
+   ]
+  },
+  {
+   "id": "cary-hood-berkeley",
+   "name": "Berkeley",
+   "bbox": [
+    -78.86473,
+    35.78879,
+    -78.85988,
+    35.79307
+   ],
+   "point": [
+    -78.8623,
+    35.79093
+   ]
+  },
+  {
+   "id": "cary-hood-bexley",
+   "name": "Bexley",
+   "bbox": [
+    -78.79335,
+    35.82415,
+    -78.78916,
+    35.82751
+   ],
+   "point": [
+    -78.79126,
+    35.82583
+   ]
+  },
+  {
+   "id": "cary-hood-bexley-at-carpenter-village",
+   "name": "Bexley at Carpenter Village",
+   "bbox": [
+    -78.86083,
+    35.82032,
+    -78.85734,
+    35.82359
+   ],
+   "point": [
+    -78.85908,
+    35.82196
+   ]
+  },
+  {
+   "id": "cary-hood-bexley-at-triangle-park",
+   "name": "Bexley at Triangle Park",
+   "bbox": [
+    -78.89946,
+    35.85425,
+    -78.89457,
+    35.85895
+   ],
+   "point": [
+    -78.89702,
+    35.8566
+   ]
+  },
+  {
+   "id": "cary-hood-bexley-panther-creek-apts",
+   "name": "Bexley Panther Creek Apts.",
+   "bbox": [
+    -78.88524,
+    35.82656,
+    -78.88161,
+    35.82917
+   ],
+   "point": [
+    -78.88342,
+    35.82787
+   ]
+  },
+  {
+   "id": "cary-hood-birkshire-at-town-hall-commons",
+   "name": "Birkshire at Town Hall Commons",
+   "bbox": [
+    -78.8454,
+    35.839,
+    -78.84233,
+    35.84175
+   ],
+   "point": [
+    -78.84386,
+    35.84037
+   ]
+  },
+  {
+   "id": "cary-hood-bishops-gate",
+   "name": "Bishops Gate",
+   "bbox": [
+    -78.84475,
+    35.75964,
+    -78.8351,
+    35.76984
+   ],
+   "point": [
+    -78.83992,
+    35.76474
+   ]
+  },
+  {
+   "id": "cary-hood-blackstone-amberly",
+   "name": "Blackstone @ Amberly",
+   "bbox": [
+    -78.91282,
+    35.81935,
+    -78.90525,
+    35.82381
+   ],
+   "point": [
+    -78.90903,
+    35.82158
+   ]
+  },
+  {
+   "id": "cary-hood-blakeford-subdivsion",
+   "name": "Blakeford Subdivsion",
+   "bbox": [
+    -78.79163,
+    35.71621,
+    -78.79054,
+    35.71906
+   ],
+   "point": [
+    -78.79108,
+    35.71764
+   ]
+  },
+  {
+   "id": "cary-hood-blakeley",
+   "name": "Blakeley",
+   "bbox": [
+    -78.87796,
+    35.81444,
+    -78.87389,
+    35.82034
+   ],
+   "point": [
+    -78.87592,
+    35.81739
+   ]
+  },
+  {
+   "id": "cary-hood-bloomsbury-cary-park",
+   "name": "Bloomsbury @ Cary Park",
+   "bbox": [
+    -78.90506,
+    35.81673,
+    -78.90261,
+    35.82113
+   ],
+   "point": [
+    -78.90383,
+    35.81893
+   ]
+  },
+  {
+   "id": "cary-hood-bond-pointe",
+   "name": "Bond Pointe",
+   "bbox": [
+    -78.83435,
+    35.77626,
+    -78.82883,
+    35.78125
+   ],
+   "point": [
+    -78.83159,
+    35.77876
+   ]
+  },
+  {
+   "id": "cary-hood-bonnell-patio-homes",
+   "name": "Bonnell Patio Homes",
+   "bbox": [
+    -78.79517,
+    35.75618,
+    -78.79313,
+    35.7579
+   ],
+   "point": [
+    -78.79415,
+    35.75704
+   ]
+  },
+  {
+   "id": "cary-hood-boundary-village-apts",
+   "name": "Boundary Village Apts",
+   "bbox": [
+    -78.78949,
+    35.79273,
+    -78.7849,
+    35.79587
+   ],
+   "point": [
+    -78.78719,
+    35.7943
+   ]
+  },
+  {
+   "id": "cary-hood-boxwood",
+   "name": "Boxwood",
+   "bbox": [
+    -78.7592,
+    35.7236,
+    -78.75755,
+    35.72511
+   ],
+   "point": [
+    -78.75837,
+    35.72436
+   ]
+  },
+  {
+   "id": "cary-hood-braeloch",
+   "name": "Braeloch",
+   "bbox": [
+    -78.76232,
+    35.7963,
+    -78.75757,
+    35.80059
+   ],
+   "point": [
+    -78.75994,
+    35.79845
+   ]
+  },
+  {
+   "id": "cary-hood-braemore",
+   "name": "Braemore",
+   "bbox": [
+    -78.90265,
+    35.8296,
+    -78.89925,
+    35.83442
+   ],
+   "point": [
+    -78.90095,
+    35.83201
+   ]
+  },
+  {
+   "id": "cary-hood-brampton-moors-apts",
+   "name": "Brampton Moors Apts",
+   "bbox": [
+    -78.81868,
+    35.77104,
+    -78.81256,
+    35.77392
+   ],
+   "point": [
+    -78.81562,
+    35.77248
+   ]
+  },
+  {
+   "id": "cary-hood-brandywine",
+   "name": "Brandywine",
+   "bbox": [
+    -78.74454,
+    35.79517,
+    -78.74065,
+    35.80547
+   ],
+   "point": [
+    -78.74259,
+    35.80032
+   ]
+  },
+  {
+   "id": "cary-hood-braxton-cary-weston",
+   "name": "Braxton Cary Weston",
+   "bbox": [
+    -78.78392,
+    35.81899,
+    -78.7741,
+    35.82068
+   ],
+   "point": [
+    -78.77901,
+    35.81983
+   ]
+  },
+  {
+   "id": "cary-hood-breckenridge",
+   "name": "Breckenridge",
+   "bbox": [
+    -78.87937,
+    35.83915,
+    -78.87274,
+    35.84513
+   ],
+   "point": [
+    -78.87605,
+    35.84214
+   ]
+  },
+  {
+   "id": "cary-hood-briarcliff",
+   "name": "Briarcliff",
+   "bbox": [
+    -78.7923,
+    35.76599,
+    -78.78584,
+    35.77282
+   ],
+   "point": [
+    -78.78907,
+    35.76941
+   ]
+  },
+  {
+   "id": "cary-hood-brickyard",
+   "name": "Brickyard",
+   "bbox": [
+    -78.88465,
+    35.83394,
+    -78.87634,
+    35.84297
+   ],
+   "point": [
+    -78.88049,
+    35.83845
+   ]
+  },
+  {
+   "id": "cary-hood-brighton-woods",
+   "name": "Brighton Woods",
+   "bbox": [
+    -78.81305,
+    35.77084,
+    -78.8098,
+    35.77207
+   ],
+   "point": [
+    -78.81142,
+    35.77146
+   ]
+  },
+  {
+   "id": "cary-hood-brook-arbor-apartments",
+   "name": "Brook Arbor Apartments",
+   "bbox": [
+    -78.87402,
+    35.79391,
+    -78.87082,
+    35.79876
+   ],
+   "point": [
+    -78.87242,
+    35.79634
+   ]
+  },
+  {
+   "id": "cary-hood-brookdale-townhomes-apts",
+   "name": "Brookdale Townhomes Apts",
+   "bbox": [
+    -78.77904,
+    35.78028,
+    -78.77837,
+    35.78111
+   ],
+   "point": [
+    -78.7787,
+    35.78069
+   ]
+  },
+  {
+   "id": "cary-hood-brookgreen",
+   "name": "Brookgreen",
+   "bbox": [
+    -78.82581,
+    35.76422,
+    -78.82045,
+    35.76742
+   ],
+   "point": [
+    -78.82313,
+    35.76582
+   ]
+  },
+  {
+   "id": "cary-hood-brookgreen-forest",
+   "name": "Brookgreen Forest",
+   "bbox": [
+    -78.82792,
+    35.7673,
+    -78.81912,
+    35.76974
+   ],
+   "point": [
+    -78.82352,
+    35.76852
+   ]
+  },
+  {
+   "id": "cary-hood-brookline",
+   "name": "Brookline",
+   "bbox": [
+    -78.91615,
+    35.84525,
+    -78.91432,
+    35.84806
+   ],
+   "point": [
+    -78.91523,
+    35.84666
+   ]
+  },
+  {
+   "id": "cary-hood-brookline-villlage",
+   "name": "Brookline Villlage",
+   "bbox": [
+    -78.82862,
+    35.76169,
+    -78.82631,
+    35.76307
+   ],
+   "point": [
+    -78.82746,
+    35.76238
+   ]
+  },
+  {
+   "id": "cary-hood-brookstone",
+   "name": "Brookstone",
+   "bbox": [
+    -78.87126,
+    35.77099,
+    -78.8603,
+    35.77748
+   ],
+   "point": [
+    -78.86578,
+    35.77423
+   ]
+  },
+  {
+   "id": "cary-hood-brownfield-patio-homes",
+   "name": "Brownfield Patio Homes",
+   "bbox": [
+    -78.79545,
+    35.7615,
+    -78.79265,
+    35.76277
+   ],
+   "point": [
+    -78.79405,
+    35.76214
+   ]
+  },
+  {
+   "id": "cary-hood-buckhurst",
+   "name": "Buckhurst",
+   "bbox": [
+    -78.78788,
+    35.79584,
+    -78.78421,
+    35.79877
+   ],
+   "point": [
+    -78.78604,
+    35.7973
+   ]
+  },
+  {
+   "id": "cary-hood-buckhurst-west",
+   "name": "Buckhurst West",
+   "bbox": [
+    -78.79255,
+    35.79542,
+    -78.78653,
+    35.80066
+   ],
+   "point": [
+    -78.78954,
+    35.79804
+   ]
+  },
+  {
+   "id": "cary-hood-bud-el-acres",
+   "name": "Bud El Acres",
+   "bbox": [
+    -78.80351,
+    35.80008,
+    -78.79749,
+    35.80418
+   ],
+   "point": [
+    -78.8005,
+    35.80213
+   ]
+  },
+  {
+   "id": "cary-hood-bunch",
+   "name": "Bunch",
+   "bbox": [
+    -78.92144,
+    35.79631,
+    -78.91701,
+    35.79851
+   ],
+   "point": [
+    -78.91923,
+    35.79741
+   ]
+  },
+  {
+   "id": "cary-hood-burtrose",
+   "name": "Burtrose",
+   "bbox": [
+    -78.78874,
+    35.77173,
+    -78.78412,
+    35.77514
+   ],
+   "point": [
+    -78.78643,
+    35.77344
+   ]
+  },
+  {
+   "id": "cary-hood-c-s-dixon-subdivision",
+   "name": "C S Dixon Subdivision",
+   "bbox": [
+    -78.78744,
+    35.78925,
+    -78.78694,
+    35.79002
+   ],
+   "point": [
+    -78.78719,
+    35.78964
+   ]
+  },
+  {
+   "id": "cary-hood-callan-park-at-waldo",
+   "name": "Callan Park at Waldo",
+   "bbox": [
+    -78.7783,
+    35.78511,
+    -78.77675,
+    35.7866
+   ],
+   "point": [
+    -78.77794,
+    35.78531
+   ]
+  },
+  {
+   "id": "cary-hood-callan-park-townhomes",
+   "name": "Callan Park Townhomes",
+   "bbox": [
+    -78.77858,
+    35.7855,
+    -78.7767,
+    35.78661
+   ],
+   "point": [
+    -78.77764,
+    35.78606
+   ]
+  },
+  {
+   "id": "cary-hood-cambridge",
+   "name": "Cambridge",
+   "bbox": [
+    -78.81382,
+    35.71298,
+    -78.80508,
+    35.72335
+   ],
+   "point": [
+    -78.80945,
+    35.71817
+   ]
+  },
+  {
+   "id": "cary-hood-cambridge-forest",
+   "name": "Cambridge Forest",
+   "bbox": [
+    -78.78388,
+    35.81072,
+    -78.77779,
+    35.81315
+   ],
+   "point": [
+    -78.78083,
+    35.81194
+   ]
+  },
+  {
+   "id": "cary-hood-cambridge-woods",
+   "name": "Cambridge Woods",
+   "bbox": [
+    -78.79426,
+    35.76211,
+    -78.79148,
+    35.76566
+   ],
+   "point": [
+    -78.79287,
+    35.76389
+   ]
+  },
+  {
+   "id": "cary-hood-camden-forest",
+   "name": "Camden Forest",
+   "bbox": [
+    -78.75476,
+    35.73304,
+    -78.74561,
+    35.73761
+   ],
+   "point": [
+    -78.75018,
+    35.73533
+   ]
+  },
+  {
+   "id": "cary-hood-camden-twnhms-at-cary-park",
+   "name": "Camden Twnhms at Cary Park",
+   "bbox": [
+    -78.89841,
+    35.82539,
+    -78.8938,
+    35.82897
+   ],
+   "point": [
+    -78.89611,
+    35.82718
+   ]
+  },
+  {
+   "id": "cary-hood-campbell-woods",
+   "name": "Campbell Woods",
+   "bbox": [
+    -78.74387,
+    35.7309,
+    -78.74196,
+    35.73647
+   ],
+   "point": [
+    -78.74292,
+    35.73368
+   ]
+  },
+  {
+   "id": "cary-hood-candlewood",
+   "name": "Candlewood",
+   "bbox": [
+    -78.83702,
+    35.77729,
+    -78.83122,
+    35.78705
+   ],
+   "point": [
+    -78.83412,
+    35.78217
+   ]
+  },
+  {
+   "id": "cary-hood-canterbury",
+   "name": "Canterbury",
+   "bbox": [
+    -78.84326,
+    35.77662,
+    -78.83923,
+    35.78049
+   ],
+   "point": [
+    -78.84124,
+    35.77855
+   ]
+  },
+  {
+   "id": "cary-hood-canterbury-woods",
+   "name": "Canterbury Woods",
+   "bbox": [
+    -78.78059,
+    35.80887,
+    -78.77282,
+    35.81303
+   ],
+   "point": [
+    -78.7767,
+    35.81095
+   ]
+  },
+  {
+   "id": "cary-hood-carmichael-ct-condos",
+   "name": "Carmichael Ct Condos",
+   "bbox": [
+    -78.79339,
+    35.75712,
+    -78.78987,
+    35.75858
+   ],
+   "point": [
+    -78.79163,
+    35.75785
+   ]
+  },
+  {
+   "id": "cary-hood-carolina-house-of-cary",
+   "name": "Carolina House Of Cary",
+   "bbox": [
+    -78.83738,
+    35.77164,
+    -78.83381,
+    35.77342
+   ],
+   "point": [
+    -78.83559,
+    35.77253
+   ]
+  },
+  {
+   "id": "cary-hood-carolina-preserve-at-amberly",
+   "name": "Carolina Preserve at Amberly",
+   "bbox": [
+    -78.92611,
+    35.82271,
+    -78.90859,
+    35.84537
+   ],
+   "point": [
+    -78.91735,
+    35.83404
+   ]
+  },
+  {
+   "id": "cary-hood-carpenter-grove",
+   "name": "Carpenter Grove",
+   "bbox": [
+    -78.86267,
+    35.81323,
+    -78.86142,
+    35.81515
+   ],
+   "point": [
+    -78.86204,
+    35.81419
+   ]
+  },
+  {
+   "id": "cary-hood-carpenter-park",
+   "name": "Carpenter Park",
+   "bbox": [
+    -78.84457,
+    35.8166,
+    -78.83482,
+    35.81901
+   ],
+   "point": [
+    -78.8397,
+    35.81781
+   ]
+  },
+  {
+   "id": "cary-hood-carpenter-square-townhomes",
+   "name": "Carpenter Square Townhomes",
+   "bbox": [
+    -78.87118,
+    35.81134,
+    -78.86437,
+    35.81361
+   ],
+   "point": [
+    -78.86777,
+    35.81248
+   ]
+  },
+  {
+   "id": "cary-hood-carpenter-village",
+   "name": "Carpenter Village",
+   "bbox": [
+    -78.86826,
+    35.81465,
+    -78.85104,
+    35.82422
+   ],
+   "point": [
+    -78.85965,
+    35.81944
+   ]
+  },
+  {
+   "id": "cary-hood-carpenters-pointe-townhomes",
+   "name": "Carpenters Pointe Townhomes",
+   "bbox": [
+    -78.88157,
+    35.81913,
+    -78.87632,
+    35.82414
+   ],
+   "point": [
+    -78.87894,
+    35.82164
+   ]
+  },
+  {
+   "id": "cary-hood-carr-hills",
+   "name": "Carr Hills",
+   "bbox": [
+    -78.79294,
+    35.7817,
+    -78.79061,
+    35.78435
+   ],
+   "point": [
+    -78.79177,
+    35.78303
+   ]
+  },
+  {
+   "id": "cary-hood-carramore",
+   "name": "Carramore",
+   "bbox": [
+    -78.85837,
+    35.7975,
+    -78.84863,
+    35.80166
+   ],
+   "point": [
+    -78.8535,
+    35.79958
+   ]
+  },
+  {
+   "id": "cary-hood-carriage-woods",
+   "name": "Carriage Woods",
+   "bbox": [
+    -78.75841,
+    35.79589,
+    -78.75271,
+    35.80052
+   ],
+   "point": [
+    -78.75556,
+    35.7982
+   ]
+  },
+  {
+   "id": "cary-hood-carrington",
+   "name": "Carrington",
+   "bbox": [
+    -78.83583,
+    35.77364,
+    -78.83241,
+    35.77623
+   ],
+   "point": [
+    -78.83412,
+    35.77494
+   ]
+  },
+  {
+   "id": "cary-hood-carrousel-park",
+   "name": "Carrousel Park",
+   "bbox": [
+    -78.80156,
+    35.79251,
+    -78.79835,
+    35.79566
+   ],
+   "point": [
+    -78.79995,
+    35.79408
+   ]
+  },
+  {
+   "id": "cary-hood-cary-central-elderly-apts",
+   "name": "Cary Central Elderly Apts",
+   "bbox": [
+    -78.78421,
+    35.78578,
+    -78.78339,
+    35.78657
+   ],
+   "point": [
+    -78.7838,
+    35.78618
+   ]
+  },
+  {
+   "id": "cary-hood-cary-heights",
+   "name": "Cary Heights",
+   "bbox": [
+    -78.7759,
+    35.79035,
+    -78.76902,
+    35.79511
+   ],
+   "point": [
+    -78.77246,
+    35.79273
+   ]
+  },
+  {
+   "id": "cary-hood-cary-oaks",
+   "name": "Cary Oaks",
+   "bbox": [
+    -78.78261,
+    35.68926,
+    -78.77943,
+    35.69302
+   ],
+   "point": [
+    -78.78102,
+    35.69114
+   ]
+  },
+  {
+   "id": "cary-hood-cary-park",
+   "name": "Cary Park",
+   "bbox": [
+    -78.9184,
+    35.80776,
+    -78.89383,
+    35.82636
+   ],
+   "point": [
+    -78.91054,
+    35.81446
+   ]
+  },
+  {
+   "id": "cary-hood-cary-park-townhomes",
+   "name": "Cary Park Townhomes",
+   "bbox": [
+    -78.90022,
+    35.82375,
+    -78.89786,
+    35.82614
+   ],
+   "point": [
+    -78.89904,
+    35.82495
+   ]
+  },
+  {
+   "id": "cary-hood-cary-pines",
+   "name": "Cary Pines",
+   "bbox": [
+    -78.79461,
+    35.80397,
+    -78.78941,
+    35.80567
+   ],
+   "point": [
+    -78.79201,
+    35.80482
+   ]
+  },
+  {
+   "id": "cary-hood-cary-pines-apts",
+   "name": "Cary Pines Apts",
+   "bbox": [
+    -78.79233,
+    35.76372,
+    -78.78776,
+    35.76737
+   ],
+   "point": [
+    -78.79005,
+    35.76555
+   ]
+  },
+  {
+   "id": "cary-hood-cary-pines-townhomes",
+   "name": "Cary Pines Townhomes",
+   "bbox": [
+    -78.78611,
+    35.76367,
+    -78.78474,
+    35.76482
+   ],
+   "point": [
+    -78.78542,
+    35.76425
+   ]
+  },
+  {
+   "id": "cary-hood-cary-retirement-residence",
+   "name": "Cary Retirement Residence",
+   "bbox": [
+    -78.79669,
+    35.71566,
+    -78.79472,
+    35.71906
+   ],
+   "point": [
+    -78.7957,
+    35.71736
+   ]
+  },
+  {
+   "id": "cary-hood-carybrook-apartments",
+   "name": "Carybrook Apartments",
+   "bbox": [
+    -78.74836,
+    35.76734,
+    -78.74171,
+    35.77306
+   ],
+   "point": [
+    -78.74503,
+    35.7702
+   ]
+  },
+  {
+   "id": "cary-hood-carystone-townhomes",
+   "name": "Carystone Townhomes",
+   "bbox": [
+    -78.8064,
+    35.77461,
+    -78.80293,
+    35.77693
+   ],
+   "point": [
+    -78.80466,
+    35.77577
+   ]
+  },
+  {
+   "id": "cary-hood-castlebrook",
+   "name": "Castlebrook",
+   "bbox": [
+    -78.81309,
+    35.7745,
+    -78.81049,
+    35.7767
+   ],
+   "point": [
+    -78.81179,
+    35.7756
+   ]
+  },
+  {
+   "id": "cary-hood-catherwood-place",
+   "name": "Catherwood Place",
+   "bbox": [
+    -78.75801,
+    35.75302,
+    -78.75501,
+    35.75562
+   ],
+   "point": [
+    -78.75651,
+    35.75432
+   ]
+  },
+  {
+   "id": "cary-hood-cavanaugh",
+   "name": "Cavanaugh",
+   "bbox": [
+    -78.79408,
+    35.7677,
+    -78.79222,
+    35.77156
+   ],
+   "point": [
+    -78.79315,
+    35.76963
+   ]
+  },
+  {
+   "id": "cary-hood-cedar-bend",
+   "name": "Cedar Bend",
+   "bbox": [
+    -78.86779,
+    35.83071,
+    -78.86201,
+    35.83272
+   ],
+   "point": [
+    -78.8649,
+    35.83172
+   ]
+  },
+  {
+   "id": "cary-hood-cedar-creek",
+   "name": "Cedar Creek",
+   "bbox": [
+    -78.81013,
+    35.77643,
+    -78.80116,
+    35.78042
+   ],
+   "point": [
+    -78.80564,
+    35.77843
+   ]
+  },
+  {
+   "id": "cary-hood-cedar-pointe-condominiums",
+   "name": "Cedar Pointe Condominiums",
+   "bbox": [
+    -78.80759,
+    35.78096,
+    -78.80487,
+    35.78363
+   ],
+   "point": [
+    -78.80623,
+    35.7823
+   ]
+  },
+  {
+   "id": "cary-hood-center-court-cluster-homes",
+   "name": "Center Court Cluster Homes",
+   "bbox": [
+    -78.79597,
+    35.75874,
+    -78.79291,
+    35.76056
+   ],
+   "point": [
+    -78.79444,
+    35.75965
+   ]
+  },
+  {
+   "id": "cary-hood-center-for-caring",
+   "name": "Center For Caring",
+   "bbox": [
+    -78.74265,
+    35.80643,
+    -78.74035,
+    35.80819
+   ],
+   "point": [
+    -78.7415,
+    35.80731
+   ]
+  },
+  {
+   "id": "cary-hood-century-preston-reserve-apts",
+   "name": "Century Preston Reserve Apts",
+   "bbox": [
+    -78.81786,
+    35.79456,
+    -78.81075,
+    35.7987
+   ],
+   "point": [
+    -78.8143,
+    35.79663
+   ]
+  },
+  {
+   "id": "cary-hood-chancery-village-at-the-park",
+   "name": "Chancery Village at the Park",
+   "bbox": [
+    -78.89762,
+    35.86104,
+    -78.8937,
+    35.86304
+   ],
+   "point": [
+    -78.89566,
+    35.86204
+   ]
+  },
+  {
+   "id": "cary-hood-chandler-cove-subdivision",
+   "name": "Chandler Cove Subdivision",
+   "bbox": [
+    -78.80494,
+    35.68515,
+    -78.80255,
+    35.68866
+   ],
+   "point": [
+    -78.80374,
+    35.6869
+   ]
+  },
+  {
+   "id": "cary-hood-channing-park",
+   "name": "Channing Park",
+   "bbox": [
+    -78.89321,
+    35.8257,
+    -78.8842,
+    35.82909
+   ],
+   "point": [
+    -78.8887,
+    35.82739
+   ]
+  },
+  {
+   "id": "cary-hood-charleston-woods",
+   "name": "Charleston Woods",
+   "bbox": [
+    -78.83423,
+    35.77481,
+    -78.82997,
+    35.77805
+   ],
+   "point": [
+    -78.8321,
+    35.77643
+   ]
+  },
+  {
+   "id": "cary-hood-chatham-estates",
+   "name": "Chatham Estates",
+   "bbox": [
+    -78.76856,
+    35.78742,
+    -78.76444,
+    35.79146
+   ],
+   "point": [
+    -78.7665,
+    35.78944
+   ]
+  },
+  {
+   "id": "cary-hood-chatham-forest-apts",
+   "name": "Chatham Forest Apts",
+   "bbox": [
+    -78.79525,
+    35.77818,
+    -78.79296,
+    35.78192
+   ],
+   "point": [
+    -78.7941,
+    35.78005
+   ]
+  },
+  {
+   "id": "cary-hood-chatham-pines-condos",
+   "name": "Chatham Pines Condos",
+   "bbox": [
+    -78.79808,
+    35.77795,
+    -78.79605,
+    35.77938
+   ],
+   "point": [
+    -78.79706,
+    35.77867
+   ]
+  },
+  {
+   "id": "cary-hood-chatham-pointe",
+   "name": "Chatham Pointe",
+   "bbox": [
+    -78.79643,
+    35.77721,
+    -78.79296,
+    35.78008
+   ],
+   "point": [
+    -78.79469,
+    35.77864
+   ]
+  },
+  {
+   "id": "cary-hood-chatham-walk-condos",
+   "name": "Chatham Walk Condos",
+   "bbox": [
+    -78.77444,
+    35.78733,
+    -78.77331,
+    35.78824
+   ],
+   "point": [
+    -78.77387,
+    35.78779
+   ]
+  },
+  {
+   "id": "cary-hood-chatham-woods-duplex",
+   "name": "Chatham Woods Duplex",
+   "bbox": [
+    -78.7969,
+    35.7803,
+    -78.79435,
+    35.78228
+   ],
+   "point": [
+    -78.79562,
+    35.78129
+   ]
+  },
+  {
+   "id": "cary-hood-chesapeake-condominiums",
+   "name": "Chesapeake Condominiums",
+   "bbox": [
+    -78.78799,
+    35.81113,
+    -78.78318,
+    35.81433
+   ],
+   "point": [
+    -78.78558,
+    35.81273
+   ]
+  },
+  {
+   "id": "cary-hood-chesney-glen",
+   "name": "Chesney Glen",
+   "bbox": [
+    -78.87628,
+    35.7769,
+    -78.87223,
+    35.78122
+   ],
+   "point": [
+    -78.87426,
+    35.77906
+   ]
+  },
+  {
+   "id": "cary-hood-chessington",
+   "name": "Chessington",
+   "bbox": [
+    -78.85475,
+    35.83034,
+    -78.8502,
+    35.83379
+   ],
+   "point": [
+    -78.85247,
+    35.83207
+   ]
+  },
+  {
+   "id": "cary-hood-cheverly-forest",
+   "name": "Cheverly Forest",
+   "bbox": [
+    -78.80449,
+    35.7599,
+    -78.80213,
+    35.76355
+   ],
+   "point": [
+    -78.80331,
+    35.76173
+   ]
+  },
+  {
+   "id": "cary-hood-chimney-rise-townhomes",
+   "name": "Chimney Rise Townhomes",
+   "bbox": [
+    -78.80201,
+    35.76119,
+    -78.79876,
+    35.7639
+   ],
+   "point": [
+    -78.80039,
+    35.76255
+   ]
+  },
+  {
+   "id": "cary-hood-church-street-townes",
+   "name": "Church Street Townes",
+   "bbox": [
+    -78.83373,
+    35.82608,
+    -78.83102,
+    35.82811
+   ],
+   "point": [
+    -78.83237,
+    35.8271
+   ]
+  },
+  {
+   "id": "cary-hood-churchill-downs",
+   "name": "Churchill Downs",
+   "bbox": [
+    -78.78631,
+    35.75165,
+    -78.78279,
+    35.75679
+   ],
+   "point": [
+    -78.78455,
+    35.75422
+   ]
+  },
+  {
+   "id": "cary-hood-churchill-estates",
+   "name": "Churchill Estates",
+   "bbox": [
+    -78.7723,
+    35.68633,
+    -78.76664,
+    35.69366
+   ],
+   "point": [
+    -78.76947,
+    35.68999
+   ]
+  },
+  {
+   "id": "cary-hood-clare-bridge-of-cary",
+   "name": "Clare Bridge of Cary",
+   "bbox": [
+    -78.76291,
+    35.79546,
+    -78.76059,
+    35.79716
+   ],
+   "point": [
+    -78.76175,
+    35.79631
+   ]
+  },
+  {
+   "id": "cary-hood-claridge",
+   "name": "Claridge",
+   "bbox": [
+    -78.78565,
+    35.77429,
+    -78.78459,
+    35.77515
+   ],
+   "point": [
+    -78.78512,
+    35.77472
+   ]
+  },
+  {
+   "id": "cary-hood-cloudberry-commons",
+   "name": "Cloudberry Commons",
+   "bbox": [
+    -78.8947,
+    35.77023,
+    -78.89374,
+    35.77299
+   ],
+   "point": [
+    -78.89422,
+    35.77161
+   ]
+  },
+  {
+   "id": "cary-hood-clubhomes-at-westpark",
+   "name": "Clubhomes at Westpark",
+   "bbox": [
+    -78.87128,
+    35.78079,
+    -78.87018,
+    35.78271
+   ],
+   "point": [
+    -78.87073,
+    35.78175
+   ]
+  },
+  {
+   "id": "cary-hood-coles-creek-at-weatherstone",
+   "name": "Coles Creek At Weatherstone",
+   "bbox": [
+    -78.80968,
+    35.78847,
+    -78.80628,
+    35.79278
+   ],
+   "point": [
+    -78.80798,
+    35.79063
+   ]
+  },
+  {
+   "id": "cary-hood-collins-grove",
+   "name": "Collins Grove",
+   "bbox": [
+    -78.85417,
+    35.78138,
+    -78.85016,
+    35.78406
+   ],
+   "point": [
+    -78.85216,
+    35.78272
+   ]
+  },
+  {
+   "id": "cary-hood-colonial-townes-townhomes",
+   "name": "Colonial Townes Townhomes",
+   "bbox": [
+    -78.81319,
+    35.75518,
+    -78.80944,
+    35.7576
+   ],
+   "point": [
+    -78.81132,
+    35.75639
+   ]
+  },
+  {
+   "id": "cary-hood-concannon-townhomes",
+   "name": "Concannon Townhomes",
+   "bbox": [
+    -78.78999,
+    35.75727,
+    -78.788,
+    35.75882
+   ],
+   "point": [
+    -78.78899,
+    35.75804
+   ]
+  },
+  {
+   "id": "cary-hood-cooper-subdivision",
+   "name": "Cooper Subdivision",
+   "bbox": [
+    -78.75064,
+    35.79505,
+    -78.74445,
+    35.80037
+   ],
+   "point": [
+    -78.74754,
+    35.79771
+   ]
+  },
+  {
+   "id": "cary-hood-copperleaf",
+   "name": "CopperLeaf",
+   "bbox": [
+    -78.9224,
+    35.79068,
+    -78.91008,
+    35.79847
+   ],
+   "point": [
+    -78.91624,
+    35.79458
+   ]
+  },
+  {
+   "id": "cary-hood-corbinton-at-kildaire-farm",
+   "name": "Corbinton at Kildaire Farm",
+   "bbox": [
+    -78.78985,
+    35.69201,
+    -78.78568,
+    35.69596
+   ],
+   "point": [
+    -78.78777,
+    35.69399
+   ]
+  },
+  {
+   "id": "cary-hood-cornwall-village",
+   "name": "Cornwall Village",
+   "bbox": [
+    -78.78462,
+    35.77415,
+    -78.78304,
+    35.77513
+   ],
+   "point": [
+    -78.78383,
+    35.77464
+   ]
+  },
+  {
+   "id": "cary-hood-coronado-village",
+   "name": "Coronado Village",
+   "bbox": [
+    -78.77639,
+    35.77787,
+    -78.77045,
+    35.7844
+   ],
+   "point": [
+    -78.77342,
+    35.78114
+   ]
+  },
+  {
+   "id": "cary-hood-costin-woods-apartments",
+   "name": "Costin Woods Apartments",
+   "bbox": [
+    -78.79111,
+    35.79325,
+    -78.7903,
+    35.79412
+   ],
+   "point": [
+    -78.7907,
+    35.79368
+   ]
+  },
+  {
+   "id": "cary-hood-coston-apartments",
+   "name": "Coston Apartments",
+   "bbox": [
+    -78.7784,
+    35.78034,
+    -78.77765,
+    35.78111
+   ],
+   "point": [
+    -78.77802,
+    35.78073
+   ]
+  },
+  {
+   "id": "cary-hood-cotswold",
+   "name": "Cotswold",
+   "bbox": [
+    -78.79645,
+    35.69023,
+    -78.7896,
+    35.69722
+   ],
+   "point": [
+    -78.79302,
+    35.69373
+   ]
+  },
+  {
+   "id": "cary-hood-cotten-place",
+   "name": "Cotten Place",
+   "bbox": [
+    -78.82472,
+    35.82341,
+    -78.82083,
+    35.82783
+   ],
+   "point": [
+    -78.82278,
+    35.82562
+   ]
+  },
+  {
+   "id": "cary-hood-courtney-pines",
+   "name": "Courtney Pines",
+   "bbox": [
+    -78.7956,
+    35.76827,
+    -78.79284,
+    35.77156
+   ],
+   "point": [
+    -78.79422,
+    35.76991
+   ]
+  },
+  {
+   "id": "cary-hood-courtyards-at-kildaire-farms",
+   "name": "Courtyards at Kildaire Farms",
+   "bbox": [
+    -78.78997,
+    35.69018,
+    -78.7866,
+    35.69387
+   ],
+   "point": [
+    -78.78828,
+    35.69203
+   ]
+  },
+  {
+   "id": "cary-hood-courtyards-at-lochmere",
+   "name": "Courtyards at Lochmere",
+   "bbox": [
+    -78.75552,
+    35.72051,
+    -78.7503,
+    35.72501
+   ],
+   "point": [
+    -78.75291,
+    35.72276
+   ]
+  },
+  {
+   "id": "cary-hood-courtyards-at-west-cary",
+   "name": "Courtyards at West Cary",
+   "bbox": [
+    -78.92135,
+    35.79847,
+    -78.91497,
+    35.80316
+   ],
+   "point": [
+    -78.91816,
+    35.80082
+   ]
+  },
+  {
+   "id": "cary-hood-courtyards-of-preston",
+   "name": "Courtyards of Preston",
+   "bbox": [
+    -78.84775,
+    35.8075,
+    -78.84601,
+    35.80881
+   ],
+   "point": [
+    -78.84688,
+    35.80816
+   ]
+  },
+  {
+   "id": "cary-hood-courtyards-on-okelly-chapel",
+   "name": "Courtyards on Okelly Chapel",
+   "bbox": [
+    -78.92225,
+    35.83966,
+    -78.9178,
+    35.84582
+   ],
+   "point": [
+    -78.92003,
+    35.84274
+   ]
+  },
+  {
+   "id": "cary-hood-coventry-glen",
+   "name": "Coventry Glen",
+   "bbox": [
+    -78.75007,
+    35.73752,
+    -78.74493,
+    35.74333
+   ],
+   "point": [
+    -78.7475,
+    35.74043
+   ]
+  },
+  {
+   "id": "cary-hood-coventry-woods",
+   "name": "Coventry Woods",
+   "bbox": [
+    -78.75278,
+    35.73751,
+    -78.74565,
+    35.74345
+   ],
+   "point": [
+    -78.74921,
+    35.74048
+   ]
+  },
+  {
+   "id": "cary-hood-crabtree-crossing-estates",
+   "name": "Crabtree Crossing Estates",
+   "bbox": [
+    -78.8298,
+    35.80401,
+    -78.82689,
+    35.81031
+   ],
+   "point": [
+    -78.82835,
+    35.80716
+   ]
+  },
+  {
+   "id": "cary-hood-creekside-at-olde-carpenter",
+   "name": "Creekside at Olde Carpenter",
+   "bbox": [
+    -78.86331,
+    35.81123,
+    -78.86141,
+    35.81306
+   ],
+   "point": [
+    -78.86236,
+    35.81215
+   ]
+  },
+  {
+   "id": "cary-hood-creekside-at-tryon-village",
+   "name": "Creekside at Tryon Village",
+   "bbox": [
+    -78.7447,
+    35.74738,
+    -78.74093,
+    35.7502
+   ],
+   "point": [
+    -78.74282,
+    35.74879
+   ]
+  },
+  {
+   "id": "cary-hood-creekview-bungalows",
+   "name": "Creekview Bungalows",
+   "bbox": [
+    -78.77503,
+    35.79316,
+    -78.77348,
+    35.79456
+   ],
+   "point": [
+    -78.77426,
+    35.79386
+   ]
+  },
+  {
+   "id": "cary-hood-crescent-arbors-apartments",
+   "name": "Crescent Arbors Apartments",
+   "bbox": [
+    -78.78135,
+    35.73021,
+    -78.77708,
+    35.73283
+   ],
+   "point": [
+    -78.77921,
+    35.73152
+   ]
+  },
+  {
+   "id": "cary-hood-crosstimbers-apartments",
+   "name": "Crosstimbers Apartments",
+   "bbox": [
+    -78.84545,
+    35.81102,
+    -78.84044,
+    35.81584
+   ],
+   "point": [
+    -78.84294,
+    35.81343
+   ]
+  },
+  {
+   "id": "cary-hood-crown-pointe",
+   "name": "Crown Pointe",
+   "bbox": [
+    -78.82881,
+    35.76972,
+    -78.82528,
+    35.77116
+   ],
+   "point": [
+    -78.82704,
+    35.77044
+   ]
+  },
+  {
+   "id": "cary-hood-danbury",
+   "name": "Danbury",
+   "bbox": [
+    -78.80649,
+    35.70664,
+    -78.79796,
+    35.71343
+   ],
+   "point": [
+    -78.80222,
+    35.71004
+   ]
+  },
+  {
+   "id": "cary-hood-darlington",
+   "name": "Darlington",
+   "bbox": [
+    -78.91092,
+    35.77788,
+    -78.90738,
+    35.78008
+   ],
+   "point": [
+    -78.90915,
+    35.77898
+   ]
+  },
+  {
+   "id": "cary-hood-davidson-point-townhomes",
+   "name": "Davidson Point Townhomes",
+   "bbox": [
+    -78.76705,
+    35.79761,
+    -78.76509,
+    35.79941
+   ],
+   "point": [
+    -78.76607,
+    35.79851
+   ]
+  },
+  {
+   "id": "cary-hood-davis-village",
+   "name": "Davis Village",
+   "bbox": [
+    -78.85132,
+    35.8118,
+    -78.84804,
+    35.81472
+   ],
+   "point": [
+    -78.84968,
+    35.81326
+   ]
+  },
+  {
+   "id": "cary-hood-destin-subdivision",
+   "name": "Destin Subdivision",
+   "bbox": [
+    -78.94954,
+    35.79217,
+    -78.94467,
+    35.79589
+   ],
+   "point": [
+    -78.9471,
+    35.79403
+   ]
+  },
+  {
+   "id": "cary-hood-devereaux",
+   "name": "Devereaux",
+   "bbox": [
+    -78.86985,
+    35.76573,
+    -78.85896,
+    35.77176
+   ],
+   "point": [
+    -78.86441,
+    35.76874
+   ]
+  },
+  {
+   "id": "cary-hood-devintage",
+   "name": "DeVintage",
+   "bbox": [
+    -78.79299,
+    35.70239,
+    -78.78852,
+    35.70522
+   ],
+   "point": [
+    -78.79075,
+    35.70381
+   ]
+  },
+  {
+   "id": "cary-hood-dogwood-estates",
+   "name": "Dogwood Estates",
+   "bbox": [
+    -78.77793,
+    35.81295,
+    -78.77296,
+    35.81403
+   ],
+   "point": [
+    -78.77544,
+    35.81349
+   ]
+  },
+  {
+   "id": "cary-hood-downing-glen",
+   "name": "Downing Glen",
+   "bbox": [
+    -78.83846,
+    35.82235,
+    -78.83202,
+    35.83052
+   ],
+   "point": [
+    -78.83524,
+    35.82644
+   ]
+  },
+  {
+   "id": "cary-hood-downing-place",
+   "name": "Downing Place",
+   "bbox": [
+    -78.78161,
+    35.7509,
+    -78.78002,
+    35.75214
+   ],
+   "point": [
+    -78.78081,
+    35.75152
+   ]
+  },
+  {
+   "id": "cary-hood-downing-village",
+   "name": "Downing Village",
+   "bbox": [
+    -78.84136,
+    35.82207,
+    -78.83631,
+    35.82814
+   ],
+   "point": [
+    -78.83883,
+    35.8251
+   ]
+  },
+  {
+   "id": "cary-hood-drawbridge",
+   "name": "Drawbridge",
+   "bbox": [
+    -78.82198,
+    35.76966,
+    -78.81223,
+    35.77318
+   ],
+   "point": [
+    -78.8171,
+    35.77142
+   ]
+  },
+  {
+   "id": "cary-hood-drummond-place-condos",
+   "name": "Drummond Place Condos",
+   "bbox": [
+    -78.78965,
+    35.76148,
+    -78.78587,
+    35.76262
+   ],
+   "point": [
+    -78.78776,
+    35.76205
+   ]
+  },
+  {
+   "id": "cary-hood-dry-ave-apartments",
+   "name": "Dry Ave Apartments",
+   "bbox": [
+    -78.78404,
+    35.78314,
+    -78.78339,
+    35.78365
+   ],
+   "point": [
+    -78.78371,
+    35.7834
+   ]
+  },
+  {
+   "id": "cary-hood-dublin-woods",
+   "name": "Dublin Woods",
+   "bbox": [
+    -78.77328,
+    35.81503,
+    -78.76356,
+    35.81747
+   ],
+   "point": [
+    -78.76842,
+    35.81625
+   ]
+  },
+  {
+   "id": "cary-hood-dunhill-subdivision",
+   "name": "Dunhill Subdivision",
+   "bbox": [
+    -78.92744,
+    35.83522,
+    -78.92402,
+    35.83907
+   ],
+   "point": [
+    -78.92573,
+    35.83715
+   ]
+  },
+  {
+   "id": "cary-hood-dutchess-court",
+   "name": "Dutchess Court",
+   "bbox": [
+    -78.80607,
+    35.78686,
+    -78.80396,
+    35.78837
+   ],
+   "point": [
+    -78.80501,
+    35.78762
+   ]
+  },
+  {
+   "id": "cary-hood-dutchess-village",
+   "name": "Dutchess Village",
+   "bbox": [
+    -78.80628,
+    35.78427,
+    -78.79994,
+    35.7903
+   ],
+   "point": [
+    -78.80311,
+    35.78728
+   ]
+  },
+  {
+   "id": "cary-hood-edgehill-farm",
+   "name": "Edgehill Farm",
+   "bbox": [
+    -78.80611,
+    35.78037,
+    -78.80176,
+    35.78377
+   ],
+   "point": [
+    -78.80393,
+    35.78207
+   ]
+  },
+  {
+   "id": "cary-hood-edinborough-pointe",
+   "name": "Edinborough Pointe",
+   "bbox": [
+    -78.75944,
+    35.71808,
+    -78.75659,
+    35.72506
+   ],
+   "point": [
+    -78.75801,
+    35.72157
+   ]
+  },
+  {
+   "id": "cary-hood-edinburgh-green",
+   "name": "Edinburgh Green",
+   "bbox": [
+    -78.7989,
+    35.74162,
+    -78.7981,
+    35.74275
+   ],
+   "point": [
+    -78.7985,
+    35.74219
+   ]
+  },
+  {
+   "id": "cary-hood-edinburgh-place",
+   "name": "Edinburgh Place",
+   "bbox": [
+    -78.79811,
+    35.74184,
+    -78.79686,
+    35.74317
+   ],
+   "point": [
+    -78.79748,
+    35.74251
+   ]
+  },
+  {
+   "id": "cary-hood-emory-springs-sub",
+   "name": "Emory Springs Sub",
+   "bbox": [
+    -78.86972,
+    35.78971,
+    -78.85601,
+    35.80266
+   ],
+   "point": [
+    -78.86286,
+    35.79619
+   ]
+  },
+  {
+   "id": "cary-hood-enclave-at-stone-creek-village",
+   "name": "Enclave at Stone Creek Village",
+   "bbox": [
+    -78.85056,
+    35.79117,
+    -78.84862,
+    35.7936
+   ],
+   "point": [
+    -78.84959,
+    35.79238
+   ]
+  },
+  {
+   "id": "cary-hood-enclave-at-weldon-ridge",
+   "name": "Enclave at Weldon Ridge",
+   "bbox": [
+    -78.91984,
+    35.80252,
+    -78.91552,
+    35.80515
+   ],
+   "point": [
+    -78.91768,
+    35.80384
+   ]
+  },
+  {
+   "id": "cary-hood-enclave-at-windemere",
+   "name": "Enclave at Windemere",
+   "bbox": [
+    -78.80034,
+    35.69561,
+    -78.79913,
+    35.70045
+   ],
+   "point": [
+    -78.79973,
+    35.69803
+   ]
+  },
+  {
+   "id": "cary-hood-estates-at-weddington-subdivision",
+   "name": "Estates at Weddington Subdivision",
+   "bbox": [
+    -78.92391,
+    35.77393,
+    -78.91933,
+    35.77849
+   ],
+   "point": [
+    -78.92162,
+    35.77621
+   ]
+  },
+  {
+   "id": "cary-hood-estates-at-westhigh",
+   "name": "Estates at Westhigh",
+   "bbox": [
+    -78.83519,
+    35.76603,
+    -78.83248,
+    35.76994
+   ],
+   "point": [
+    -78.83383,
+    35.76798
+   ]
+  },
+  {
+   "id": "cary-hood-evans-estates",
+   "name": "Evans Estates",
+   "bbox": [
+    -78.79349,
+    35.80558,
+    -78.7881,
+    35.80767
+   ],
+   "point": [
+    -78.79079,
+    35.80662
+   ]
+  },
+  {
+   "id": "cary-hood-evans-farm",
+   "name": "Evans Farm",
+   "bbox": [
+    -78.89974,
+    35.8366,
+    -78.8928,
+    35.84098
+   ],
+   "point": [
+    -78.89627,
+    35.83879
+   ]
+  },
+  {
+   "id": "cary-hood-evans-farm-townhomes",
+   "name": "Evans Farm Townhomes",
+   "bbox": [
+    -78.89969,
+    35.84051,
+    -78.89536,
+    35.84276
+   ],
+   "point": [
+    -78.89752,
+    35.84163
+   ]
+  },
+  {
+   "id": "cary-hood-everett-crossing",
+   "name": "Everett Crossing",
+   "bbox": [
+    -78.8551,
+    35.85936,
+    -78.84656,
+    35.8647
+   ],
+   "point": [
+    -78.85277,
+    35.86115
+   ]
+  },
+  {
+   "id": "cary-hood-evergeen",
+   "name": "Evergeen",
+   "bbox": [
+    -78.82994,
+    35.76572,
+    -78.82512,
+    35.76831
+   ],
+   "point": [
+    -78.82753,
+    35.76702
+   ]
+  },
+  {
+   "id": "cary-hood-everstead-townhomes",
+   "name": "Everstead Townhomes",
+   "bbox": [
+    -78.88447,
+    35.76354,
+    -78.87833,
+    35.76671
+   ],
+   "point": [
+    -78.8814,
+    35.76512
+   ]
+  },
+  {
+   "id": "cary-hood-excalibur",
+   "name": "Excalibur",
+   "bbox": [
+    -78.84865,
+    35.77652,
+    -78.84445,
+    35.78218
+   ],
+   "point": [
+    -78.84655,
+    35.77935
+   ]
+  },
+  {
+   "id": "cary-hood-fairfax-of-the-parkway",
+   "name": "Fairfax of the Parkway",
+   "bbox": [
+    -78.83622,
+    35.78224,
+    -78.83156,
+    35.78454
+   ],
+   "point": [
+    -78.83389,
+    35.78339
+   ]
+  },
+  {
+   "id": "cary-hood-fairfield-at-twin-lakes",
+   "name": "Fairfield At Twin Lakes",
+   "bbox": [
+    -78.85271,
+    35.83098,
+    -78.84421,
+    35.83748
+   ],
+   "point": [
+    -78.84846,
+    35.83423
+   ]
+  },
+  {
+   "id": "cary-hood-fairview-park",
+   "name": "Fairview Park",
+   "bbox": [
+    -78.76578,
+    35.68316,
+    -78.75556,
+    35.6875
+   ],
+   "point": [
+    -78.76067,
+    35.68533
+   ]
+  },
+  {
+   "id": "cary-hood-fairways-of-lochmere",
+   "name": "Fairways of Lochmere",
+   "bbox": [
+    -78.77125,
+    35.72497,
+    -78.76624,
+    35.72686
+   ],
+   "point": [
+    -78.76874,
+    35.72592
+   ]
+  },
+  {
+   "id": "cary-hood-fairwinds-at-lochmere",
+   "name": "Fairwinds at Lochmere",
+   "bbox": [
+    -78.77089,
+    35.72623,
+    -78.76796,
+    35.72758
+   ],
+   "point": [
+    -78.76942,
+    35.72691
+   ]
+  },
+  {
+   "id": "cary-hood-fairwoods",
+   "name": "Fairwoods",
+   "bbox": [
+    -78.83988,
+    35.80933,
+    -78.83569,
+    35.8114
+   ],
+   "point": [
+    -78.83778,
+    35.81037
+   ]
+  },
+  {
+   "id": "cary-hood-falcone-pointe-at-old-apex",
+   "name": "Falcone Pointe at Old Apex",
+   "bbox": [
+    -78.79378,
+    35.78572,
+    -78.79314,
+    35.78619
+   ],
+   "point": [
+    -78.79346,
+    35.78596
+   ]
+  },
+  {
+   "id": "cary-hood-falconers-ridge",
+   "name": "Falconers Ridge",
+   "bbox": [
+    -78.79438,
+    35.72314,
+    -78.79067,
+    35.72556
+   ],
+   "point": [
+    -78.79253,
+    35.72435
+   ]
+  },
+  {
+   "id": "cary-hood-farm-woods",
+   "name": "Farm Woods",
+   "bbox": [
+    -78.77696,
+    35.76122,
+    -78.77361,
+    35.76272
+   ],
+   "point": [
+    -78.77528,
+    35.76197
+   ]
+  },
+  {
+   "id": "cary-hood-farmington-woods",
+   "name": "Farmington Woods",
+   "bbox": [
+    -78.78074,
+    35.75756,
+    -78.76849,
+    35.76456
+   ],
+   "point": [
+    -78.77461,
+    35.76106
+   ]
+  },
+  {
+   "id": "cary-hood-farren-forest",
+   "name": "Farren Forest",
+   "bbox": [
+    -78.77438,
+    35.7544,
+    -78.7684,
+    35.75838
+   ],
+   "point": [
+    -78.77139,
+    35.75639
+   ]
+  },
+  {
+   "id": "cary-hood-fenton-estates",
+   "name": "Fenton Estates",
+   "bbox": [
+    -78.84754,
+    35.78375,
+    -78.84276,
+    35.7866
+   ],
+   "point": [
+    -78.84515,
+    35.78517
+   ]
+  },
+  {
+   "id": "cary-hood-fernwood",
+   "name": "Fernwood",
+   "bbox": [
+    -78.79585,
+    35.70719,
+    -78.79237,
+    35.7107
+   ],
+   "point": [
+    -78.79411,
+    35.70895
+   ]
+  },
+  {
+   "id": "cary-hood-fieldstone",
+   "name": "Fieldstone",
+   "bbox": [
+    -78.87689,
+    35.78648,
+    -78.87587,
+    35.78747
+   ],
+   "point": [
+    -78.87638,
+    35.78698
+   ]
+  },
+  {
+   "id": "cary-hood-fieldstone-village",
+   "name": "Fieldstone Village",
+   "bbox": [
+    -78.8775,
+    35.78993,
+    -78.87079,
+    35.79379
+   ],
+   "point": [
+    -78.87414,
+    35.79186
+   ]
+  },
+  {
+   "id": "cary-hood-fishers-creek",
+   "name": "Fishers Creek",
+   "bbox": [
+    -78.79775,
+    35.81255,
+    -78.79497,
+    35.81346
+   ],
+   "point": [
+    -78.79636,
+    35.81301
+   ]
+  },
+  {
+   "id": "cary-hood-forest-creek",
+   "name": "Forest Creek",
+   "bbox": [
+    -78.79154,
+    35.71061,
+    -78.7848,
+    35.71594
+   ],
+   "point": [
+    -78.78746,
+    35.71338
+   ]
+  },
+  {
+   "id": "cary-hood-forest-park",
+   "name": "Forest Park",
+   "bbox": [
+    -78.77537,
+    35.7851,
+    -78.77042,
+    35.78851
+   ],
+   "point": [
+    -78.7729,
+    35.78681
+   ]
+  },
+  {
+   "id": "cary-hood-forest-park-apartments",
+   "name": "Forest Park Apartments",
+   "bbox": [
+    -78.77043,
+    35.78509,
+    -78.76961,
+    35.78798
+   ],
+   "point": [
+    -78.77002,
+    35.78654
+   ]
+  },
+  {
+   "id": "cary-hood-forest-park-subdivision",
+   "name": "Forest Park Subdivision",
+   "bbox": [
+    -78.75808,
+    35.75119,
+    -78.75607,
+    35.75358
+   ],
+   "point": [
+    -78.75707,
+    35.75239
+   ]
+  },
+  {
+   "id": "cary-hood-fox-chase",
+   "name": "Fox Chase",
+   "bbox": [
+    -78.79887,
+    35.7642,
+    -78.79593,
+    35.76667
+   ],
+   "point": [
+    -78.7974,
+    35.76543
+   ]
+  },
+  {
+   "id": "cary-hood-foxdale-run",
+   "name": "Foxdale Run",
+   "bbox": [
+    -78.81118,
+    35.76964,
+    -78.80967,
+    35.77075
+   ],
+   "point": [
+    -78.81042,
+    35.7702
+   ]
+  },
+  {
+   "id": "cary-hood-foxwerth",
+   "name": "Foxwerth",
+   "bbox": [
+    -78.83104,
+    35.76505,
+    -78.82765,
+    35.7675
+   ],
+   "point": [
+    -78.82934,
+    35.76628
+   ]
+  },
+  {
+   "id": "cary-hood-franklin-apartments",
+   "name": "Franklin Apartments",
+   "bbox": [
+    -78.73964,
+    35.7496,
+    -78.73449,
+    35.75244
+   ],
+   "point": [
+    -78.73706,
+    35.75102
+   ]
+  },
+  {
+   "id": "cary-hood-franklin-chase",
+   "name": "Franklin Chase",
+   "bbox": [
+    -78.75147,
+    35.74294,
+    -78.74632,
+    35.74607
+   ],
+   "point": [
+    -78.74889,
+    35.74451
+   ]
+  },
+  {
+   "id": "cary-hood-franklin-heights",
+   "name": "Franklin Heights",
+   "bbox": [
+    -78.75612,
+    35.74133,
+    -78.75152,
+    35.74359
+   ],
+   "point": [
+    -78.75382,
+    35.74246
+   ]
+  },
+  {
+   "id": "cary-hood-friendship-corner",
+   "name": "Friendship Corner",
+   "bbox": [
+    -78.79933,
+    35.79912,
+    -78.79843,
+    35.80281
+   ],
+   "point": [
+    -78.79888,
+    35.80097
+   ]
+  },
+  {
+   "id": "cary-hood-fryar",
+   "name": "Fryar",
+   "bbox": [
+    -78.88738,
+    35.80484,
+    -78.87941,
+    35.81348
+   ],
+   "point": [
+    -78.88339,
+    35.80916
+   ]
+  },
+  {
+   "id": "cary-hood-gables-at-greystone",
+   "name": "Gables at Greystone",
+   "bbox": [
+    -78.90613,
+    35.80528,
+    -78.90233,
+    35.80826
+   ],
+   "point": [
+    -78.90423,
+    35.80677
+   ]
+  },
+  {
+   "id": "cary-hood-gables-at-town-hall-commons",
+   "name": "Gables At Town Hall Commons",
+   "bbox": [
+    -78.84362,
+    35.83757,
+    -78.83914,
+    35.84185
+   ],
+   "point": [
+    -78.84138,
+    35.83971
+   ]
+  },
+  {
+   "id": "cary-hood-garden-ridge",
+   "name": "Garden Ridge",
+   "bbox": [
+    -78.89792,
+    35.78826,
+    -78.89671,
+    35.78952
+   ],
+   "point": [
+    -78.89731,
+    35.78889
+   ]
+  },
+  {
+   "id": "cary-hood-gardens-at-town-hall-commons",
+   "name": "Gardens At Town Hall Commons",
+   "bbox": [
+    -78.84713,
+    35.83056,
+    -78.83888,
+    35.83908
+   ],
+   "point": [
+    -78.84301,
+    35.83482
+   ]
+  },
+  {
+   "id": "cary-hood-garner-subdivision",
+   "name": "Garner Subdivision",
+   "bbox": [
+    -78.77537,
+    35.78438,
+    -78.77183,
+    35.78498
+   ],
+   "point": [
+    -78.7736,
+    35.78468
+   ]
+  },
+  {
+   "id": "cary-hood-georgetowne",
+   "name": "Georgetowne",
+   "bbox": [
+    -78.84863,
+    35.79541,
+    -78.83996,
+    35.79774
+   ],
+   "point": [
+    -78.84429,
+    35.79657
+   ]
+  },
+  {
+   "id": "cary-hood-georgian-village",
+   "name": "Georgian Village",
+   "bbox": [
+    -78.91726,
+    35.81119,
+    -78.91557,
+    35.81286
+   ],
+   "point": [
+    -78.91641,
+    35.81203
+   ]
+  },
+  {
+   "id": "cary-hood-giverny",
+   "name": "Giverny",
+   "bbox": [
+    -78.84292,
+    35.76695,
+    -78.8378,
+    35.77105
+   ],
+   "point": [
+    -78.84036,
+    35.769
+   ]
+  },
+  {
+   "id": "cary-hood-glen-at-westhigh",
+   "name": "Glen at Westhigh",
+   "bbox": [
+    -78.83896,
+    35.75957,
+    -78.83519,
+    35.76583
+   ],
+   "point": [
+    -78.83707,
+    35.7627
+   ]
+  },
+  {
+   "id": "cary-hood-glencroft-townhomes",
+   "name": "Glencroft Townhomes",
+   "bbox": [
+    -78.89871,
+    35.81762,
+    -78.89491,
+    35.82077
+   ],
+   "point": [
+    -78.89681,
+    35.8192
+   ]
+  },
+  {
+   "id": "cary-hood-gleneagles",
+   "name": "Gleneagles",
+   "bbox": [
+    -78.84639,
+    35.77431,
+    -78.84186,
+    35.77826
+   ],
+   "point": [
+    -78.84412,
+    35.77629
+   ]
+  },
+  {
+   "id": "cary-hood-glenkirk",
+   "name": "Glenkirk",
+   "bbox": [
+    -78.8188,
+    35.79197,
+    -78.80632,
+    35.79813
+   ],
+   "point": [
+    -78.81256,
+    35.79505
+   ]
+  },
+  {
+   "id": "cary-hood-glennaire",
+   "name": "Glennaire",
+   "bbox": [
+    -78.7886,
+    35.77515,
+    -78.78173,
+    35.77729
+   ],
+   "point": [
+    -78.78517,
+    35.77622
+   ]
+  },
+  {
+   "id": "cary-hood-glennmitt-stone",
+   "name": "Glennmitt Stone",
+   "bbox": [
+    -78.79156,
+    35.68828,
+    -78.78597,
+    35.69028
+   ],
+   "point": [
+    -78.78877,
+    35.68928
+   ]
+  },
+  {
+   "id": "cary-hood-glenpark",
+   "name": "Glenpark",
+   "bbox": [
+    -78.7567,
+    35.76608,
+    -78.75309,
+    35.7689
+   ],
+   "point": [
+    -78.7549,
+    35.76749
+   ]
+  },
+  {
+   "id": "cary-hood-glenridge",
+   "name": "Glenridge",
+   "bbox": [
+    -78.79276,
+    35.70426,
+    -78.78576,
+    35.71066
+   ],
+   "point": [
+    -78.78926,
+    35.70746
+   ]
+  },
+  {
+   "id": "cary-hood-goodwoods",
+   "name": "Goodwoods",
+   "bbox": [
+    -78.80258,
+    35.78428,
+    -78.80003,
+    35.78641
+   ],
+   "point": [
+    -78.80131,
+    35.78535
+   ]
+  },
+  {
+   "id": "cary-hood-governors-row",
+   "name": "Governors Row",
+   "bbox": [
+    -78.78575,
+    35.81304,
+    -78.77674,
+    35.8142
+   ],
+   "point": [
+    -78.78124,
+    35.81362
+   ]
+  },
+  {
+   "id": "cary-hood-graylyn",
+   "name": "Graylyn",
+   "bbox": [
+    -78.8449,
+    35.77082,
+    -78.84013,
+    35.77607
+   ],
+   "point": [
+    -78.84251,
+    35.77344
+   ]
+  },
+  {
+   "id": "cary-hood-green-hope-crossing-subdivision",
+   "name": "Green Hope Crossing Subdivision",
+   "bbox": [
+    -78.89069,
+    35.79761,
+    -78.88683,
+    35.80556
+   ],
+   "point": [
+    -78.88876,
+    35.80159
+   ]
+  },
+  {
+   "id": "cary-hood-green-level-trail-subdivision",
+   "name": "Green Level Trail Subdivision",
+   "bbox": [
+    -78.92939,
+    35.77195,
+    -78.92338,
+    35.78248
+   ],
+   "point": [
+    -78.92638,
+    35.77722
+   ]
+  },
+  {
+   "id": "cary-hood-green-woods",
+   "name": "Green Woods",
+   "bbox": [
+    -78.82723,
+    35.82857,
+    -78.81736,
+    35.83338
+   ],
+   "point": [
+    -78.82229,
+    35.83097
+   ]
+  },
+  {
+   "id": "cary-hood-greenwood-acres",
+   "name": "Greenwood Acres",
+   "bbox": [
+    -78.76241,
+    35.76165,
+    -78.7547,
+    35.76845
+   ],
+   "point": [
+    -78.75855,
+    35.76505
+   ]
+  },
+  {
+   "id": "cary-hood-greenwood-forest",
+   "name": "Greenwood Forest",
+   "bbox": [
+    -78.78041,
+    35.76612,
+    -78.76945,
+    35.78118
+   ],
+   "point": [
+    -78.77493,
+    35.77365
+   ]
+  },
+  {
+   "id": "cary-hood-gregory-street",
+   "name": "Gregory Street",
+   "bbox": [
+    -78.77468,
+    35.79422,
+    -78.77386,
+    35.79493
+   ],
+   "point": [
+    -78.77427,
+    35.79458
+   ]
+  },
+  {
+   "id": "cary-hood-grenadier",
+   "name": "Grenadier",
+   "bbox": [
+    -78.79106,
+    35.69694,
+    -78.78108,
+    35.70029
+   ],
+   "point": [
+    -78.78607,
+    35.69862
+   ]
+  },
+  {
+   "id": "cary-hood-greyhawk",
+   "name": "Greyhawk",
+   "bbox": [
+    -78.78258,
+    35.69901,
+    -78.77947,
+    35.70844
+   ],
+   "point": [
+    -78.78102,
+    35.70373
+   ]
+  },
+  {
+   "id": "cary-hood-greystone",
+   "name": "Greystone",
+   "bbox": [
+    -78.91094,
+    35.80163,
+    -78.89569,
+    35.80939
+   ],
+   "point": [
+    -78.90661,
+    35.80433
+   ]
+  },
+  {
+   "id": "cary-hood-grove-at-cary-park",
+   "name": "Grove at Cary Park",
+   "bbox": [
+    -78.90225,
+    35.81743,
+    -78.89768,
+    35.82082
+   ],
+   "point": [
+    -78.89996,
+    35.81913
+   ]
+  },
+  {
+   "id": "cary-hood-grove-at-weldon-ridge-twnhms",
+   "name": "Grove at Weldon Ridge Twnhms",
+   "bbox": [
+    -78.92302,
+    35.80886,
+    -78.9168,
+    35.81461
+   ],
+   "point": [
+    -78.91991,
+    35.81174
+   ]
+  },
+  {
+   "id": "cary-hood-groves-at-morrisville",
+   "name": "Groves At Morrisville",
+   "bbox": [
+    -78.83301,
+    35.81652,
+    -78.83169,
+    35.81977
+   ],
+   "point": [
+    -78.83235,
+    35.81815
+   ]
+  },
+  {
+   "id": "cary-hood-h-c-sears-jr",
+   "name": "H C Sears Jr",
+   "bbox": [
+    -78.82527,
+    35.82881,
+    -78.82088,
+    35.8309
+   ],
+   "point": [
+    -78.82307,
+    35.82985
+   ]
+  },
+  {
+   "id": "cary-hood-hadley-place",
+   "name": "Hadley Place",
+   "bbox": [
+    -78.86467,
+    35.79301,
+    -78.86157,
+    35.79598
+   ],
+   "point": [
+    -78.86312,
+    35.7945
+   ]
+  },
+  {
+   "id": "cary-hood-hallmark",
+   "name": "Hallmark",
+   "bbox": [
+    -78.8005,
+    35.6811,
+    -78.78793,
+    35.69046
+   ],
+   "point": [
+    -78.79422,
+    35.68578
+   ]
+  },
+  {
+   "id": "cary-hood-hamlet-in-the-park",
+   "name": "Hamlet In The Park",
+   "bbox": [
+    -78.84653,
+    35.8466,
+    -78.84252,
+    35.84879
+   ],
+   "point": [
+    -78.84452,
+    35.8477
+   ]
+  },
+  {
+   "id": "cary-hood-hampstead",
+   "name": "Hampstead",
+   "bbox": [
+    -78.81323,
+    35.78048,
+    -78.81092,
+    35.78347
+   ],
+   "point": [
+    -78.81207,
+    35.78198
+   ]
+  },
+  {
+   "id": "cary-hood-hampton-park-townhomes",
+   "name": "Hampton Park Townhomes",
+   "bbox": [
+    -78.77566,
+    35.72685,
+    -78.77252,
+    35.72843
+   ],
+   "point": [
+    -78.77409,
+    35.72764
+   ]
+  },
+  {
+   "id": "cary-hood-hampton-place",
+   "name": "Hampton Place",
+   "bbox": [
+    -78.83422,
+    35.83036,
+    -78.83071,
+    35.83235
+   ],
+   "point": [
+    -78.83246,
+    35.83136
+   ]
+  },
+  {
+   "id": "cary-hood-hamptons-at-preston",
+   "name": "Hamptons at Preston",
+   "bbox": [
+    -78.82917,
+    35.80226,
+    -78.82744,
+    35.80411
+   ],
+   "point": [
+    -78.8283,
+    35.80319
+   ]
+  },
+  {
+   "id": "cary-hood-hanover-place",
+   "name": "Hanover Place",
+   "bbox": [
+    -78.78139,
+    35.75791,
+    -78.77602,
+    35.76159
+   ],
+   "point": [
+    -78.7787,
+    35.75975
+   ]
+  },
+  {
+   "id": "cary-hood-harbour-towne",
+   "name": "Harbour Towne",
+   "bbox": [
+    -78.8028,
+    35.75588,
+    -78.79221,
+    35.76734
+   ],
+   "point": [
+    -78.7975,
+    35.76161
+   ]
+  },
+  {
+   "id": "cary-hood-harmony",
+   "name": "Harmony",
+   "bbox": [
+    -78.88379,
+    35.77151,
+    -78.87592,
+    35.78076
+   ],
+   "point": [
+    -78.87985,
+    35.77613
+   ]
+  },
+  {
+   "id": "cary-hood-harrison-bluffs",
+   "name": "Harrison Bluffs",
+   "bbox": [
+    -78.78538,
+    35.80494,
+    -78.7821,
+    35.80907
+   ],
+   "point": [
+    -78.78374,
+    35.80701
+   ]
+  },
+  {
+   "id": "cary-hood-harrison-grande-apts",
+   "name": "Harrison Grande Apts.",
+   "bbox": [
+    -78.78957,
+    35.80326,
+    -78.78407,
+    35.80625
+   ],
+   "point": [
+    -78.78682,
+    35.80476
+   ]
+  },
+  {
+   "id": "cary-hood-harrison-place",
+   "name": "Harrison Place",
+   "bbox": [
+    -78.7845,
+    35.81624,
+    -78.7736,
+    35.81922
+   ],
+   "point": [
+    -78.77905,
+    35.81773
+   ]
+  },
+  {
+   "id": "cary-hood-harvest-ridge",
+   "name": "Harvest Ridge",
+   "bbox": [
+    -78.80318,
+    35.78035,
+    -78.79977,
+    35.78343
+   ],
+   "point": [
+    -78.80147,
+    35.78189
+   ]
+  },
+  {
+   "id": "cary-hood-hawthorne-at-parkside",
+   "name": "Hawthorne at Parkside",
+   "bbox": [
+    -78.89522,
+    35.84288,
+    -78.88959,
+    35.84547
+   ],
+   "point": [
+    -78.8924,
+    35.84418
+   ]
+  },
+  {
+   "id": "cary-hood-hawthorne-at-the-parkway",
+   "name": "Hawthorne at the Parkway",
+   "bbox": [
+    -78.77791,
+    35.75441,
+    -78.77403,
+    35.75734
+   ],
+   "point": [
+    -78.77597,
+    35.75588
+   ]
+  },
+  {
+   "id": "cary-hood-hayesbury-townhomes",
+   "name": "Hayesbury Townhomes",
+   "bbox": [
+    -78.74715,
+    35.79505,
+    -78.74451,
+    35.79618
+   ],
+   "point": [
+    -78.74583,
+    35.79562
+   ]
+  },
+  {
+   "id": "cary-hood-hazelwood",
+   "name": "Hazelwood",
+   "bbox": [
+    -78.80471,
+    35.80488,
+    -78.80188,
+    35.80709
+   ],
+   "point": [
+    -78.80329,
+    35.80599
+   ]
+  },
+  {
+   "id": "cary-hood-heart-fields-asst-living-of-ca",
+   "name": "Heart Fields Asst Living of Ca",
+   "bbox": [
+    -78.78037,
+    35.7329,
+    -78.77867,
+    35.73431
+   ],
+   "point": [
+    -78.77952,
+    35.7336
+   ]
+  },
+  {
+   "id": "cary-hood-hearthstone",
+   "name": "Hearthstone",
+   "bbox": [
+    -78.77193,
+    35.80612,
+    -78.76394,
+    35.80949
+   ],
+   "point": [
+    -78.76793,
+    35.80781
+   ]
+  },
+  {
+   "id": "cary-hood-hemlock-ridge",
+   "name": "Hemlock Ridge",
+   "bbox": [
+    -78.78121,
+    35.71478,
+    -78.7775,
+    35.71956
+   ],
+   "point": [
+    -78.77936,
+    35.71717
+   ]
+  },
+  {
+   "id": "cary-hood-heritage-pines",
+   "name": "Heritage Pines",
+   "bbox": [
+    -78.8709,
+    35.80694,
+    -78.86148,
+    35.81157
+   ],
+   "point": [
+    -78.86619,
+    35.80926
+   ]
+  },
+  {
+   "id": "cary-hood-hermitage-at-beechtree-apts",
+   "name": "Hermitage at Beechtree Apts",
+   "bbox": [
+    -78.78442,
+    35.82066,
+    -78.78066,
+    35.82338
+   ],
+   "point": [
+    -78.78254,
+    35.82202
+   ]
+  },
+  {
+   "id": "cary-hood-hermitage-park",
+   "name": "Hermitage Park",
+   "bbox": [
+    -78.80518,
+    35.80355,
+    -78.80174,
+    35.80531
+   ],
+   "point": [
+    -78.80346,
+    35.80443
+   ]
+  },
+  {
+   "id": "cary-hood-hickory-ridge-duplex",
+   "name": "Hickory Ridge Duplex",
+   "bbox": [
+    -78.74679,
+    35.76591,
+    -78.74414,
+    35.76758
+   ],
+   "point": [
+    -78.74546,
+    35.76675
+   ]
+  },
+  {
+   "id": "cary-hood-hidden-creek",
+   "name": "Hidden Creek",
+   "bbox": [
+    -78.92841,
+    35.80774,
+    -78.92329,
+    35.81023
+   ],
+   "point": [
+    -78.92585,
+    35.80899
+   ]
+  },
+  {
+   "id": "cary-hood-high-meadows",
+   "name": "High Meadows",
+   "bbox": [
+    -78.79109,
+    35.75879,
+    -78.78675,
+    35.76202
+   ],
+   "point": [
+    -78.78892,
+    35.76041
+   ]
+  },
+  {
+   "id": "cary-hood-highcroft",
+   "name": "Highcroft",
+   "bbox": [
+    -78.89112,
+    35.7916,
+    -78.88046,
+    35.80557
+   ],
+   "point": [
+    -78.88579,
+    35.79859
+   ]
+  },
+  {
+   "id": "cary-hood-highcroft-village",
+   "name": "Highcroft Village",
+   "bbox": [
+    -78.87666,
+    35.79745,
+    -78.87282,
+    35.8029
+   ],
+   "point": [
+    -78.87474,
+    35.80017
+   ]
+  },
+  {
+   "id": "cary-hood-highland-oaks",
+   "name": "Highland Oaks",
+   "bbox": [
+    -78.81794,
+    35.78369,
+    -78.81306,
+    35.7887
+   ],
+   "point": [
+    -78.8155,
+    35.7862
+   ]
+  },
+  {
+   "id": "cary-hood-highland-park-duplex",
+   "name": "Highland Park Duplex",
+   "bbox": [
+    -78.77547,
+    35.79429,
+    -78.76711,
+    35.79683
+   ],
+   "point": [
+    -78.77129,
+    35.79556
+   ]
+  },
+  {
+   "id": "cary-hood-highlands",
+   "name": "Highlands",
+   "bbox": [
+    -78.77885,
+    35.71381,
+    -78.77202,
+    35.72142
+   ],
+   "point": [
+    -78.77543,
+    35.71762
+   ]
+  },
+  {
+   "id": "cary-hood-highlands-on-the-bluff",
+   "name": "Highlands on the Bluff",
+   "bbox": [
+    -78.78005,
+    35.71975,
+    -78.77189,
+    35.72478
+   ],
+   "point": [
+    -78.77597,
+    35.72227
+   ]
+  },
+  {
+   "id": "cary-hood-highlands-on-the-lake",
+   "name": "Highlands on the Lake",
+   "bbox": [
+    -78.78149,
+    35.71954,
+    -78.77637,
+    35.72274
+   ],
+   "point": [
+    -78.77893,
+    35.72114
+   ]
+  },
+  {
+   "id": "cary-hood-highlands-west",
+   "name": "Highlands West",
+   "bbox": [
+    -78.78479,
+    35.71436,
+    -78.78112,
+    35.72148
+   ],
+   "point": [
+    -78.78295,
+    35.71792
+   ]
+  },
+  {
+   "id": "cary-hood-hillcrest",
+   "name": "Hillcrest",
+   "bbox": [
+    -78.78585,
+    35.68931,
+    -78.78125,
+    35.69419
+   ],
+   "point": [
+    -78.78355,
+    35.69175
+   ]
+  },
+  {
+   "id": "cary-hood-hilliard-forest",
+   "name": "Hilliard Forest",
+   "bbox": [
+    -78.90222,
+    35.79758,
+    -78.89371,
+    35.80481
+   ],
+   "point": [
+    -78.89796,
+    35.8012
+   ]
+  },
+  {
+   "id": "cary-hood-hillsdale-forest",
+   "name": "Hillsdale Forest",
+   "bbox": [
+    -78.76323,
+    35.75503,
+    -78.74813,
+    35.7649
+   ],
+   "point": [
+    -78.75568,
+    35.75996
+   ]
+  },
+  {
+   "id": "cary-hood-holland-farms",
+   "name": "Holland Farms",
+   "bbox": [
+    -78.91008,
+    35.79728,
+    -78.90067,
+    35.80315
+   ],
+   "point": [
+    -78.90537,
+    35.80022
+   ]
+  },
+  {
+   "id": "cary-hood-holloway",
+   "name": "Holloway",
+   "bbox": [
+    -78.81804,
+    35.78008,
+    -78.81524,
+    35.78453
+   ],
+   "point": [
+    -78.81664,
+    35.7823
+   ]
+  },
+  {
+   "id": "cary-hood-holly-brook",
+   "name": "Holly Brook",
+   "bbox": [
+    -78.8072,
+    35.68351,
+    -78.79726,
+    35.68941
+   ],
+   "point": [
+    -78.80223,
+    35.68646
+   ]
+  },
+  {
+   "id": "cary-hood-homestead",
+   "name": "Homestead",
+   "bbox": [
+    -78.78575,
+    35.81401,
+    -78.77425,
+    35.8178
+   ],
+   "point": [
+    -78.78,
+    35.81591
+   ]
+  },
+  {
+   "id": "cary-hood-hortons-creek",
+   "name": "Hortons Creek",
+   "bbox": [
+    -78.90543,
+    35.83769,
+    -78.89983,
+    35.84116
+   ],
+   "point": [
+    -78.90263,
+    35.83943
+   ]
+  },
+  {
+   "id": "cary-hood-hudson-high-house",
+   "name": "Hudson High House",
+   "bbox": [
+    -78.85777,
+    35.78661,
+    -78.85169,
+    35.78966
+   ],
+   "point": [
+    -78.85473,
+    35.78813
+   ]
+  },
+  {
+   "id": "cary-hood-hunter-creek-townhomes",
+   "name": "Hunter Creek Townhomes",
+   "bbox": [
+    -78.77688,
+    35.78571,
+    -78.77548,
+    35.78626
+   ],
+   "point": [
+    -78.77618,
+    35.78598
+   ]
+  },
+  {
+   "id": "cary-hood-hunter-park",
+   "name": "Hunter Park",
+   "bbox": [
+    -78.7765,
+    35.78383,
+    -78.77548,
+    35.78496
+   ],
+   "point": [
+    -78.77599,
+    35.7844
+   ]
+  },
+  {
+   "id": "cary-hood-hunter-street-affordable-housi",
+   "name": "Hunter Street Affordable Housi",
+   "bbox": [
+    -78.77537,
+    35.78361,
+    -78.7747,
+    35.78439
+   ],
+   "point": [
+    -78.77503,
+    35.784
+   ]
+  },
+  {
+   "id": "cary-hood-huntington-apts",
+   "name": "Huntington Apts",
+   "bbox": [
+    -78.84351,
+    35.81064,
+    -78.8386,
+    35.81375
+   ],
+   "point": [
+    -78.84105,
+    35.8122
+   ]
+  },
+  {
+   "id": "cary-hood-huntington-park-townhomes",
+   "name": "Huntington Park Townhomes",
+   "bbox": [
+    -78.84622,
+    35.81307,
+    -78.84489,
+    35.81562
+   ],
+   "point": [
+    -78.84555,
+    35.81435
+   ]
+  },
+  {
+   "id": "cary-hood-huntington-woods",
+   "name": "Huntington Woods",
+   "bbox": [
+    -78.83862,
+    35.8098,
+    -78.83039,
+    35.81361
+   ],
+   "point": [
+    -78.83451,
+    35.81171
+   ]
+  },
+  {
+   "id": "cary-hood-huntsmoor",
+   "name": "Huntsmoor",
+   "bbox": [
+    -78.83666,
+    35.7802,
+    -78.83246,
+    35.78381
+   ],
+   "point": [
+    -78.83456,
+    35.78201
+   ]
+  },
+  {
+   "id": "cary-hood-hyde-park-apartments",
+   "name": "Hyde Park Apartments",
+   "bbox": [
+    -78.77928,
+    35.8032,
+    -78.77499,
+    35.80687
+   ],
+   "point": [
+    -78.77713,
+    35.80504
+   ]
+  },
+  {
+   "id": "cary-hood-indian-wells",
+   "name": "Indian Wells",
+   "bbox": [
+    -78.88561,
+    35.81656,
+    -78.88036,
+    35.82082
+   ],
+   "point": [
+    -78.88298,
+    35.81869
+   ]
+  },
+  {
+   "id": "cary-hood-irongate",
+   "name": "Irongate",
+   "bbox": [
+    -78.7707,
+    35.77854,
+    -78.76433,
+    35.78744
+   ],
+   "point": [
+    -78.76751,
+    35.78299
+   ]
+  },
+  {
+   "id": "cary-hood-ivy-creek-townhomes",
+   "name": "Ivy Creek Townhomes",
+   "bbox": [
+    -78.79239,
+    35.76351,
+    -78.79032,
+    35.76736
+   ],
+   "point": [
+    -78.79135,
+    35.76543
+   ]
+  },
+  {
+   "id": "cary-hood-ivy-meadows",
+   "name": "Ivy Meadows",
+   "bbox": [
+    -78.75988,
+    35.76926,
+    -78.7508,
+    35.77735
+   ],
+   "point": [
+    -78.75534,
+    35.77331
+   ]
+  },
+  {
+   "id": "cary-hood-james-grove-at-alston-town-center",
+   "name": "James Grove at Alston Town Center",
+   "bbox": [
+    -78.89308,
+    35.83594,
+    -78.88942,
+    35.84126
+   ],
+   "point": [
+    -78.89125,
+    35.8386
+   ]
+  },
+  {
+   "id": "cary-hood-jamesons-cove-subdivision",
+   "name": "Jamesons Cove Subdivision",
+   "bbox": [
+    -78.78745,
+    35.69901,
+    -78.78584,
+    35.70198
+   ],
+   "point": [
+    -78.78664,
+    35.7005
+   ]
+  },
+  {
+   "id": "cary-hood-jamison-park",
+   "name": "Jamison Park",
+   "bbox": [
+    -78.7698,
+    35.66774,
+    -78.75759,
+    35.67689
+   ],
+   "point": [
+    -78.76369,
+    35.67231
+   ]
+  },
+  {
+   "id": "cary-hood-jason-court",
+   "name": "Jason Court",
+   "bbox": [
+    -78.79821,
+    35.77942,
+    -78.79643,
+    35.78077
+   ],
+   "point": [
+    -78.79732,
+    35.7801
+   ]
+  },
+  {
+   "id": "cary-hood-jenks-carpenter-rd-subdivision",
+   "name": "Jenks Carpenter Rd Subdivision",
+   "bbox": [
+    -78.85939,
+    35.77678,
+    -78.8573,
+    35.77835
+   ],
+   "point": [
+    -78.85834,
+    35.77757
+   ]
+  },
+  {
+   "id": "cary-hood-jordan-subdivison",
+   "name": "Jordan Subdivison",
+   "bbox": [
+    -78.78603,
+    35.79295,
+    -78.78531,
+    35.79401
+   ],
+   "point": [
+    -78.78567,
+    35.79348
+   ]
+  },
+  {
+   "id": "cary-hood-kelton-ii",
+   "name": "Kelton II",
+   "bbox": [
+    -78.82781,
+    35.80668,
+    -78.8253,
+    35.80908
+   ],
+   "point": [
+    -78.82655,
+    35.80788
+   ]
+  },
+  {
+   "id": "cary-hood-kenilworth",
+   "name": "Kenilworth",
+   "bbox": [
+    -78.83742,
+    35.77758,
+    -78.83308,
+    35.78223
+   ],
+   "point": [
+    -78.83525,
+    35.77991
+   ]
+  },
+  {
+   "id": "cary-hood-kensington-at-regency",
+   "name": "Kensington at Regency",
+   "bbox": [
+    -78.80343,
+    35.70911,
+    -78.79763,
+    35.71496
+   ],
+   "point": [
+    -78.80053,
+    35.71204
+   ]
+  },
+  {
+   "id": "cary-hood-kera-gardens",
+   "name": "Kera Gardens",
+   "bbox": [
+    -78.77495,
+    35.80894,
+    -78.7727,
+    35.81175
+   ],
+   "point": [
+    -78.77382,
+    35.81035
+   ]
+  },
+  {
+   "id": "cary-hood-kilarney-ridge",
+   "name": "Kilarney Ridge",
+   "bbox": [
+    -78.82497,
+    35.75829,
+    -78.82223,
+    35.76079
+   ],
+   "point": [
+    -78.8236,
+    35.75954
+   ]
+  },
+  {
+   "id": "cary-hood-kilarney-woods",
+   "name": "Kilarney Woods",
+   "bbox": [
+    -78.82513,
+    35.75579,
+    -78.81897,
+    35.76016
+   ],
+   "point": [
+    -78.82205,
+    35.75798
+   ]
+  },
+  {
+   "id": "cary-hood-kildaire-crossing",
+   "name": "Kildaire Crossing",
+   "bbox": [
+    -78.79114,
+    35.69411,
+    -78.7812,
+    35.69839
+   ],
+   "point": [
+    -78.78617,
+    35.69625
+   ]
+  },
+  {
+   "id": "cary-hood-king-subdivision",
+   "name": "King Subdivision",
+   "bbox": [
+    -78.75348,
+    35.79943,
+    -78.74578,
+    35.8045
+   ],
+   "point": [
+    -78.74963,
+    35.80196
+   ]
+  },
+  {
+   "id": "cary-hood-kings-mill",
+   "name": "Kings Mill",
+   "bbox": [
+    -78.80308,
+    35.75544,
+    -78.79645,
+    35.75998
+   ],
+   "point": [
+    -78.79976,
+    35.75771
+   ]
+  },
+  {
+   "id": "cary-hood-kings-wood-sub",
+   "name": "Kings Wood Sub",
+   "bbox": [
+    -78.78202,
+    35.79429,
+    -78.77445,
+    35.80226
+   ],
+   "point": [
+    -78.77823,
+    35.79827
+   ]
+  },
+  {
+   "id": "cary-hood-kistler-court",
+   "name": "Kistler Court",
+   "bbox": [
+    -78.77325,
+    35.81387,
+    -78.77084,
+    35.81521
+   ],
+   "point": [
+    -78.77205,
+    35.81454
+   ]
+  },
+  {
+   "id": "cary-hood-kitts-creek",
+   "name": "Kitts Creek",
+   "bbox": [
+    -78.86479,
+    35.85785,
+    -78.84984,
+    35.86751
+   ],
+   "point": [
+    -78.85731,
+    35.86268
+   ]
+  },
+  {
+   "id": "cary-hood-krendle-woods",
+   "name": "Krendle Woods",
+   "bbox": [
+    -78.78496,
+    35.78517,
+    -78.7842,
+    35.78634
+   ],
+   "point": [
+    -78.78458,
+    35.78576
+   ]
+  },
+  {
+   "id": "cary-hood-kurtsbrook",
+   "name": "Kurtsbrook",
+   "bbox": [
+    -78.78038,
+    35.77361,
+    -78.77738,
+    35.77498
+   ],
+   "point": [
+    -78.77888,
+    35.77429
+   ]
+  },
+  {
+   "id": "cary-hood-lake-at-breckenridge",
+   "name": "Lake At Breckenridge",
+   "bbox": [
+    -78.87392,
+    35.83894,
+    -78.86963,
+    35.8428
+   ],
+   "point": [
+    -78.87177,
+    35.84087
+   ]
+  },
+  {
+   "id": "cary-hood-lake-wellingborough",
+   "name": "Lake Wellingborough",
+   "bbox": [
+    -78.76495,
+    35.74787,
+    -78.76188,
+    35.75019
+   ],
+   "point": [
+    -78.76342,
+    35.74903
+   ]
+  },
+  {
+   "id": "cary-hood-lakepoint-village-townhomes",
+   "name": "Lakepoint Village Townhomes",
+   "bbox": [
+    -78.79797,
+    35.76199,
+    -78.79452,
+    35.76493
+   ],
+   "point": [
+    -78.79624,
+    35.76346
+   ]
+  },
+  {
+   "id": "cary-hood-lakepointe-at-lochmere",
+   "name": "Lakepointe at Lochmere",
+   "bbox": [
+    -78.77462,
+    35.73531,
+    -78.77011,
+    35.73638
+   ],
+   "point": [
+    -78.77237,
+    35.73584
+   ]
+  },
+  {
+   "id": "cary-hood-lakeridge-townhomes",
+   "name": "Lakeridge Townhomes",
+   "bbox": [
+    -78.86144,
+    35.81332,
+    -78.85503,
+    35.81626
+   ],
+   "point": [
+    -78.85824,
+    35.81479
+   ]
+  },
+  {
+   "id": "cary-hood-landmark-at-eagle-landing",
+   "name": "Landmark at Eagle Landing",
+   "bbox": [
+    -78.77838,
+    35.80312,
+    -78.7731,
+    35.80671
+   ],
+   "point": [
+    -78.77574,
+    35.80492
+   ]
+  },
+  {
+   "id": "cary-hood-landmark-at-watercrest",
+   "name": "Landmark at Watercrest",
+   "bbox": [
+    -78.77828,
+    35.80039,
+    -78.76843,
+    35.80308
+   ],
+   "point": [
+    -78.77335,
+    35.80174
+   ]
+  },
+  {
+   "id": "cary-hood-landsdowne",
+   "name": "Landsdowne",
+   "bbox": [
+    -78.87624,
+    35.78678,
+    -78.87227,
+    35.79059
+   ],
+   "point": [
+    -78.87426,
+    35.78869
+   ]
+  },
+  {
+   "id": "cary-hood-langford",
+   "name": "Langford",
+   "bbox": [
+    -78.78424,
+    35.79624,
+    -78.78319,
+    35.79762
+   ],
+   "point": [
+    -78.78371,
+    35.79693
+   ]
+  },
+  {
+   "id": "cary-hood-laurel-crossing-townhomes",
+   "name": "Laurel Crossing Townhomes",
+   "bbox": [
+    -78.82816,
+    35.76037,
+    -78.82599,
+    35.76171
+   ],
+   "point": [
+    -78.82708,
+    35.76104
+   ]
+  },
+  {
+   "id": "cary-hood-laurel-park",
+   "name": "Laurel Park",
+   "bbox": [
+    -78.82876,
+    35.75557,
+    -78.82501,
+    35.75823
+   ],
+   "point": [
+    -78.82688,
+    35.7569
+   ]
+  },
+  {
+   "id": "cary-hood-legacy-at-carpenter-village",
+   "name": "Legacy at Carpenter Village",
+   "bbox": [
+    -78.86202,
+    35.82328,
+    -78.85895,
+    35.83066
+   ],
+   "point": [
+    -78.86048,
+    35.82697
+   ]
+  },
+  {
+   "id": "cary-hood-legends-at-breckenridge",
+   "name": "Legends At Breckenridge",
+   "bbox": [
+    -78.87131,
+    35.83785,
+    -78.86451,
+    35.84205
+   ],
+   "point": [
+    -78.86791,
+    35.83995
+   ]
+  },
+  {
+   "id": "cary-hood-legends-at-preston",
+   "name": "Legends at Preston",
+   "bbox": [
+    -78.8393,
+    35.81158,
+    -78.82914,
+    35.81566
+   ],
+   "point": [
+    -78.83422,
+    35.81362
+   ]
+  },
+  {
+   "id": "cary-hood-les-arbres",
+   "name": "Les Arbres",
+   "bbox": [
+    -78.77866,
+    35.6925,
+    -78.77508,
+    35.695
+   ],
+   "point": [
+    -78.77687,
+    35.69375
+   ]
+  },
+  {
+   "id": "cary-hood-lewey-drive-subdivision",
+   "name": "Lewey Drive Subdivision",
+   "bbox": [
+    -78.87125,
+    35.77107,
+    -78.86992,
+    35.77336
+   ],
+   "point": [
+    -78.87059,
+    35.77222
+   ]
+  },
+  {
+   "id": "cary-hood-lexington-park-at-amberly",
+   "name": "Lexington Park at Amberly",
+   "bbox": [
+    -78.91747,
+    35.82037,
+    -78.91267,
+    35.82432
+   ],
+   "point": [
+    -78.91507,
+    35.82235
+   ]
+  },
+  {
+   "id": "cary-hood-liberty-at-town-hall-commons",
+   "name": "Liberty at Town Hall Commons",
+   "bbox": [
+    -78.84786,
+    35.83733,
+    -78.84713,
+    35.83828
+   ],
+   "point": [
+    -78.8475,
+    35.83781
+   ]
+  },
+  {
+   "id": "cary-hood-lily-orchard",
+   "name": "Lily Orchard",
+   "bbox": [
+    -78.80355,
+    35.70037,
+    -78.79846,
+    35.7034
+   ],
+   "point": [
+    -78.801,
+    35.70189
+   ]
+  },
+  {
+   "id": "cary-hood-linville-ridge",
+   "name": "Linville Ridge",
+   "bbox": [
+    -78.83294,
+    35.76171,
+    -78.82616,
+    35.7675
+   ],
+   "point": [
+    -78.82955,
+    35.76461
+   ]
+  },
+  {
+   "id": "cary-hood-lions-gate-at-regency",
+   "name": "Lions Gate at Regency",
+   "bbox": [
+    -78.79242,
+    35.72565,
+    -78.7892,
+    35.72742
+   ],
+   "point": [
+    -78.79081,
+    35.72654
+   ]
+  },
+  {
+   "id": "cary-hood-loch-bain",
+   "name": "Loch Bain",
+   "bbox": [
+    -78.78148,
+    35.72682,
+    -78.77728,
+    35.72946
+   ],
+   "point": [
+    -78.77938,
+    35.72814
+   ]
+  },
+  {
+   "id": "cary-hood-lochaven",
+   "name": "Lochaven",
+   "bbox": [
+    -78.79735,
+    35.77484,
+    -78.7937,
+    35.77879
+   ],
+   "point": [
+    -78.79552,
+    35.77682
+   ]
+  },
+  {
+   "id": "cary-hood-lochmere",
+   "name": "Lochmere",
+   "bbox": [
+    -78.77628,
+    35.7244,
+    -78.75363,
+    35.74138
+   ],
+   "point": [
+    -78.76495,
+    35.73289
+   ]
+  },
+  {
+   "id": "cary-hood-lochmere-birkhaven",
+   "name": "Lochmere Birkhaven",
+   "bbox": [
+    -78.76701,
+    35.71435,
+    -78.7523,
+    35.72096
+   ],
+   "point": [
+    -78.75966,
+    35.71766
+   ]
+  },
+  {
+   "id": "cary-hood-lochmere-forest-east",
+   "name": "Lochmere Forest East",
+   "bbox": [
+    -78.78171,
+    35.72944,
+    -78.77973,
+    35.73149
+   ],
+   "point": [
+    -78.78072,
+    35.73046
+   ]
+  },
+  {
+   "id": "cary-hood-lochmere-forest-west",
+   "name": "Lochmere Forest West",
+   "bbox": [
+    -78.78331,
+    35.72905,
+    -78.78123,
+    35.73171
+   ],
+   "point": [
+    -78.78227,
+    35.73038
+   ]
+  },
+  {
+   "id": "cary-hood-lochmere-village",
+   "name": "Lochmere Village",
+   "bbox": [
+    -78.76079,
+    35.73894,
+    -78.75572,
+    35.74404
+   ],
+   "point": [
+    -78.75825,
+    35.74149
+   ]
+  },
+  {
+   "id": "cary-hood-lochridge-lakeside-condos",
+   "name": "Lochridge Lakeside Condos",
+   "bbox": [
+    -78.77683,
+    35.73055,
+    -78.77456,
+    35.73462
+   ],
+   "point": [
+    -78.77569,
+    35.73259
+   ]
+  },
+  {
+   "id": "cary-hood-lochridge-lakeside-twnhms",
+   "name": "Lochridge Lakeside Twnhms",
+   "bbox": [
+    -78.77836,
+    35.73055,
+    -78.77545,
+    35.73469
+   ],
+   "point": [
+    -78.7769,
+    35.73262
+   ]
+  },
+  {
+   "id": "cary-hood-lochside",
+   "name": "Lochside",
+   "bbox": [
+    -78.76493,
+    35.73666,
+    -78.75964,
+    35.74149
+   ],
+   "point": [
+    -78.76229,
+    35.73908
+   ]
+  },
+  {
+   "id": "cary-hood-lochside-glen",
+   "name": "Lochside Glen",
+   "bbox": [
+    -78.76124,
+    35.73657,
+    -78.75705,
+    35.7392
+   ],
+   "point": [
+    -78.75914,
+    35.73789
+   ]
+  },
+  {
+   "id": "cary-hood-lochview-south",
+   "name": "Lochview South",
+   "bbox": [
+    -78.77327,
+    35.7259,
+    -78.77067,
+    35.72791
+   ],
+   "point": [
+    -78.77197,
+    35.72691
+   ]
+  },
+  {
+   "id": "cary-hood-lochwinds-at-lochmere",
+   "name": "Lochwinds at Lochmere",
+   "bbox": [
+    -78.77395,
+    35.73139,
+    -78.77093,
+    35.73414
+   ],
+   "point": [
+    -78.77244,
+    35.73277
+   ]
+  },
+  {
+   "id": "cary-hood-lodge-at-crossroads",
+   "name": "Lodge at Crossroads",
+   "bbox": [
+    -78.75374,
+    35.74594,
+    -78.74669,
+    35.75375
+   ],
+   "point": [
+    -78.75021,
+    35.74984
+   ]
+  },
+  {
+   "id": "cary-hood-lofts-at-weston-lakeside",
+   "name": "Lofts at Weston Lakeside",
+   "bbox": [
+    -78.78283,
+    35.83308,
+    -78.78019,
+    35.83768
+   ],
+   "point": [
+    -78.78151,
+    35.83538
+   ]
+  },
+  {
+   "id": "cary-hood-macarthur-park",
+   "name": "MacArthur Park",
+   "bbox": [
+    -78.84216,
+    35.76972,
+    -78.83248,
+    35.77797
+   ],
+   "point": [
+    -78.83732,
+    35.77385
+   ]
+  },
+  {
+   "id": "cary-hood-macdonalds-woods",
+   "name": "MacDonalds Woods",
+   "bbox": [
+    -78.77165,
+    35.75158,
+    -78.76252,
+    35.75722
+   ],
+   "point": [
+    -78.76708,
+    35.7544
+   ]
+  },
+  {
+   "id": "cary-hood-macgregor-downs",
+   "name": "MacGregor Downs",
+   "bbox": [
+    -78.80651,
+    35.7383,
+    -78.78231,
+    35.75469
+   ],
+   "point": [
+    -78.79441,
+    35.74649
+   ]
+  },
+  {
+   "id": "cary-hood-macgregor-townhomes",
+   "name": "MacGregor Townhomes",
+   "bbox": [
+    -78.79212,
+    35.74013,
+    -78.7913,
+    35.74081
+   ],
+   "point": [
+    -78.79171,
+    35.74047
+   ]
+  },
+  {
+   "id": "cary-hood-macgregor-towns",
+   "name": "MacGregor Towns",
+   "bbox": [
+    -78.79271,
+    35.74233,
+    -78.79136,
+    35.74339
+   ],
+   "point": [
+    -78.79203,
+    35.74286
+   ]
+  },
+  {
+   "id": "cary-hood-macgregor-villas",
+   "name": "MacGregor Villas",
+   "bbox": [
+    -78.79242,
+    35.74115,
+    -78.78902,
+    35.74332
+   ],
+   "point": [
+    -78.79072,
+    35.74223
+   ]
+  },
+  {
+   "id": "cary-hood-macgregor-west",
+   "name": "MacGregor West",
+   "bbox": [
+    -78.81607,
+    35.74091,
+    -78.80642,
+    35.75038
+   ],
+   "point": [
+    -78.81124,
+    35.74564
+   ]
+  },
+  {
+   "id": "cary-hood-madison-oaks",
+   "name": "Madison Oaks",
+   "bbox": [
+    -78.80025,
+    35.79237,
+    -78.79397,
+    35.79541
+   ],
+   "point": [
+    -78.79711,
+    35.79389
+   ]
+  },
+  {
+   "id": "cary-hood-madison-place-townhomes",
+   "name": "Madison Place Townhomes",
+   "bbox": [
+    -78.85426,
+    35.81472,
+    -78.85118,
+    35.8166
+   ],
+   "point": [
+    -78.85272,
+    35.81566
+   ]
+  },
+  {
+   "id": "cary-hood-magnolia-estates",
+   "name": "Magnolia Estates",
+   "bbox": [
+    -78.86798,
+    35.81928,
+    -78.86442,
+    35.82349
+   ],
+   "point": [
+    -78.8662,
+    35.82139
+   ]
+  },
+  {
+   "id": "cary-hood-magnolia-woods",
+   "name": "Magnolia Woods",
+   "bbox": [
+    -78.79486,
+    35.71566,
+    -78.78969,
+    35.71918
+   ],
+   "point": [
+    -78.79323,
+    35.71742
+   ]
+  },
+  {
+   "id": "cary-hood-manchester-park-townhomes",
+   "name": "Manchester Park Townhomes",
+   "bbox": [
+    -78.86227,
+    35.83065,
+    -78.85921,
+    35.83353
+   ],
+   "point": [
+    -78.86074,
+    35.83209
+   ]
+  },
+  {
+   "id": "cary-hood-manor-at-breckenridge",
+   "name": "Manor At Breckenridge",
+   "bbox": [
+    -78.86029,
+    35.83964,
+    -78.85528,
+    35.84258
+   ],
+   "point": [
+    -78.85779,
+    35.84111
+   ]
+  },
+  {
+   "id": "cary-hood-manor-at-green-level-crossing",
+   "name": "Manor at Green Level Crossing",
+   "bbox": [
+    -78.89376,
+    35.76914,
+    -78.88837,
+    35.77769
+   ],
+   "point": [
+    -78.89106,
+    35.77342
+   ]
+  },
+  {
+   "id": "cary-hood-manors-at-breckenridge-ii",
+   "name": "Manors At Breckenridge II",
+   "bbox": [
+    -78.87435,
+    35.84212,
+    -78.86986,
+    35.84505
+   ],
+   "point": [
+    -78.87211,
+    35.84359
+   ]
+  },
+  {
+   "id": "cary-hood-markham-plantation",
+   "name": "Markham Plantation",
+   "bbox": [
+    -78.93888,
+    35.81711,
+    -78.92811,
+    35.82997
+   ],
+   "point": [
+    -78.93349,
+    35.82354
+   ]
+  },
+  {
+   "id": "cary-hood-marquis-at-preston-apts",
+   "name": "Marquis at Preston Apts",
+   "bbox": [
+    -78.82744,
+    35.78764,
+    -78.8228,
+    35.79156
+   ],
+   "point": [
+    -78.82512,
+    35.7896
+   ]
+  },
+  {
+   "id": "cary-hood-martin-subdivision",
+   "name": "Martin Subdivision",
+   "bbox": [
+    -78.76402,
+    35.77612,
+    -78.76294,
+    35.78069
+   ],
+   "point": [
+    -78.76348,
+    35.77841
+   ]
+  },
+  {
+   "id": "cary-hood-match-point-village-twnhms",
+   "name": "Match Point Village Twnhms",
+   "bbox": [
+    -78.79242,
+    35.76254,
+    -78.78858,
+    35.76397
+   ],
+   "point": [
+    -78.7905,
+    35.76326
+   ]
+  },
+  {
+   "id": "cary-hood-maynard-creek",
+   "name": "Maynard Creek",
+   "bbox": [
+    -78.76594,
+    35.79762,
+    -78.76425,
+    35.7994
+   ],
+   "point": [
+    -78.76509,
+    35.79851
+   ]
+  },
+  {
+   "id": "cary-hood-maynard-forest",
+   "name": "Maynard Forest",
+   "bbox": [
+    -78.77548,
+    35.79634,
+    -78.77318,
+    35.7981
+   ],
+   "point": [
+    -78.77433,
+    35.79722
+   ]
+  },
+  {
+   "id": "cary-hood-maynard-oaks",
+   "name": "Maynard Oaks",
+   "bbox": [
+    -78.77019,
+    35.75896,
+    -78.76549,
+    35.76638
+   ],
+   "point": [
+    -78.76784,
+    35.76267
+   ]
+  },
+  {
+   "id": "cary-hood-maynard-summit-townhomes",
+   "name": "Maynard Summit Townhomes",
+   "bbox": [
+    -78.76408,
+    35.78237,
+    -78.76225,
+    35.78466
+   ],
+   "point": [
+    -78.76316,
+    35.78352
+   ]
+  },
+  {
+   "id": "cary-hood-maynard-woods",
+   "name": "Maynard Woods",
+   "bbox": [
+    -78.79225,
+    35.76968,
+    -78.79086,
+    35.77217
+   ],
+   "point": [
+    -78.79155,
+    35.77093
+   ]
+  },
+  {
+   "id": "cary-hood-mccrimmon-at-the-park",
+   "name": "McCrimmon at the Park",
+   "bbox": [
+    -78.86922,
+    35.8334,
+    -78.86191,
+    35.83736
+   ],
+   "point": [
+    -78.86556,
+    35.83538
+   ]
+  },
+  {
+   "id": "cary-hood-mccrimmon-at-the-park-morrisville",
+   "name": "McCrimmon at the Park (Morrisville)",
+   "bbox": [
+    -78.86274,
+    35.83436,
+    -78.85915,
+    35.83786
+   ],
+   "point": [
+    -78.86094,
+    35.83611
+   ]
+  },
+  {
+   "id": "cary-hood-meadow-oaks",
+   "name": "Meadow Oaks",
+   "bbox": [
+    -78.78791,
+    35.75851,
+    -78.78329,
+    35.76172
+   ],
+   "point": [
+    -78.7856,
+    35.76012
+   ]
+  },
+  {
+   "id": "cary-hood-meadowmont",
+   "name": "Meadowmont",
+   "bbox": [
+    -78.78162,
+    35.77643,
+    -78.7763,
+    35.77983
+   ],
+   "point": [
+    -78.77896,
+    35.77813
+   ]
+  },
+  {
+   "id": "cary-hood-meadowmont-ashworth",
+   "name": "Meadowmont-Ashworth",
+   "bbox": [
+    -78.78162,
+    35.77512,
+    -78.77558,
+    35.77693
+   ],
+   "point": [
+    -78.7786,
+    35.77603
+   ]
+  },
+  {
+   "id": "cary-hood-meadows-at-kildaire",
+   "name": "Meadows at Kildaire",
+   "bbox": [
+    -78.79848,
+    35.70018,
+    -78.79433,
+    35.70319
+   ],
+   "point": [
+    -78.7964,
+    35.70169
+   ]
+  },
+  {
+   "id": "cary-hood-medcon-court",
+   "name": "Medcon Court",
+   "bbox": [
+    -78.78098,
+    35.77144,
+    -78.77985,
+    35.77312
+   ],
+   "point": [
+    -78.78042,
+    35.77228
+   ]
+  },
+  {
+   "id": "cary-hood-medfield-estates",
+   "name": "Medfield Estates",
+   "bbox": [
+    -78.76439,
+    35.79687,
+    -78.74547,
+    35.80792
+   ],
+   "point": [
+    -78.75493,
+    35.8024
+   ]
+  },
+  {
+   "id": "cary-hood-melbourne",
+   "name": "Melbourne",
+   "bbox": [
+    -78.82958,
+    35.77032,
+    -78.8265,
+    35.77284
+   ],
+   "point": [
+    -78.82804,
+    35.77158
+   ]
+  },
+  {
+   "id": "cary-hood-meridian-at-harrison-pointe",
+   "name": "Meridian at Harrison Pointe",
+   "bbox": [
+    -78.78273,
+    35.80604,
+    -78.7783,
+    35.80898
+   ],
+   "point": [
+    -78.78052,
+    35.80751
+   ]
+  },
+  {
+   "id": "cary-hood-merriwood-apartments",
+   "name": "Merriwood Apartments",
+   "bbox": [
+    -78.76407,
+    35.78084,
+    -78.76007,
+    35.78464
+   ],
+   "point": [
+    -78.76207,
+    35.78274
+   ]
+  },
+  {
+   "id": "cary-hood-mobile-estates",
+   "name": "Mobile Estates",
+   "bbox": [
+    -78.76414,
+    35.78463,
+    -78.7599,
+    35.79039
+   ],
+   "point": [
+    -78.76202,
+    35.78751
+   ]
+  },
+  {
+   "id": "cary-hood-montclair",
+   "name": "Montclair",
+   "bbox": [
+    -78.79142,
+    35.78355,
+    -78.78566,
+    35.78591
+   ],
+   "point": [
+    -78.78854,
+    35.78473
+   ]
+  },
+  {
+   "id": "cary-hood-montvale",
+   "name": "Montvale",
+   "bbox": [
+    -78.92954,
+    35.79943,
+    -78.92127,
+    35.80979
+   ],
+   "point": [
+    -78.92541,
+    35.80461
+   ]
+  },
+  {
+   "id": "cary-hood-morris-place",
+   "name": "Morris Place",
+   "bbox": [
+    -78.85244,
+    35.86556,
+    -78.84982,
+    35.86732
+   ],
+   "point": [
+    -78.85113,
+    35.86644
+   ]
+  },
+  {
+   "id": "cary-hood-morris-west",
+   "name": "Morris West",
+   "bbox": [
+    -78.85594,
+    35.82176,
+    -78.84819,
+    35.82709
+   ],
+   "point": [
+    -78.85207,
+    35.82443
+   ]
+  },
+  {
+   "id": "cary-hood-morrisville-heights",
+   "name": "Morrisville Heights",
+   "bbox": [
+    -78.8338,
+    35.8243,
+    -78.82943,
+    35.82631
+   ],
+   "point": [
+    -78.83161,
+    35.82531
+   ]
+  },
+  {
+   "id": "cary-hood-muirfield",
+   "name": "Muirfield",
+   "bbox": [
+    -78.84408,
+    35.79259,
+    -78.84,
+    35.79648
+   ],
+   "point": [
+    -78.84204,
+    35.79453
+   ]
+  },
+  {
+   "id": "cary-hood-muirwood",
+   "name": "Muirwood",
+   "bbox": [
+    -78.83617,
+    35.78314,
+    -78.83157,
+    35.78666
+   ],
+   "point": [
+    -78.83387,
+    35.7849
+   ]
+  },
+  {
+   "id": "cary-hood-myers-point-townes",
+   "name": "Myers Point Townes",
+   "bbox": [
+    -78.83289,
+    35.82697,
+    -78.82867,
+    35.82981
+   ],
+   "point": [
+    -78.83078,
+    35.82839
+   ]
+  },
+  {
+   "id": "cary-hood-new-kent-village-condos",
+   "name": "New Kent Village Condos",
+   "bbox": [
+    -78.78164,
+    35.76133,
+    -78.77937,
+    35.76446
+   ],
+   "point": [
+    -78.78051,
+    35.7629
+   ]
+  },
+  {
+   "id": "cary-hood-normandale",
+   "name": "Normandale",
+   "bbox": [
+    -78.81612,
+    35.76966,
+    -78.81113,
+    35.77107
+   ],
+   "point": [
+    -78.81362,
+    35.77037
+   ]
+  },
+  {
+   "id": "cary-hood-normandie",
+   "name": "Normandie",
+   "bbox": [
+    -78.80983,
+    35.74871,
+    -78.80206,
+    35.75275
+   ],
+   "point": [
+    -78.80595,
+    35.75073
+   ]
+  },
+  {
+   "id": "cary-hood-north-meadow",
+   "name": "North Meadow",
+   "bbox": [
+    -78.80426,
+    35.76966,
+    -78.80326,
+    35.77062
+   ],
+   "point": [
+    -78.80376,
+    35.77014
+   ]
+  },
+  {
+   "id": "cary-hood-northwoods",
+   "name": "Northwoods",
+   "bbox": [
+    -78.78014,
+    35.79619,
+    -78.77665,
+    35.80031
+   ],
+   "point": [
+    -78.77839,
+    35.79825
+   ]
+  },
+  {
+   "id": "cary-hood-northwoods-crossing",
+   "name": "Northwoods Crossing",
+   "bbox": [
+    -78.79856,
+    35.79899,
+    -78.79594,
+    35.80208
+   ],
+   "point": [
+    -78.79725,
+    35.80053
+   ]
+  },
+  {
+   "id": "cary-hood-northwoods-estates",
+   "name": "Northwoods Estates",
+   "bbox": [
+    -78.77684,
+    35.79809,
+    -78.77402,
+    35.80031
+   ],
+   "point": [
+    -78.77543,
+    35.7992
+   ]
+  },
+  {
+   "id": "cary-hood-northwoods-mews-townhomes-and-apts",
+   "name": "Northwoods Mews Townhomes and Apts",
+   "bbox": [
+    -78.77725,
+    35.7981,
+    -78.76816,
+    35.80214
+   ],
+   "point": [
+    -78.7727,
+    35.80012
+   ]
+  },
+  {
+   "id": "cary-hood-oak-chase",
+   "name": "Oak Chase",
+   "bbox": [
+    -78.78155,
+    35.69011,
+    -78.77647,
+    35.69419
+   ],
+   "point": [
+    -78.77901,
+    35.69215
+   ]
+  },
+  {
+   "id": "cary-hood-oak-hollow-apartments",
+   "name": "Oak Hollow Apartments",
+   "bbox": [
+    -78.7892,
+    35.80748,
+    -78.78031,
+    35.81194
+   ],
+   "point": [
+    -78.78475,
+    35.80971
+   ]
+  },
+  {
+   "id": "cary-hood-oaks-at-sears-farm",
+   "name": "Oaks at Sears Farm",
+   "bbox": [
+    -78.87937,
+    35.80265,
+    -78.87804,
+    35.80427
+   ],
+   "point": [
+    -78.8787,
+    35.80346
+   ]
+  },
+  {
+   "id": "cary-hood-oaks-at-sears-farm-south",
+   "name": "Oaks at Sears Farm South",
+   "bbox": [
+    -78.88364,
+    35.7971,
+    -78.87615,
+    35.80311
+   ],
+   "point": [
+    -78.8799,
+    35.80011
+   ]
+  },
+  {
+   "id": "cary-hood-oaks-at-turner-creek",
+   "name": "Oaks at Turner Creek",
+   "bbox": [
+    -78.87558,
+    35.77346,
+    -78.87296,
+    35.77706
+   ],
+   "point": [
+    -78.87427,
+    35.77526
+   ]
+  },
+  {
+   "id": "cary-hood-oaks-at-upchurch-farms",
+   "name": "Oaks at Upchurch Farms",
+   "bbox": [
+    -78.85525,
+    35.7757,
+    -78.85344,
+    35.77689
+   ],
+   "point": [
+    -78.85434,
+    35.7763
+   ]
+  },
+  {
+   "id": "cary-hood-oakwood-heights",
+   "name": "Oakwood Heights",
+   "bbox": [
+    -78.8016,
+    35.78574,
+    -78.79414,
+    35.79254
+   ],
+   "point": [
+    -78.79787,
+    35.78914
+   ]
+  },
+  {
+   "id": "cary-hood-olde-carpenter",
+   "name": "Olde Carpenter",
+   "bbox": [
+    -78.87159,
+    35.81533,
+    -78.86814,
+    35.81889
+   ],
+   "point": [
+    -78.86986,
+    35.81711
+   ]
+  },
+  {
+   "id": "cary-hood-olde-carpenter-townhomes",
+   "name": "Olde Carpenter Townhomes",
+   "bbox": [
+    -78.87129,
+    35.81329,
+    -78.86834,
+    35.81542
+   ],
+   "point": [
+    -78.86981,
+    35.81436
+   ]
+  },
+  {
+   "id": "cary-hood-olde-salem",
+   "name": "Olde Salem",
+   "bbox": [
+    -78.83532,
+    35.75952,
+    -78.83284,
+    35.76649
+   ],
+   "point": [
+    -78.83408,
+    35.76301
+   ]
+  },
+  {
+   "id": "cary-hood-overlook-at-amberly",
+   "name": "Overlook at Amberly",
+   "bbox": [
+    -78.91097,
+    35.83814,
+    -78.90638,
+    35.84127
+   ],
+   "point": [
+    -78.90867,
+    35.83971
+   ]
+  },
+  {
+   "id": "cary-hood-overlook-at-greystone",
+   "name": "Overlook at Greystone",
+   "bbox": [
+    -78.90315,
+    35.80612,
+    -78.89877,
+    35.80949
+   ],
+   "point": [
+    -78.90096,
+    35.80781
+   ]
+  },
+  {
+   "id": "cary-hood-oxford-square-apartments",
+   "name": "Oxford Square Apartments",
+   "bbox": [
+    -78.76305,
+    35.77848,
+    -78.76004,
+    35.78086
+   ],
+   "point": [
+    -78.76155,
+    35.77967
+   ]
+  },
+  {
+   "id": "cary-hood-panther-creek-residential",
+   "name": "Panther Creek Residential",
+   "bbox": [
+    -78.88826,
+    35.8276,
+    -78.8842,
+    35.82915
+   ],
+   "point": [
+    -78.88623,
+    35.82837
+   ]
+  },
+  {
+   "id": "cary-hood-park-at-breckenridge",
+   "name": "Park At Breckenridge",
+   "bbox": [
+    -78.86873,
+    35.83741,
+    -78.85766,
+    35.84531
+   ],
+   "point": [
+    -78.86319,
+    35.84136
+   ]
+  },
+  {
+   "id": "cary-hood-park-at-crossroads",
+   "name": "Park at Crossroads",
+   "bbox": [
+    -78.75251,
+    35.74961,
+    -78.74813,
+    35.75374
+   ],
+   "point": [
+    -78.75032,
+    35.75168
+   ]
+  },
+  {
+   "id": "cary-hood-park-at-langston",
+   "name": "Park at Langston",
+   "bbox": [
+    -78.75225,
+    35.66825,
+    -78.74713,
+    35.67278
+   ],
+   "point": [
+    -78.74969,
+    35.67052
+   ]
+  },
+  {
+   "id": "cary-hood-park-at-west-lake",
+   "name": "Park at West Lake",
+   "bbox": [
+    -78.75924,
+    35.65297,
+    -78.75203,
+    35.66283
+   ],
+   "point": [
+    -78.75564,
+    35.6579
+   ]
+  },
+  {
+   "id": "cary-hood-park-at-west-lake-carriage-gate",
+   "name": "Park at West Lake, Carriage Gate",
+   "bbox": [
+    -78.75622,
+    35.65825,
+    -78.75136,
+    35.6625
+   ],
+   "point": [
+    -78.75379,
+    35.66038
+   ]
+  },
+  {
+   "id": "cary-hood-park-at-west-lake-commons",
+   "name": "Park at West Lake, Commons",
+   "bbox": [
+    -78.76885,
+    35.65181,
+    -78.76266,
+    35.65877
+   ],
+   "point": [
+    -78.76575,
+    35.65529
+   ]
+  },
+  {
+   "id": "cary-hood-park-at-west-lake-heritage",
+   "name": "Park at West Lake, Heritage",
+   "bbox": [
+    -78.76975,
+    35.64963,
+    -78.76045,
+    35.66229
+   ],
+   "point": [
+    -78.7651,
+    35.65596
+   ]
+  },
+  {
+   "id": "cary-hood-park-at-west-lake-woodlands",
+   "name": "Park at West Lake, Woodlands",
+   "bbox": [
+    -78.76217,
+    35.6477,
+    -78.75448,
+    35.659
+   ],
+   "point": [
+    -78.75832,
+    35.65335
+   ]
+  },
+  {
+   "id": "cary-hood-park-grove",
+   "name": "Park Grove",
+   "bbox": [
+    -78.7776,
+    35.7851,
+    -78.77684,
+    35.78571
+   ],
+   "point": [
+    -78.77722,
+    35.7854
+   ]
+  },
+  {
+   "id": "cary-hood-park-grove-at-huntington",
+   "name": "Park Grove At Huntington",
+   "bbox": [
+    -78.8393,
+    35.81073,
+    -78.83755,
+    35.81362
+   ],
+   "point": [
+    -78.83842,
+    35.81217
+   ]
+  },
+  {
+   "id": "cary-hood-park-place-and-rear-triangle",
+   "name": "Park Place and Rear Triangle",
+   "bbox": [
+    -78.78512,
+    35.78005,
+    -78.78279,
+    35.78197
+   ],
+   "point": [
+    -78.78396,
+    35.78101
+   ]
+  },
+  {
+   "id": "cary-hood-park-place-townhomes",
+   "name": "Park Place Townhomes",
+   "bbox": [
+    -78.82812,
+    35.76324,
+    -78.82451,
+    35.76573
+   ],
+   "point": [
+    -78.82631,
+    35.76449
+   ]
+  },
+  {
+   "id": "cary-hood-park-station",
+   "name": "Park Station",
+   "bbox": [
+    -78.7805,
+    35.78512,
+    -78.77898,
+    35.78572
+   ],
+   "point": [
+    -78.77974,
+    35.78542
+   ]
+  },
+  {
+   "id": "cary-hood-park-village",
+   "name": "Park Village",
+   "bbox": [
+    -78.86095,
+    35.77065,
+    -78.84499,
+    35.77785
+   ],
+   "point": [
+    -78.85297,
+    35.77425
+   ]
+  },
+  {
+   "id": "cary-hood-park-west-townes",
+   "name": "Park West Townes",
+   "bbox": [
+    -78.80876,
+    35.80132,
+    -78.80466,
+    35.80428
+   ],
+   "point": [
+    -78.80671,
+    35.8028
+   ]
+  },
+  {
+   "id": "cary-hood-parkarbor",
+   "name": "Parkarbor",
+   "bbox": [
+    -78.86818,
+    35.78405,
+    -78.86482,
+    35.78678
+   ],
+   "point": [
+    -78.8665,
+    35.78542
+   ]
+  },
+  {
+   "id": "cary-hood-parkcanyon",
+   "name": "Parkcanyon",
+   "bbox": [
+    -78.86918,
+    35.7845,
+    -78.86636,
+    35.78739
+   ],
+   "point": [
+    -78.86777,
+    35.78595
+   ]
+  },
+  {
+   "id": "cary-hood-parkcrest",
+   "name": "Parkcrest",
+   "bbox": [
+    -78.87274,
+    35.77668,
+    -78.86563,
+    35.77846
+   ],
+   "point": [
+    -78.86918,
+    35.77757
+   ]
+  },
+  {
+   "id": "cary-hood-parkcrest-townhomes",
+   "name": "Parkcrest Townhomes",
+   "bbox": [
+    -78.8246,
+    35.76339,
+    -78.82317,
+    35.76501
+   ],
+   "point": [
+    -78.82388,
+    35.7642
+   ]
+  },
+  {
+   "id": "cary-hood-parkgate",
+   "name": "Parkgate",
+   "bbox": [
+    -78.86848,
+    35.77825,
+    -78.86553,
+    35.7814
+   ],
+   "point": [
+    -78.86701,
+    35.77983
+   ]
+  },
+  {
+   "id": "cary-hood-parkmeadow",
+   "name": "Parkmeadow",
+   "bbox": [
+    -78.86914,
+    35.78127,
+    -78.86544,
+    35.78467
+   ],
+   "point": [
+    -78.86729,
+    35.78297
+   ]
+  },
+  {
+   "id": "cary-hood-parknoll",
+   "name": "Parknoll",
+   "bbox": [
+    -78.87031,
+    35.78005,
+    -78.86821,
+    35.78346
+   ],
+   "point": [
+    -78.86926,
+    35.78176
+   ]
+  },
+  {
+   "id": "cary-hood-parkroyale",
+   "name": "Parkroyale",
+   "bbox": [
+    -78.87018,
+    35.77893,
+    -78.86709,
+    35.7815
+   ],
+   "point": [
+    -78.86864,
+    35.78022
+   ]
+  },
+  {
+   "id": "cary-hood-parks-of-kildaire",
+   "name": "Parks of Kildaire",
+   "bbox": [
+    -78.78823,
+    35.75725,
+    -78.78407,
+    35.75899
+   ],
+   "point": [
+    -78.78615,
+    35.75812
+   ]
+  },
+  {
+   "id": "cary-hood-parkview-townhomes",
+   "name": "Parkview Townhomes",
+   "bbox": [
+    -78.78836,
+    35.80009,
+    -78.7853,
+    35.80204
+   ],
+   "point": [
+    -78.78683,
+    35.80106
+   ]
+  },
+  {
+   "id": "cary-hood-parkway-retirement-center",
+   "name": "Parkway Retirement Center",
+   "bbox": [
+    -78.83289,
+    35.76432,
+    -78.83121,
+    35.76648
+   ],
+   "point": [
+    -78.83205,
+    35.7654
+   ]
+  },
+  {
+   "id": "cary-hood-paxton-townhomes",
+   "name": "Paxton Townhomes",
+   "bbox": [
+    -78.79597,
+    35.7627,
+    -78.79232,
+    35.76726
+   ],
+   "point": [
+    -78.79414,
+    35.76498
+   ]
+  },
+  {
+   "id": "cary-hood-pebble-creek-townhomes",
+   "name": "Pebble Creek Townhomes",
+   "bbox": [
+    -78.79666,
+    35.75726,
+    -78.79343,
+    35.75979
+   ],
+   "point": [
+    -78.79504,
+    35.75853
+   ]
+  },
+  {
+   "id": "cary-hood-pebble-creek-woods",
+   "name": "Pebble Creek Woods",
+   "bbox": [
+    -78.79345,
+    35.75791,
+    -78.78833,
+    35.76249
+   ],
+   "point": [
+    -78.79089,
+    35.7602
+   ]
+  },
+  {
+   "id": "cary-hood-peninsula-at-amberly",
+   "name": "Peninsula at Amberly",
+   "bbox": [
+    -78.92974,
+    35.81531,
+    -78.91749,
+    35.8271
+   ],
+   "point": [
+    -78.92361,
+    35.82121
+   ]
+  },
+  {
+   "id": "cary-hood-peninsula-at-preston",
+   "name": "Peninsula at Preston",
+   "bbox": [
+    -78.83855,
+    35.80426,
+    -78.83291,
+    35.80761
+   ],
+   "point": [
+    -78.83573,
+    35.80594
+   ]
+  },
+  {
+   "id": "cary-hood-pepperdine",
+   "name": "Pepperdine",
+   "bbox": [
+    -78.77166,
+    35.74998,
+    -78.76765,
+    35.75159
+   ],
+   "point": [
+    -78.76965,
+    35.75079
+   ]
+  },
+  {
+   "id": "cary-hood-petra-on-the-greens",
+   "name": "Petra On The Greens",
+   "bbox": [
+    -78.8303,
+    35.80208,
+    -78.82912,
+    35.80437
+   ],
+   "point": [
+    -78.82971,
+    35.80322
+   ]
+  },
+  {
+   "id": "cary-hood-philips-place",
+   "name": "Philips Place",
+   "bbox": [
+    -78.8762,
+    35.831,
+    -78.86788,
+    35.83833
+   ],
+   "point": [
+    -78.87204,
+    35.83467
+   ]
+  },
+  {
+   "id": "cary-hood-piazza-at-stonewater",
+   "name": "Piazza at Stonewater",
+   "bbox": [
+    -78.91495,
+    35.84303,
+    -78.90873,
+    35.84805
+   ],
+   "point": [
+    -78.91184,
+    35.84554
+   ]
+  },
+  {
+   "id": "cary-hood-picardy-pointe",
+   "name": "Picardy Pointe",
+   "bbox": [
+    -78.82192,
+    35.74875,
+    -78.80952,
+    35.75436
+   ],
+   "point": [
+    -78.81572,
+    35.75155
+   ]
+  },
+  {
+   "id": "cary-hood-picardy-village",
+   "name": "Picardy Village",
+   "bbox": [
+    -78.81042,
+    35.7508,
+    -78.80856,
+    35.75273
+   ],
+   "point": [
+    -78.80949,
+    35.75177
+   ]
+  },
+  {
+   "id": "cary-hood-pine-ridge-apartments",
+   "name": "Pine Ridge Apartments",
+   "bbox": [
+    -78.78776,
+    35.79,
+    -78.78537,
+    35.79153
+   ],
+   "point": [
+    -78.78656,
+    35.79077
+   ]
+  },
+  {
+   "id": "cary-hood-pine-valley",
+   "name": "Pine Valley",
+   "bbox": [
+    -78.78857,
+    35.77717,
+    -78.78155,
+    35.77937
+   ],
+   "point": [
+    -78.78506,
+    35.77827
+   ]
+  },
+  {
+   "id": "cary-hood-piney-place-townhomes",
+   "name": "Piney Place Townhomes",
+   "bbox": [
+    -78.75525,
+    35.74785,
+    -78.75339,
+    35.74944
+   ],
+   "point": [
+    -78.75432,
+    35.74864
+   ]
+  },
+  {
+   "id": "cary-hood-pink-acres",
+   "name": "Pink Acres",
+   "bbox": [
+    -78.75745,
+    35.74309,
+    -78.75148,
+    35.7475
+   ],
+   "point": [
+    -78.75447,
+    35.7453
+   ]
+  },
+  {
+   "id": "cary-hood-pipers-crossing",
+   "name": "Pipers Crossing",
+   "bbox": [
+    -78.74522,
+    35.74,
+    -78.74206,
+    35.74307
+   ],
+   "point": [
+    -78.74364,
+    35.74154
+   ]
+  },
+  {
+   "id": "cary-hood-pipers-grove-subdivision",
+   "name": "Pipers Grove Subdivision",
+   "bbox": [
+    -78.74254,
+    35.74004,
+    -78.73826,
+    35.74249
+   ],
+   "point": [
+    -78.7404,
+    35.74127
+   ]
+  },
+  {
+   "id": "cary-hood-pirates-cove",
+   "name": "Pirates Cove",
+   "bbox": [
+    -78.76953,
+    35.75573,
+    -78.76178,
+    35.76861
+   ],
+   "point": [
+    -78.76566,
+    35.76217
+   ]
+  },
+  {
+   "id": "cary-hood-plantation-estates",
+   "name": "Plantation Estates",
+   "bbox": [
+    -78.80225,
+    35.76674,
+    -78.79444,
+    35.77163
+   ],
+   "point": [
+    -78.79834,
+    35.76919
+   ]
+  },
+  {
+   "id": "cary-hood-plantations-of-northwood",
+   "name": "Plantations of Northwood",
+   "bbox": [
+    -78.78562,
+    35.79437,
+    -78.77837,
+    35.80105
+   ],
+   "point": [
+    -78.78199,
+    35.79771
+   ]
+  },
+  {
+   "id": "cary-hood-planters-pointe-townhomes",
+   "name": "Planters Pointe Townhomes",
+   "bbox": [
+    -78.80767,
+    35.78039,
+    -78.80414,
+    35.78185
+   ],
+   "point": [
+    -78.8059,
+    35.78112
+   ]
+  },
+  {
+   "id": "cary-hood-planters-woods-townhomes",
+   "name": "Planters Woods Townhomes",
+   "bbox": [
+    -78.80762,
+    35.7817,
+    -78.80698,
+    35.78324
+   ],
+   "point": [
+    -78.8073,
+    35.78247
+   ]
+  },
+  {
+   "id": "cary-hood-pointe-view-townes",
+   "name": "Pointe View Townes",
+   "bbox": [
+    -78.79125,
+    35.81145,
+    -78.78807,
+    35.81265
+   ],
+   "point": [
+    -78.78966,
+    35.81205
+   ]
+  },
+  {
+   "id": "cary-hood-ponderosa",
+   "name": "Ponderosa",
+   "bbox": [
+    -78.78091,
+    35.74172,
+    -78.77608,
+    35.74592
+   ],
+   "point": [
+    -78.77849,
+    35.74382
+   ]
+  },
+  {
+   "id": "cary-hood-preserve-at-breckenridge",
+   "name": "Preserve At Breckenridge",
+   "bbox": [
+    -78.87087,
+    35.8411,
+    -78.86576,
+    35.84533
+   ],
+   "point": [
+    -78.86831,
+    35.84322
+   ]
+  },
+  {
+   "id": "cary-hood-preston-arbors",
+   "name": "Preston Arbors",
+   "bbox": [
+    -78.84768,
+    35.80351,
+    -78.84501,
+    35.80618
+   ],
+   "point": [
+    -78.84634,
+    35.80485
+   ]
+  },
+  {
+   "id": "cary-hood-preston-bluffs",
+   "name": "Preston Bluffs",
+   "bbox": [
+    -78.83049,
+    35.79624,
+    -78.82408,
+    35.7984
+   ],
+   "point": [
+    -78.82728,
+    35.79732
+   ]
+  },
+  {
+   "id": "cary-hood-preston-chase",
+   "name": "Preston Chase",
+   "bbox": [
+    -78.84605,
+    35.80268,
+    -78.84181,
+    35.80492
+   ],
+   "point": [
+    -78.84393,
+    35.8038
+   ]
+  },
+  {
+   "id": "cary-hood-preston-creekside",
+   "name": "Preston Creekside",
+   "bbox": [
+    -78.83921,
+    35.81529,
+    -78.83442,
+    35.81668
+   ],
+   "point": [
+    -78.83681,
+    35.81599
+   ]
+  },
+  {
+   "id": "cary-hood-preston-crossing",
+   "name": "Preston Crossing",
+   "bbox": [
+    -78.84874,
+    35.79764,
+    -78.84282,
+    35.80165
+   ],
+   "point": [
+    -78.84578,
+    35.79965
+   ]
+  },
+  {
+   "id": "cary-hood-preston-estates",
+   "name": "Preston Estates",
+   "bbox": [
+    -78.83996,
+    35.79715,
+    -78.83497,
+    35.80053
+   ],
+   "point": [
+    -78.83747,
+    35.79884
+   ]
+  },
+  {
+   "id": "cary-hood-preston-fairways",
+   "name": "Preston Fairways",
+   "bbox": [
+    -78.83169,
+    35.79015,
+    -78.82419,
+    35.79595
+   ],
+   "point": [
+    -78.82794,
+    35.79305
+   ]
+  },
+  {
+   "id": "cary-hood-preston-falls",
+   "name": "Preston Falls",
+   "bbox": [
+    -78.83217,
+    35.79776,
+    -78.83044,
+    35.80099
+   ],
+   "point": [
+    -78.8313,
+    35.79938
+   ]
+  },
+  {
+   "id": "cary-hood-preston-falls-villas",
+   "name": "Preston Falls Villas",
+   "bbox": [
+    -78.83218,
+    35.79535,
+    -78.8302,
+    35.79982
+   ],
+   "point": [
+    -78.83119,
+    35.79759
+   ]
+  },
+  {
+   "id": "cary-hood-preston-forest",
+   "name": "Preston Forest",
+   "bbox": [
+    -78.84276,
+    35.78649,
+    -78.83555,
+    35.79285
+   ],
+   "point": [
+    -78.83916,
+    35.78967
+   ]
+  },
+  {
+   "id": "cary-hood-preston-glen",
+   "name": "Preston Glen",
+   "bbox": [
+    -78.84205,
+    35.80135,
+    -78.83928,
+    35.80268
+   ],
+   "point": [
+    -78.84066,
+    35.80201
+   ]
+  },
+  {
+   "id": "cary-hood-preston-grande",
+   "name": "Preston Grande",
+   "bbox": [
+    -78.82886,
+    35.80286,
+    -78.823,
+    35.8068
+   ],
+   "point": [
+    -78.82593,
+    35.80483
+   ]
+  },
+  {
+   "id": "cary-hood-preston-grande-ii",
+   "name": "Preston Grande II",
+   "bbox": [
+    -78.82487,
+    35.79897,
+    -78.81491,
+    35.8048
+   ],
+   "point": [
+    -78.81989,
+    35.80189
+   ]
+  },
+  {
+   "id": "cary-hood-preston-greens",
+   "name": "Preston Greens",
+   "bbox": [
+    -78.83898,
+    35.79107,
+    -78.83424,
+    35.79516
+   ],
+   "point": [
+    -78.83661,
+    35.79312
+   ]
+  },
+  {
+   "id": "cary-hood-preston-highlands",
+   "name": "Preston Highlands",
+   "bbox": [
+    -78.82466,
+    35.79198,
+    -78.81961,
+    35.79723
+   ],
+   "point": [
+    -78.82213,
+    35.79461
+   ]
+  },
+  {
+   "id": "cary-hood-preston-lakestone",
+   "name": "Preston Lakestone",
+   "bbox": [
+    -78.83648,
+    35.80286,
+    -78.83373,
+    35.80548
+   ],
+   "point": [
+    -78.8351,
+    35.80417
+   ]
+  },
+  {
+   "id": "cary-hood-preston-links",
+   "name": "Preston Links",
+   "bbox": [
+    -78.84646,
+    35.80268,
+    -78.83858,
+    35.80937
+   ],
+   "point": [
+    -78.84252,
+    35.80603
+   ]
+  },
+  {
+   "id": "cary-hood-preston-meadows",
+   "name": "Preston Meadows",
+   "bbox": [
+    -78.84768,
+    35.80665,
+    -78.84254,
+    35.80964
+   ],
+   "point": [
+    -78.84511,
+    35.80814
+   ]
+  },
+  {
+   "id": "cary-hood-preston-meadowview",
+   "name": "Preston Meadowview",
+   "bbox": [
+    -78.84534,
+    35.80945,
+    -78.84109,
+    35.8111
+   ],
+   "point": [
+    -78.84321,
+    35.81028
+   ]
+  },
+  {
+   "id": "cary-hood-preston-oaks",
+   "name": "Preston Oaks",
+   "bbox": [
+    -78.82363,
+    35.78836,
+    -78.81981,
+    35.79258
+   ],
+   "point": [
+    -78.82172,
+    35.79047
+   ]
+  },
+  {
+   "id": "cary-hood-preston-pines",
+   "name": "Preston Pines",
+   "bbox": [
+    -78.84267,
+    35.80267,
+    -78.83891,
+    35.80533
+   ],
+   "point": [
+    -78.84079,
+    35.804
+   ]
+  },
+  {
+   "id": "cary-hood-preston-plantation",
+   "name": "Preston Plantation",
+   "bbox": [
+    -78.83866,
+    35.80734,
+    -78.83163,
+    35.80981
+   ],
+   "point": [
+    -78.83515,
+    35.80858
+   ]
+  },
+  {
+   "id": "cary-hood-preston-point",
+   "name": "Preston Point",
+   "bbox": [
+    -78.84476,
+    35.79303,
+    -78.83894,
+    35.79939
+   ],
+   "point": [
+    -78.84185,
+    35.79621
+   ]
+  },
+  {
+   "id": "cary-hood-preston-ponds-east",
+   "name": "Preston Ponds East",
+   "bbox": [
+    -78.84307,
+    35.79918,
+    -78.83926,
+    35.8016
+   ],
+   "point": [
+    -78.84116,
+    35.80039
+   ]
+  },
+  {
+   "id": "cary-hood-preston-retreat",
+   "name": "Preston Retreat",
+   "bbox": [
+    -78.84845,
+    35.80162,
+    -78.84479,
+    35.80343
+   ],
+   "point": [
+    -78.84662,
+    35.80253
+   ]
+  },
+  {
+   "id": "cary-hood-preston-trace",
+   "name": "Preston Trace",
+   "bbox": [
+    -78.83968,
+    35.79549,
+    -78.83652,
+    35.80497
+   ],
+   "point": [
+    -78.8381,
+    35.80023
+   ]
+  },
+  {
+   "id": "cary-hood-preston-trails",
+   "name": "Preston Trails",
+   "bbox": [
+    -78.84189,
+    35.80473,
+    -78.83843,
+    35.80755
+   ],
+   "point": [
+    -78.84016,
+    35.80614
+   ]
+  },
+  {
+   "id": "cary-hood-preston-village",
+   "name": "Preston Village",
+   "bbox": [
+    -78.85885,
+    35.80153,
+    -78.84851,
+    35.80975
+   ],
+   "point": [
+    -78.85368,
+    35.80564
+   ]
+  },
+  {
+   "id": "cary-hood-preston-village-north",
+   "name": "Preston Village North",
+   "bbox": [
+    -78.86162,
+    35.80376,
+    -78.84792,
+    35.81503
+   ],
+   "point": [
+    -78.85477,
+    35.80939
+   ]
+  },
+  {
+   "id": "cary-hood-preston-wynds",
+   "name": "Preston Wynds",
+   "bbox": [
+    -78.82672,
+    35.79147,
+    -78.82338,
+    35.79339
+   ],
+   "point": [
+    -78.82505,
+    35.79243
+   ]
+  },
+  {
+   "id": "cary-hood-prestwick-place",
+   "name": "Prestwick Place",
+   "bbox": [
+    -78.79354,
+    35.73844,
+    -78.79038,
+    35.7405
+   ],
+   "point": [
+    -78.79196,
+    35.73947
+   ]
+  },
+  {
+   "id": "cary-hood-prestwyck",
+   "name": "Prestwyck",
+   "bbox": [
+    -78.75517,
+    35.75006,
+    -78.7524,
+    35.7532
+   ],
+   "point": [
+    -78.75378,
+    35.75163
+   ]
+  },
+  {
+   "id": "cary-hood-pritchett-farm",
+   "name": "Pritchett Farm",
+   "bbox": [
+    -78.74438,
+    35.73628,
+    -78.73826,
+    35.74081
+   ],
+   "point": [
+    -78.74132,
+    35.73855
+   ]
+  },
+  {
+   "id": "cary-hood-providence-at-yates-pond",
+   "name": "Providence at Yates Pond",
+   "bbox": [
+    -78.93699,
+    35.78368,
+    -78.92612,
+    35.79067
+   ],
+   "point": [
+    -78.93155,
+    35.78718
+   ]
+  },
+  {
+   "id": "cary-hood-providence-bluffs",
+   "name": "Providence Bluffs",
+   "bbox": [
+    -78.80271,
+    35.80652,
+    -78.80123,
+    35.80948
+   ],
+   "point": [
+    -78.80197,
+    35.808
+   ]
+  },
+  {
+   "id": "cary-hood-providence-commons",
+   "name": "Providence Commons",
+   "bbox": [
+    -78.84036,
+    35.78355,
+    -78.83606,
+    35.78811
+   ],
+   "point": [
+    -78.83821,
+    35.78583
+   ]
+  },
+  {
+   "id": "cary-hood-providence-place",
+   "name": "Providence Place",
+   "bbox": [
+    -78.85706,
+    35.85124,
+    -78.84342,
+    35.8604
+   ],
+   "point": [
+    -78.85024,
+    35.85582
+   ]
+  },
+  {
+   "id": "cary-hood-prynnwood",
+   "name": "Prynnwood",
+   "bbox": [
+    -78.76137,
+    35.80053,
+    -78.75855,
+    35.80167
+   ],
+   "point": [
+    -78.75996,
+    35.8011
+   ]
+  },
+  {
+   "id": "cary-hood-queen-elizabeth-place",
+   "name": "Queen Elizabeth Place",
+   "bbox": [
+    -78.78424,
+    35.79446,
+    -78.78323,
+    35.79611
+   ],
+   "point": [
+    -78.78374,
+    35.79529
+   ]
+  },
+  {
+   "id": "cary-hood-queensferry-west",
+   "name": "Queensferry West",
+   "bbox": [
+    -78.80656,
+    35.73922,
+    -78.79811,
+    35.74464
+   ],
+   "point": [
+    -78.80233,
+    35.74193
+   ]
+  },
+  {
+   "id": "cary-hood-rainbow-estates-duplex",
+   "name": "Rainbow Estates Duplex",
+   "bbox": [
+    -78.76978,
+    35.78808,
+    -78.7684,
+    35.79021
+   ],
+   "point": [
+    -78.76909,
+    35.78915
+   ]
+  },
+  {
+   "id": "cary-hood-red-fox",
+   "name": "Red Fox",
+   "bbox": [
+    -78.82009,
+    35.77849,
+    -78.81746,
+    35.77987
+   ],
+   "point": [
+    -78.81877,
+    35.77918
+   ]
+  },
+  {
+   "id": "cary-hood-regatta-at-twin-lakes",
+   "name": "Regatta At Twin Lakes",
+   "bbox": [
+    -78.84955,
+    35.82928,
+    -78.84745,
+    35.8317
+   ],
+   "point": [
+    -78.8485,
+    35.83049
+   ]
+  },
+  {
+   "id": "cary-hood-regency-park-estates",
+   "name": "Regency Park Estates",
+   "bbox": [
+    -78.79886,
+    35.71905,
+    -78.78923,
+    35.72545
+   ],
+   "point": [
+    -78.79405,
+    35.72225
+   ]
+  },
+  {
+   "id": "cary-hood-renaisance-estates-at-regency",
+   "name": "Renaisance Estates at Regency",
+   "bbox": [
+    -78.80242,
+    35.72182,
+    -78.79553,
+    35.72619
+   ],
+   "point": [
+    -78.79897,
+    35.72401
+   ]
+  },
+  {
+   "id": "cary-hood-renaissance-cottages-regency",
+   "name": "Renaissance Cottages @ Regency",
+   "bbox": [
+    -78.81251,
+    35.72312,
+    -78.80396,
+    35.72995
+   ],
+   "point": [
+    -78.80823,
+    35.72654
+   ]
+  },
+  {
+   "id": "cary-hood-renaissance-manors-at-regency",
+   "name": "Renaissance Manors at Regency",
+   "bbox": [
+    -78.80447,
+    35.72256,
+    -78.79987,
+    35.72814
+   ],
+   "point": [
+    -78.80217,
+    35.72535
+   ]
+  },
+  {
+   "id": "cary-hood-reserve-at-wackena-subdivision",
+   "name": "Reserve at Wackena Subdivision",
+   "bbox": [
+    -78.88927,
+    35.81252,
+    -78.87865,
+    35.81949
+   ],
+   "point": [
+    -78.88396,
+    35.81601
+   ]
+  },
+  {
+   "id": "cary-hood-ridgecrest",
+   "name": "Ridgecrest",
+   "bbox": [
+    -78.79046,
+    35.78349,
+    -78.78984,
+    35.78394
+   ],
+   "point": [
+    -78.79015,
+    35.78372
+   ]
+  },
+  {
+   "id": "cary-hood-ridgefield-farms",
+   "name": "Ridgefield Farms",
+   "bbox": [
+    -78.90001,
+    35.82963,
+    -78.89307,
+    35.83689
+   ],
+   "point": [
+    -78.89654,
+    35.83326
+   ]
+  },
+  {
+   "id": "cary-hood-ridgefield-place",
+   "name": "Ridgefield Place",
+   "bbox": [
+    -78.89315,
+    35.83289,
+    -78.89117,
+    35.83674
+   ],
+   "point": [
+    -78.89216,
+    35.83482
+   ]
+  },
+  {
+   "id": "cary-hood-ridgemont",
+   "name": "Ridgemont",
+   "bbox": [
+    -78.83964,
+    35.81848,
+    -78.83631,
+    35.82246
+   ],
+   "point": [
+    -78.83797,
+    35.82047
+   ]
+  },
+  {
+   "id": "cary-hood-ridgepath",
+   "name": "Ridgepath",
+   "bbox": [
+    -78.7759,
+    35.74994,
+    -78.77164,
+    35.75447
+   ],
+   "point": [
+    -78.77377,
+    35.75221
+   ]
+  },
+  {
+   "id": "cary-hood-ridges-of-northwoods",
+   "name": "Ridges of Northwoods",
+   "bbox": [
+    -78.78871,
+    35.7982,
+    -78.78516,
+    35.80098
+   ],
+   "point": [
+    -78.78693,
+    35.79959
+   ]
+  },
+  {
+   "id": "cary-hood-riggsbee-farm",
+   "name": "Riggsbee Farm",
+   "bbox": [
+    -78.85663,
+    35.79239,
+    -78.84753,
+    35.79788
+   ],
+   "point": [
+    -78.85208,
+    35.79514
+   ]
+  },
+  {
+   "id": "cary-hood-riverwalk-townhomes",
+   "name": "Riverwalk Townhomes",
+   "bbox": [
+    -78.80186,
+    35.76356,
+    -78.79858,
+    35.76597
+   ],
+   "point": [
+    -78.80022,
+    35.76476
+   ]
+  },
+  {
+   "id": "cary-hood-rochelle-road-subdivision",
+   "name": "Rochelle Road Subdivision",
+   "bbox": [
+    -78.79787,
+    35.81,
+    -78.79491,
+    35.81173
+   ],
+   "point": [
+    -78.79639,
+    35.81087
+   ]
+  },
+  {
+   "id": "cary-hood-rockhampton",
+   "name": "Rockhampton",
+   "bbox": [
+    -78.82404,
+    35.76967,
+    -78.8212,
+    35.77096
+   ],
+   "point": [
+    -78.82262,
+    35.77031
+   ]
+  },
+  {
+   "id": "cary-hood-rosewall-twnhms-at-wimbledon",
+   "name": "Rosewall Twnhms at Wimbledon",
+   "bbox": [
+    -78.78055,
+    35.75059,
+    -78.77799,
+    35.7522
+   ],
+   "point": [
+    -78.77927,
+    35.7514
+   ]
+  },
+  {
+   "id": "cary-hood-royal-oaks",
+   "name": "Royal Oaks",
+   "bbox": [
+    -78.78171,
+    35.80389,
+    -78.76747,
+    35.81012
+   ],
+   "point": [
+    -78.77459,
+    35.80701
+   ]
+  },
+  {
+   "id": "cary-hood-royal-ridge",
+   "name": "Royal Ridge",
+   "bbox": [
+    -78.80714,
+    35.7517,
+    -78.79576,
+    35.75566
+   ],
+   "point": [
+    -78.80145,
+    35.75368
+   ]
+  },
+  {
+   "id": "cary-hood-russell-hills",
+   "name": "Russell Hills",
+   "bbox": [
+    -78.79554,
+    35.77456,
+    -78.78454,
+    35.78356
+   ],
+   "point": [
+    -78.79004,
+    35.77906
+   ]
+  },
+  {
+   "id": "cary-hood-samuels-keep-townhomes",
+   "name": "Samuels Keep Townhomes",
+   "bbox": [
+    -78.79459,
+    35.7829,
+    -78.79222,
+    35.78623
+   ],
+   "point": [
+    -78.79341,
+    35.78457
+   ]
+  },
+  {
+   "id": "cary-hood-saratoga-orchard-park",
+   "name": "Saratoga Orchard Park",
+   "bbox": [
+    -78.8059,
+    35.78427,
+    -78.80296,
+    35.78739
+   ],
+   "point": [
+    -78.80443,
+    35.78583
+   ]
+  },
+  {
+   "id": "cary-hood-saratoga-park",
+   "name": "Saratoga Park",
+   "bbox": [
+    -78.83128,
+    35.77332,
+    -78.8274,
+    35.7788
+   ],
+   "point": [
+    -78.82934,
+    35.77606
+   ]
+  },
+  {
+   "id": "cary-hood-savaan-subdivision",
+   "name": "Savaan Subdivision",
+   "bbox": [
+    -78.85915,
+    35.82101,
+    -78.85199,
+    35.83064
+   ],
+   "point": [
+    -78.85557,
+    35.82583
+   ]
+  },
+  {
+   "id": "cary-hood-savannah",
+   "name": "Savannah",
+   "bbox": [
+    -78.8364,
+    35.81655,
+    -78.83264,
+    35.82238
+   ],
+   "point": [
+    -78.83452,
+    35.81947
+   ]
+  },
+  {
+   "id": "cary-hood-savon-heights",
+   "name": "Savon Heights",
+   "bbox": [
+    -78.80246,
+    35.76964,
+    -78.79418,
+    35.77533
+   ],
+   "point": [
+    -78.79832,
+    35.77249
+   ]
+  },
+  {
+   "id": "cary-hood-saxonbury-singh",
+   "name": "Saxonbury Singh",
+   "bbox": [
+    -78.9074,
+    35.77829,
+    -78.90336,
+    35.7816
+   ],
+   "point": [
+    -78.90538,
+    35.77995
+   ]
+  },
+  {
+   "id": "cary-hood-scottish-hills",
+   "name": "Scottish Hills",
+   "bbox": [
+    -78.81587,
+    35.7551,
+    -78.79928,
+    35.7699
+   ],
+   "point": [
+    -78.80757,
+    35.7625
+   ]
+  },
+  {
+   "id": "cary-hood-seal-harbor-at-twin-lakes",
+   "name": "Seal Harbor At Twin Lakes",
+   "bbox": [
+    -78.85169,
+    35.8225,
+    -78.84111,
+    35.83312
+   ],
+   "point": [
+    -78.8464,
+    35.82781
+   ]
+  },
+  {
+   "id": "cary-hood-sedgebrook-apartments",
+   "name": "Sedgebrook Apartments",
+   "bbox": [
+    -78.78677,
+    35.76252,
+    -78.78606,
+    35.76483
+   ],
+   "point": [
+    -78.78642,
+    35.76368
+   ]
+  },
+  {
+   "id": "cary-hood-sedgefield",
+   "name": "Sedgefield",
+   "bbox": [
+    -78.88054,
+    35.81222,
+    -78.87632,
+    35.81692
+   ],
+   "point": [
+    -78.87843,
+    35.81457
+   ]
+  },
+  {
+   "id": "cary-hood-sequoia-creek-developments",
+   "name": "Sequoia Creek Developments",
+   "bbox": [
+    -78.92254,
+    35.83846,
+    -78.91885,
+    35.83978
+   ],
+   "point": [
+    -78.92069,
+    35.83912
+   ]
+  },
+  {
+   "id": "cary-hood-serving-cup",
+   "name": "Serving Cup",
+   "bbox": [
+    -78.87468,
+    35.78635,
+    -78.87363,
+    35.78723
+   ],
+   "point": [
+    -78.87415,
+    35.78679
+   ]
+  },
+  {
+   "id": "cary-hood-shadow-creek",
+   "name": "Shadow Creek",
+   "bbox": [
+    -78.93417,
+    35.78003,
+    -78.93065,
+    35.7837
+   ],
+   "point": [
+    -78.93241,
+    35.78186
+   ]
+  },
+  {
+   "id": "cary-hood-sharma-subdivision",
+   "name": "Sharma Subdivision",
+   "bbox": [
+    -78.80773,
+    35.80861,
+    -78.80706,
+    35.80905
+   ],
+   "point": [
+    -78.8074,
+    35.80883
+   ]
+  },
+  {
+   "id": "cary-hood-sheldon-park-morrisville",
+   "name": "Sheldon Park (Morrisville)",
+   "bbox": [
+    -78.8094,
+    35.80862,
+    -78.80767,
+    35.81118
+   ],
+   "point": [
+    -78.80854,
+    35.8099
+   ]
+  },
+  {
+   "id": "cary-hood-shennandoah",
+   "name": "Shennandoah",
+   "bbox": [
+    -78.8345,
+    35.77038,
+    -78.82943,
+    35.77455
+   ],
+   "point": [
+    -78.83196,
+    35.77246
+   ]
+  },
+  {
+   "id": "cary-hood-sherborne",
+   "name": "Sherborne",
+   "bbox": [
+    -78.84819,
+    35.78004,
+    -78.83997,
+    35.78384
+   ],
+   "point": [
+    -78.84408,
+    35.78194
+   ]
+  },
+  {
+   "id": "cary-hood-sherwood-at-regency",
+   "name": "Sherwood at Regency",
+   "bbox": [
+    -78.80523,
+    35.71297,
+    -78.80147,
+    35.71535
+   ],
+   "point": [
+    -78.80335,
+    35.71416
+   ]
+  },
+  {
+   "id": "cary-hood-sherwood-greens",
+   "name": "Sherwood Greens",
+   "bbox": [
+    -78.8535,
+    35.76726,
+    -78.84451,
+    35.77075
+   ],
+   "point": [
+    -78.84901,
+    35.76901
+   ]
+  },
+  {
+   "id": "cary-hood-shiloh-grove",
+   "name": "Shiloh Grove",
+   "bbox": [
+    -78.85072,
+    35.8478,
+    -78.8425,
+    35.85235
+   ],
+   "point": [
+    -78.84661,
+    35.85008
+   ]
+  },
+  {
+   "id": "cary-hood-silver-creek",
+   "name": "Silver Creek",
+   "bbox": [
+    -78.80376,
+    35.80415,
+    -78.79576,
+    35.81019
+   ],
+   "point": [
+    -78.79976,
+    35.80717
+   ]
+  },
+  {
+   "id": "cary-hood-silver-grove",
+   "name": "Silver Grove",
+   "bbox": [
+    -78.80467,
+    35.80127,
+    -78.80143,
+    35.80423
+   ],
+   "point": [
+    -78.80305,
+    35.80275
+   ]
+  },
+  {
+   "id": "cary-hood-silver-oaks",
+   "name": "Silver Oaks",
+   "bbox": [
+    -78.804,
+    35.8094,
+    -78.79771,
+    35.81598
+   ],
+   "point": [
+    -78.80085,
+    35.81269
+   ]
+  },
+  {
+   "id": "cary-hood-silvercliff",
+   "name": "Silvercliff",
+   "bbox": [
+    -78.79186,
+    35.81449,
+    -78.78628,
+    35.81776
+   ],
+   "point": [
+    -78.78907,
+    35.81613
+   ]
+  },
+  {
+   "id": "cary-hood-silvercrest",
+   "name": "Silvercrest",
+   "bbox": [
+    -78.79481,
+    35.81552,
+    -78.79173,
+    35.81804
+   ],
+   "point": [
+    -78.79327,
+    35.81678
+   ]
+  },
+  {
+   "id": "cary-hood-silvercrest-ii",
+   "name": "Silvercrest II",
+   "bbox": [
+    -78.797,
+    35.81353,
+    -78.79318,
+    35.81656
+   ],
+   "point": [
+    -78.79509,
+    35.81505
+   ]
+  },
+  {
+   "id": "cary-hood-silverlake",
+   "name": "Silverlake",
+   "bbox": [
+    -78.80915,
+    35.80946,
+    -78.80197,
+    35.814
+   ],
+   "point": [
+    -78.80556,
+    35.81173
+   ]
+  },
+  {
+   "id": "cary-hood-silverridge",
+   "name": "Silverridge",
+   "bbox": [
+    -78.79168,
+    35.81731,
+    -78.7881,
+    35.8192
+   ],
+   "point": [
+    -78.78989,
+    35.81826
+   ]
+  },
+  {
+   "id": "cary-hood-somerset",
+   "name": "Somerset",
+   "bbox": [
+    -78.86969,
+    35.79062,
+    -78.86466,
+    35.79611
+   ],
+   "point": [
+    -78.86717,
+    35.79336
+   ]
+  },
+  {
+   "id": "cary-hood-south-chase",
+   "name": "South Chase",
+   "bbox": [
+    -78.81388,
+    35.71678,
+    -78.80912,
+    35.72109
+   ],
+   "point": [
+    -78.8115,
+    35.71894
+   ]
+  },
+  {
+   "id": "cary-hood-southbridge",
+   "name": "Southbridge",
+   "bbox": [
+    -78.91178,
+    35.80411,
+    -78.90308,
+    35.81024
+   ],
+   "point": [
+    -78.90743,
+    35.80718
+   ]
+  },
+  {
+   "id": "cary-hood-southerlyn",
+   "name": "Southerlyn",
+   "bbox": [
+    -78.90357,
+    35.78407,
+    -78.89402,
+    35.79008
+   ],
+   "point": [
+    -78.8988,
+    35.78708
+   ]
+  },
+  {
+   "id": "cary-hood-southwick",
+   "name": "Southwick",
+   "bbox": [
+    -78.84659,
+    35.7766,
+    -78.84311,
+    35.78087
+   ],
+   "point": [
+    -78.84485,
+    35.77873
+   ]
+  },
+  {
+   "id": "cary-hood-springbrooke",
+   "name": "Springbrooke",
+   "bbox": [
+    -78.79472,
+    35.80993,
+    -78.78733,
+    35.81666
+   ],
+   "point": [
+    -78.79102,
+    35.81329
+   ]
+  },
+  {
+   "id": "cary-hood-stanton-place",
+   "name": "Stanton Place",
+   "bbox": [
+    -78.78588,
+    35.70125,
+    -78.78416,
+    35.71047
+   ],
+   "point": [
+    -78.78502,
+    35.70586
+   ]
+  },
+  {
+   "id": "cary-hood-sterling-at-kildaire-farms",
+   "name": "Sterling at Kildaire Farms",
+   "bbox": [
+    -78.80263,
+    35.76351,
+    -78.79574,
+    35.76893
+   ],
+   "point": [
+    -78.79918,
+    35.76622
+   ]
+  },
+  {
+   "id": "cary-hood-stonebridge",
+   "name": "Stonebridge",
+   "bbox": [
+    -78.79494,
+    35.69675,
+    -78.78879,
+    35.70134
+   ],
+   "point": [
+    -78.79186,
+    35.69905
+   ]
+  },
+  {
+   "id": "cary-hood-stonebridge-mf",
+   "name": "Stonebridge MF",
+   "bbox": [
+    -78.79159,
+    35.7011,
+    -78.78863,
+    35.70286
+   ],
+   "point": [
+    -78.79011,
+    35.70198
+   ]
+  },
+  {
+   "id": "cary-hood-stonecrest",
+   "name": "Stonecrest",
+   "bbox": [
+    -78.84749,
+    35.7667,
+    -78.84321,
+    35.76987
+   ],
+   "point": [
+    -78.84535,
+    35.76829
+   ]
+  },
+  {
+   "id": "cary-hood-stonehaven",
+   "name": "Stonehaven",
+   "bbox": [
+    -78.7715,
+    35.75589,
+    -78.7655,
+    35.75953
+   ],
+   "point": [
+    -78.7685,
+    35.75771
+   ]
+  },
+  {
+   "id": "cary-hood-stonerose",
+   "name": "Stonerose",
+   "bbox": [
+    -78.73333,
+    35.73829,
+    -78.7286,
+    35.74131
+   ],
+   "point": [
+    -78.73096,
+    35.7398
+   ]
+  },
+  {
+   "id": "cary-hood-stonewater",
+   "name": "Stonewater",
+   "bbox": [
+    -78.90376,
+    35.84754,
+    -78.89486,
+    35.85073
+   ],
+   "point": [
+    -78.89931,
+    35.84914
+   ]
+  },
+  {
+   "id": "cary-hood-stoneybrook-estates",
+   "name": "Stoneybrook Estates",
+   "bbox": [
+    -78.77778,
+    35.76271,
+    -78.77032,
+    35.76912
+   ],
+   "point": [
+    -78.77405,
+    35.76592
+   ]
+  },
+  {
+   "id": "cary-hood-storm-court",
+   "name": "Storm Court",
+   "bbox": [
+    -78.77283,
+    35.79308,
+    -78.7717,
+    35.79409
+   ],
+   "point": [
+    -78.77226,
+    35.79359
+   ]
+  },
+  {
+   "id": "cary-hood-strathmoor",
+   "name": "Strathmoor",
+   "bbox": [
+    -78.75728,
+    35.73514,
+    -78.75295,
+    35.7385
+   ],
+   "point": [
+    -78.75511,
+    35.73682
+   ]
+  },
+  {
+   "id": "cary-hood-strathmore-of-cary-triplex",
+   "name": "Strathmore of Cary Triplex",
+   "bbox": [
+    -78.80044,
+    35.77458,
+    -78.79523,
+    35.77973
+   ],
+   "point": [
+    -78.79783,
+    35.77716
+   ]
+  },
+  {
+   "id": "cary-hood-summer-pointe",
+   "name": "Summer Pointe",
+   "bbox": [
+    -78.77464,
+    35.73637,
+    -78.77019,
+    35.73746
+   ],
+   "point": [
+    -78.77241,
+    35.73691
+   ]
+  },
+  {
+   "id": "cary-hood-summer-ridge-townhomes",
+   "name": "Summer Ridge Townhomes",
+   "bbox": [
+    -78.78851,
+    35.7926,
+    -78.78731,
+    35.79378
+   ],
+   "point": [
+    -78.78791,
+    35.79319
+   ]
+  },
+  {
+   "id": "cary-hood-summerwinds",
+   "name": "Summerwinds",
+   "bbox": [
+    -78.7761,
+    35.73745,
+    -78.76364,
+    35.74735
+   ],
+   "point": [
+    -78.76987,
+    35.7424
+   ]
+  },
+  {
+   "id": "cary-hood-sunset-hills",
+   "name": "Sunset Hills",
+   "bbox": [
+    -78.79457,
+    35.78805,
+    -78.79099,
+    35.79237
+   ],
+   "point": [
+    -78.79278,
+    35.79021
+   ]
+  },
+  {
+   "id": "cary-hood-sunset-terrace",
+   "name": "Sunset Terrace",
+   "bbox": [
+    -78.79227,
+    35.794,
+    -78.78973,
+    35.79602
+   ],
+   "point": [
+    -78.791,
+    35.79501
+   ]
+  },
+  {
+   "id": "cary-hood-sussex",
+   "name": "Sussex",
+   "bbox": [
+    -78.81697,
+    35.7663,
+    -78.81498,
+    35.76969
+   ],
+   "point": [
+    -78.81598,
+    35.768
+   ]
+  },
+  {
+   "id": "cary-hood-swallow-hill",
+   "name": "Swallow Hill",
+   "bbox": [
+    -78.82754,
+    35.77118,
+    -78.8235,
+    35.77568
+   ],
+   "point": [
+    -78.82552,
+    35.77343
+   ]
+  },
+  {
+   "id": "cary-hood-talton-place",
+   "name": "Talton Place",
+   "bbox": [
+    -78.77498,
+    35.80813,
+    -78.772,
+    35.80926
+   ],
+   "point": [
+    -78.77349,
+    35.8087
+   ]
+  },
+  {
+   "id": "cary-hood-tanglewood",
+   "name": "Tanglewood",
+   "bbox": [
+    -78.76982,
+    35.76556,
+    -78.76419,
+    35.77327
+   ],
+   "point": [
+    -78.767,
+    35.76941
+   ]
+  },
+  {
+   "id": "cary-hood-tatton-place",
+   "name": "Tatton Place",
+   "bbox": [
+    -78.86069,
+    35.76709,
+    -78.85001,
+    35.77157
+   ],
+   "point": [
+    -78.85535,
+    35.76933
+   ]
+  },
+  {
+   "id": "cary-hood-taylors-pond",
+   "name": "Taylors Pond",
+   "bbox": [
+    -78.7976,
+    35.79136,
+    -78.78974,
+    35.79631
+   ],
+   "point": [
+    -78.79367,
+    35.79384
+   ]
+  },
+  {
+   "id": "cary-hood-terrace-at-breckenridge",
+   "name": "Terrace At Breckenridge",
+   "bbox": [
+    -78.87484,
+    35.83748,
+    -78.86155,
+    35.84171
+   ],
+   "point": [
+    -78.86819,
+    35.8396
+   ]
+  },
+  {
+   "id": "cary-hood-terracotta-at-stonewater",
+   "name": "Terracotta at Stonewater",
+   "bbox": [
+    -78.9059,
+    35.84235,
+    -78.90308,
+    35.84508
+   ],
+   "point": [
+    -78.90449,
+    35.84372
+   ]
+  },
+  {
+   "id": "cary-hood-terrazo-at-stonewater",
+   "name": "Terrazo at Stonewater",
+   "bbox": [
+    -78.90915,
+    35.8449,
+    -78.90321,
+    35.85027
+   ],
+   "point": [
+    -78.90618,
+    35.84759
+   ]
+  },
+  {
+   "id": "cary-hood-terrington",
+   "name": "Terrington",
+   "bbox": [
+    -78.74201,
+    35.73076,
+    -78.73659,
+    35.73365
+   ],
+   "point": [
+    -78.7393,
+    35.7322
+   ]
+  },
+  {
+   "id": "cary-hood-thamesford",
+   "name": "Thamesford",
+   "bbox": [
+    -78.82668,
+    35.7697,
+    -78.82396,
+    35.7712
+   ],
+   "point": [
+    -78.82532,
+    35.77045
+   ]
+  },
+  {
+   "id": "cary-hood-the-arbor-at-wimbledon",
+   "name": "The Arbor at Wimbledon",
+   "bbox": [
+    -78.78278,
+    35.74736,
+    -78.78097,
+    35.75091
+   ],
+   "point": [
+    -78.78187,
+    35.74913
+   ]
+  },
+  {
+   "id": "cary-hood-the-bluffs-at-regency",
+   "name": "The Bluffs at Regency",
+   "bbox": [
+    -78.79101,
+    35.72486,
+    -78.78921,
+    35.72629
+   ],
+   "point": [
+    -78.79011,
+    35.72558
+   ]
+  },
+  {
+   "id": "cary-hood-the-bluffs-of-kildaire",
+   "name": "The Bluffs of Kildaire",
+   "bbox": [
+    -78.79144,
+    35.71898,
+    -78.78674,
+    35.72086
+   ],
+   "point": [
+    -78.78909,
+    35.71992
+   ]
+  },
+  {
+   "id": "cary-hood-the-courtyards-of-cary",
+   "name": "The Courtyards of Cary",
+   "bbox": [
+    -78.90399,
+    35.82708,
+    -78.90103,
+    35.82818
+   ],
+   "point": [
+    -78.90251,
+    35.82763
+   ]
+  },
+  {
+   "id": "cary-hood-the-coventry",
+   "name": "The Coventry",
+   "bbox": [
+    -78.78279,
+    35.75119,
+    -78.78066,
+    35.75448
+   ],
+   "point": [
+    -78.78172,
+    35.75284
+   ]
+  },
+  {
+   "id": "cary-hood-the-coves-townhomes",
+   "name": "The Coves Townhomes",
+   "bbox": [
+    -78.76433,
+    35.75868,
+    -78.76119,
+    35.76917
+   ],
+   "point": [
+    -78.76276,
+    35.76393
+   ]
+  },
+  {
+   "id": "cary-hood-the-creeks-at-weston",
+   "name": "The Creeks At Weston",
+   "bbox": [
+    -78.81559,
+    35.81122,
+    -78.81056,
+    35.81535
+   ],
+   "point": [
+    -78.81307,
+    35.81329
+   ]
+  },
+  {
+   "id": "cary-hood-the-estates-at-montvale",
+   "name": "The Estates at Montvale",
+   "bbox": [
+    -78.92472,
+    35.79786,
+    -78.92221,
+    35.79995
+   ],
+   "point": [
+    -78.92346,
+    35.79891
+   ]
+  },
+  {
+   "id": "cary-hood-the-estates-at-yates-pond-subdivision",
+   "name": "The Estates at Yates Pond Subdivision",
+   "bbox": [
+    -78.92892,
+    35.78824,
+    -78.92209,
+    35.79424
+   ],
+   "point": [
+    -78.9255,
+    35.79124
+   ]
+  },
+  {
+   "id": "cary-hood-the-estates-at-young-landing",
+   "name": "The Estates at Young Landing",
+   "bbox": [
+    -78.81308,
+    35.77205,
+    -78.80662,
+    35.77489
+   ],
+   "point": [
+    -78.80985,
+    35.77347
+   ]
+  },
+  {
+   "id": "cary-hood-the-forest",
+   "name": "The Forest",
+   "bbox": [
+    -78.82066,
+    35.76568,
+    -78.81692,
+    35.76966
+   ],
+   "point": [
+    -78.81879,
+    35.76767
+   ]
+  },
+  {
+   "id": "cary-hood-the-greens-of-lochmere",
+   "name": "The Greens of Lochmere",
+   "bbox": [
+    -78.76781,
+    35.72272,
+    -78.76425,
+    35.72535
+   ],
+   "point": [
+    -78.76603,
+    35.72404
+   ]
+  },
+  {
+   "id": "cary-hood-the-highlands",
+   "name": "The Highlands",
+   "bbox": [
+    -78.82516,
+    35.75405,
+    -78.8116,
+    35.75896
+   ],
+   "point": [
+    -78.81838,
+    35.75651
+   ]
+  },
+  {
+   "id": "cary-hood-the-landings-at-pine-creek",
+   "name": "The Landings At Pine Creek",
+   "bbox": [
+    -78.79595,
+    35.7668,
+    -78.7923,
+    35.76841
+   ],
+   "point": [
+    -78.79413,
+    35.76761
+   ]
+  },
+  {
+   "id": "cary-hood-the-lawns",
+   "name": "The Lawns",
+   "bbox": [
+    -78.78222,
+    35.7467,
+    -78.77567,
+    35.75448
+   ],
+   "point": [
+    -78.77894,
+    35.75059
+   ]
+  },
+  {
+   "id": "cary-hood-the-mews-at-greystone",
+   "name": "The Mews at Greystone",
+   "bbox": [
+    -78.90211,
+    35.80449,
+    -78.8988,
+    35.80635
+   ],
+   "point": [
+    -78.90045,
+    35.80542
+   ]
+  },
+  {
+   "id": "cary-hood-the-oaks-at-highcroft",
+   "name": "The Oaks at Highcroft",
+   "bbox": [
+    -78.88241,
+    35.80266,
+    -78.8766,
+    35.81217
+   ],
+   "point": [
+    -78.87842,
+    35.8061
+   ]
+  },
+  {
+   "id": "cary-hood-the-overlook",
+   "name": "The Overlook",
+   "bbox": [
+    -78.88672,
+    35.79173,
+    -78.8827,
+    35.79346
+   ],
+   "point": [
+    -78.88471,
+    35.7926
+   ]
+  },
+  {
+   "id": "cary-hood-the-park-apartments",
+   "name": "The Park Apartments",
+   "bbox": [
+    -78.77911,
+    35.72859,
+    -78.77371,
+    35.7372
+   ],
+   "point": [
+    -78.77641,
+    35.7329
+   ]
+  },
+  {
+   "id": "cary-hood-the-racquet-club",
+   "name": "The Racquet Club",
+   "bbox": [
+    -78.77974,
+    35.75075,
+    -78.77722,
+    35.75375
+   ],
+   "point": [
+    -78.77848,
+    35.75225
+   ]
+  },
+  {
+   "id": "cary-hood-the-ranches",
+   "name": "The Ranches",
+   "bbox": [
+    -78.82171,
+    35.76415,
+    -78.81697,
+    35.76628
+   ],
+   "point": [
+    -78.81934,
+    35.76522
+   ]
+  },
+  {
+   "id": "cary-hood-the-reserve",
+   "name": "The Reserve",
+   "bbox": [
+    -78.88674,
+    35.79273,
+    -78.87079,
+    35.7994
+   ],
+   "point": [
+    -78.87876,
+    35.79607
+   ]
+  },
+  {
+   "id": "cary-hood-the-reserve-at-cary-park",
+   "name": "The Reserve at Cary Park",
+   "bbox": [
+    -78.90045,
+    35.81911,
+    -78.89801,
+    35.82271
+   ],
+   "point": [
+    -78.89923,
+    35.82091
+   ]
+  },
+  {
+   "id": "cary-hood-the-retreat-at-reedy-creek",
+   "name": "The Retreat at Reedy Creek",
+   "bbox": [
+    -78.76868,
+    35.80506,
+    -78.76583,
+    35.80615
+   ],
+   "point": [
+    -78.76726,
+    35.80561
+   ]
+  },
+  {
+   "id": "cary-hood-the-townes-at-davis-square",
+   "name": "The Townes at Davis Square",
+   "bbox": [
+    -78.85137,
+    35.78249,
+    -78.84739,
+    35.78598
+   ],
+   "point": [
+    -78.84938,
+    35.78424
+   ]
+  },
+  {
+   "id": "cary-hood-the-townes-at-jamison-park",
+   "name": "The Townes at Jamison Park",
+   "bbox": [
+    -78.7646,
+    35.66986,
+    -78.76197,
+    35.67172
+   ],
+   "point": [
+    -78.76328,
+    35.67079
+   ]
+  },
+  {
+   "id": "cary-hood-thornewood",
+   "name": "Thornewood",
+   "bbox": [
+    -78.77612,
+    35.74172,
+    -78.77144,
+    35.74442
+   ],
+   "point": [
+    -78.77378,
+    35.74307
+   ]
+  },
+  {
+   "id": "cary-hood-timberridge",
+   "name": "Timberridge",
+   "bbox": [
+    -78.78172,
+    35.74953,
+    -78.77999,
+    35.75097
+   ],
+   "point": [
+    -78.78085,
+    35.75025
+   ]
+  },
+  {
+   "id": "cary-hood-toscana",
+   "name": "Toscana",
+   "bbox": [
+    -78.90161,
+    35.78937,
+    -78.89663,
+    35.79431
+   ],
+   "point": [
+    -78.89912,
+    35.79184
+   ]
+  },
+  {
+   "id": "cary-hood-town-hall-commons",
+   "name": "Town Hall Commons",
+   "bbox": [
+    -78.84925,
+    35.83339,
+    -78.84632,
+    35.83752
+   ],
+   "point": [
+    -78.84778,
+    35.83545
+   ]
+  },
+  {
+   "id": "cary-hood-town-hall-terraces",
+   "name": "Town Hall Terraces",
+   "bbox": [
+    -78.84645,
+    35.83063,
+    -78.84219,
+    35.83431
+   ],
+   "point": [
+    -78.84432,
+    35.83247
+   ]
+  },
+  {
+   "id": "cary-hood-town-station-apartments-and-lofts",
+   "name": "Town Station Apartments & Lofts",
+   "bbox": [
+    -78.80724,
+    35.77125,
+    -78.8038,
+    35.77465
+   ],
+   "point": [
+    -78.80552,
+    35.77295
+   ]
+  },
+  {
+   "id": "cary-hood-townes-at-amberly",
+   "name": "Townes at Amberly",
+   "bbox": [
+    -78.90785,
+    35.83769,
+    -78.90401,
+    35.84083
+   ],
+   "point": [
+    -78.90593,
+    35.83926
+   ]
+  },
+  {
+   "id": "cary-hood-townes-at-mills-park",
+   "name": "Townes at Mills Park",
+   "bbox": [
+    -78.90567,
+    35.81011,
+    -78.90355,
+    35.81257
+   ],
+   "point": [
+    -78.90461,
+    35.81134
+   ]
+  },
+  {
+   "id": "cary-hood-townes-at-page-square",
+   "name": "Townes at Page Square",
+   "bbox": [
+    -78.77588,
+    35.79057,
+    -78.76921,
+    35.79584
+   ],
+   "point": [
+    -78.77255,
+    35.79321
+   ]
+  },
+  {
+   "id": "cary-hood-townes-at-stonewater",
+   "name": "Townes at Stonewater",
+   "bbox": [
+    -78.90198,
+    35.84603,
+    -78.89897,
+    35.85044
+   ],
+   "point": [
+    -78.90047,
+    35.84824
+   ]
+  },
+  {
+   "id": "cary-hood-townes-at-weston",
+   "name": "Townes at Weston",
+   "bbox": [
+    -78.8178,
+    35.81134,
+    -78.81431,
+    35.81278
+   ],
+   "point": [
+    -78.81606,
+    35.81206
+   ]
+  },
+  {
+   "id": "cary-hood-townes-at-willow-park",
+   "name": "Townes at Willow Park",
+   "bbox": [
+    -78.86834,
+    35.83104,
+    -78.86191,
+    35.83436
+   ],
+   "point": [
+    -78.86513,
+    35.8327
+   ]
+  },
+  {
+   "id": "cary-hood-towns-of-madison",
+   "name": "Towns of Madison",
+   "bbox": [
+    -78.79061,
+    35.78737,
+    -78.78841,
+    35.78835
+   ],
+   "point": [
+    -78.78951,
+    35.78786
+   ]
+  },
+  {
+   "id": "cary-hood-tradition-at-stonewater",
+   "name": "Tradition at Stonewater",
+   "bbox": [
+    -78.8999,
+    35.84213,
+    -78.89488,
+    35.84878
+   ],
+   "point": [
+    -78.89739,
+    35.84546
+   ]
+  },
+  {
+   "id": "cary-hood-trafalgar",
+   "name": "Trafalgar",
+   "bbox": [
+    -78.82394,
+    35.77099,
+    -78.81881,
+    35.77563
+   ],
+   "point": [
+    -78.82137,
+    35.77331
+   ]
+  },
+  {
+   "id": "cary-hood-trappers-forest",
+   "name": "Trappers Forest",
+   "bbox": [
+    -78.811,
+    35.78046,
+    -78.80899,
+    35.78225
+   ],
+   "point": [
+    -78.80999,
+    35.78136
+   ]
+  },
+  {
+   "id": "cary-hood-trappers-run",
+   "name": "Trappers Run",
+   "bbox": [
+    -78.82013,
+    35.77669,
+    -78.80581,
+    35.78507
+   ],
+   "point": [
+    -78.81297,
+    35.78088
+   ]
+  },
+  {
+   "id": "cary-hood-travertine-place",
+   "name": "Travertine Place",
+   "bbox": [
+    -78.9148,
+    35.82008,
+    -78.91245,
+    35.82187
+   ],
+   "point": [
+    -78.91362,
+    35.82097
+   ]
+  },
+  {
+   "id": "cary-hood-treybrook-apartments",
+   "name": "Treybrook Apartments",
+   "bbox": [
+    -78.83855,
+    35.83038,
+    -78.83373,
+    35.83284
+   ],
+   "point": [
+    -78.83614,
+    35.83161
+   ]
+  },
+  {
+   "id": "cary-hood-treyland-estates",
+   "name": "Treyland Estates",
+   "bbox": [
+    -78.80265,
+    35.69798,
+    -78.80014,
+    35.69975
+   ],
+   "point": [
+    -78.80139,
+    35.69887
+   ]
+  },
+  {
+   "id": "cary-hood-triangle-forest",
+   "name": "Triangle Forest",
+   "bbox": [
+    -78.81701,
+    35.76433,
+    -78.81113,
+    35.76969
+   ],
+   "point": [
+    -78.81407,
+    35.76701
+   ]
+  },
+  {
+   "id": "cary-hood-triangle-regency",
+   "name": "Triangle Regency",
+   "bbox": [
+    -78.81255,
+    35.72211,
+    -78.80571,
+    35.72724
+   ],
+   "point": [
+    -78.80913,
+    35.72468
+   ]
+  },
+  {
+   "id": "cary-hood-trinity-circle",
+   "name": "Trinity Circle",
+   "bbox": [
+    -78.74529,
+    35.80528,
+    -78.74076,
+    35.80635
+   ],
+   "point": [
+    -78.74302,
+    35.80582
+   ]
+  },
+  {
+   "id": "cary-hood-trinity-grove",
+   "name": "Trinity Grove",
+   "bbox": [
+    -78.75541,
+    35.79737,
+    -78.74942,
+    35.80016
+   ],
+   "point": [
+    -78.75241,
+    35.79877
+   ]
+  },
+  {
+   "id": "cary-hood-trinity-woods",
+   "name": "Trinity Woods",
+   "bbox": [
+    -78.74877,
+    35.79935,
+    -78.7444,
+    35.80252
+   ],
+   "point": [
+    -78.74658,
+    35.80093
+   ]
+  },
+  {
+   "id": "cary-hood-tryon-place",
+   "name": "Tryon Place",
+   "bbox": [
+    -78.76225,
+    35.74144,
+    -78.75915,
+    35.74405
+   ],
+   "point": [
+    -78.7607,
+    35.74275
+   ]
+  },
+  {
+   "id": "cary-hood-tryon-villas",
+   "name": "Tryon Villas",
+   "bbox": [
+    -78.74843,
+    35.749,
+    -78.74665,
+    35.75241
+   ],
+   "point": [
+    -78.74754,
+    35.7507
+   ]
+  },
+  {
+   "id": "cary-hood-twin-lakes",
+   "name": "Twin Lakes",
+   "bbox": [
+    -78.85535,
+    35.83537,
+    -78.85054,
+    35.83776
+   ],
+   "point": [
+    -78.85295,
+    35.83657
+   ]
+  },
+  {
+   "id": "cary-hood-twin-oak-villas-twnhms",
+   "name": "Twin Oak Villas Twnhms",
+   "bbox": [
+    -78.78613,
+    35.76215,
+    -78.78358,
+    35.76403
+   ],
+   "point": [
+    -78.78485,
+    35.76309
+   ]
+  },
+  {
+   "id": "cary-hood-twyla-walk",
+   "name": "Twyla Walk",
+   "bbox": [
+    -78.89041,
+    35.80566,
+    -78.88678,
+    35.81012
+   ],
+   "point": [
+    -78.8886,
+    35.80789
+   ]
+  },
+  {
+   "id": "cary-hood-upchurch-farms",
+   "name": "Upchurch Farms",
+   "bbox": [
+    -78.85853,
+    35.77683,
+    -78.85305,
+    35.78641
+   ],
+   "point": [
+    -78.85579,
+    35.78162
+   ]
+  },
+  {
+   "id": "cary-hood-upchurch-farms-twnhms",
+   "name": "Upchurch Farms Twnhms",
+   "bbox": [
+    -78.85609,
+    35.7783,
+    -78.85334,
+    35.78429
+   ],
+   "point": [
+    -78.85471,
+    35.7813
+   ]
+  },
+  {
+   "id": "cary-hood-urban-terrace-apartments",
+   "name": "Urban Terrace Apartments",
+   "bbox": [
+    -78.77202,
+    35.7887,
+    -78.77036,
+    35.78997
+   ],
+   "point": [
+    -78.77119,
+    35.78933
+   ]
+  },
+  {
+   "id": "cary-hood-verde-park",
+   "name": "Verde Park",
+   "bbox": [
+    -78.78818,
+    35.80618,
+    -78.78472,
+    35.80884
+   ],
+   "point": [
+    -78.78645,
+    35.80751
+   ]
+  },
+  {
+   "id": "cary-hood-verzino-at-stonewater",
+   "name": "Verzino at Stonewater",
+   "bbox": [
+    -78.90411,
+    35.84505,
+    -78.89879,
+    35.84814
+   ],
+   "point": [
+    -78.90145,
+    35.8466
+   ]
+  },
+  {
+   "id": "cary-hood-vicksburg",
+   "name": "Vicksburg",
+   "bbox": [
+    -78.83274,
+    35.77278,
+    -78.82946,
+    35.7751
+   ],
+   "point": [
+    -78.8311,
+    35.77394
+   ]
+  },
+  {
+   "id": "cary-hood-village-at-the-park",
+   "name": "Village at the Park",
+   "bbox": [
+    -78.90318,
+    35.85744,
+    -78.89722,
+    35.86324
+   ],
+   "point": [
+    -78.9002,
+    35.86034
+   ]
+  },
+  {
+   "id": "cary-hood-village-at-town-hall-commons",
+   "name": "Village At Town Hall Commons",
+   "bbox": [
+    -78.84399,
+    35.83358,
+    -78.83986,
+    35.83883
+   ],
+   "point": [
+    -78.84192,
+    35.83621
+   ]
+  },
+  {
+   "id": "cary-hood-village-green-townhomes",
+   "name": "Village Green Townhomes",
+   "bbox": [
+    -78.76301,
+    35.78024,
+    -78.76005,
+    35.78314
+   ],
+   "point": [
+    -78.76153,
+    35.78169
+   ]
+  },
+  {
+   "id": "cary-hood-village-of-troon",
+   "name": "Village of Troon",
+   "bbox": [
+    -78.78269,
+    35.75446,
+    -78.77784,
+    35.75731
+   ],
+   "point": [
+    -78.78026,
+    35.75589
+   ]
+  },
+  {
+   "id": "cary-hood-villas-at-sunset-morrisville",
+   "name": "Villas at Sunset (Morrisville)",
+   "bbox": [
+    -78.82601,
+    35.82543,
+    -78.82412,
+    35.82858
+   ],
+   "point": [
+    -78.82506,
+    35.82701
+   ]
+  },
+  {
+   "id": "cary-hood-walker-townes-condominiums",
+   "name": "Walker Townes Condominiums",
+   "bbox": [
+    -78.77935,
+    35.78433,
+    -78.77866,
+    35.78464
+   ],
+   "point": [
+    -78.779,
+    35.78449
+   ]
+  },
+  {
+   "id": "cary-hood-walnut-hills",
+   "name": "Walnut Hills",
+   "bbox": [
+    -78.75827,
+    35.76659,
+    -78.74578,
+    35.77651
+   ],
+   "point": [
+    -78.75202,
+    35.77155
+   ]
+  },
+  {
+   "id": "cary-hood-walnut-ridge",
+   "name": "Walnut Ridge",
+   "bbox": [
+    -78.75536,
+    35.76504,
+    -78.74408,
+    35.77484
+   ],
+   "point": [
+    -78.74972,
+    35.76994
+   ]
+  },
+  {
+   "id": "cary-hood-waltonwood-singh",
+   "name": "Waltonwood Singh",
+   "bbox": [
+    -78.77606,
+    35.74684,
+    -78.77313,
+    35.75116
+   ],
+   "point": [
+    -78.7746,
+    35.749
+   ]
+  },
+  {
+   "id": "cary-hood-washington-square-amberly",
+   "name": "Washington Square @ Amberly",
+   "bbox": [
+    -78.91747,
+    35.82267,
+    -78.90995,
+    35.82692
+   ],
+   "point": [
+    -78.91371,
+    35.8248
+   ]
+  },
+  {
+   "id": "cary-hood-waterford-estates",
+   "name": "Waterford Estates",
+   "bbox": [
+    -78.90336,
+    35.85072,
+    -78.89924,
+    35.85563
+   ],
+   "point": [
+    -78.9013,
+    35.85318
+   ]
+  },
+  {
+   "id": "cary-hood-waterford-forest-apts",
+   "name": "Waterford Forest Apts",
+   "bbox": [
+    -78.80889,
+    35.78354,
+    -78.80512,
+    35.78854
+   ],
+   "point": [
+    -78.807,
+    35.78604
+   ]
+  },
+  {
+   "id": "cary-hood-waterford-place-townhomes",
+   "name": "Waterford Place Townhomes",
+   "bbox": [
+    -78.80075,
+    35.77555,
+    -78.79663,
+    35.7789
+   ],
+   "point": [
+    -78.79869,
+    35.77723
+   ]
+  },
+  {
+   "id": "cary-hood-waterford-woods-i-triplex",
+   "name": "Waterford Woods I Triplex",
+   "bbox": [
+    -78.79724,
+    35.77845,
+    -78.79615,
+    35.77968
+   ],
+   "point": [
+    -78.79669,
+    35.77907
+   ]
+  },
+  {
+   "id": "cary-hood-waterford-woods-ii",
+   "name": "Waterford Woods II",
+   "bbox": [
+    -78.80093,
+    35.77585,
+    -78.7997,
+    35.77667
+   ],
+   "point": [
+    -78.80031,
+    35.77626
+   ]
+  },
+  {
+   "id": "cary-hood-weatherfield",
+   "name": "Weatherfield",
+   "bbox": [
+    -78.80576,
+    35.79052,
+    -78.8031,
+    35.79236
+   ],
+   "point": [
+    -78.80443,
+    35.79144
+   ]
+  },
+  {
+   "id": "cary-hood-weathersby",
+   "name": "Weathersby",
+   "bbox": [
+    -78.8438,
+    35.76302,
+    -78.83846,
+    35.76648
+   ],
+   "point": [
+    -78.84113,
+    35.76475
+   ]
+  },
+  {
+   "id": "cary-hood-weatherstone",
+   "name": "Weatherstone",
+   "bbox": [
+    -78.81994,
+    35.78465,
+    -78.80983,
+    35.79284
+   ],
+   "point": [
+    -78.81488,
+    35.78875
+   ]
+  },
+  {
+   "id": "cary-hood-weatherstone-creek",
+   "name": "Weatherstone Creek",
+   "bbox": [
+    -78.80954,
+    35.79092,
+    -78.80638,
+    35.79277
+   ],
+   "point": [
+    -78.80796,
+    35.79184
+   ]
+  },
+  {
+   "id": "cary-hood-weldon-ridge",
+   "name": "Weldon Ridge",
+   "bbox": [
+    -78.92508,
+    35.80108,
+    -78.91085,
+    35.81193
+   ],
+   "point": [
+    -78.91796,
+    35.80651
+   ]
+  },
+  {
+   "id": "cary-hood-wellfield-subdivision",
+   "name": "Wellfield Subdivision",
+   "bbox": [
+    -78.88239,
+    35.81297,
+    -78.87953,
+    35.81452
+   ],
+   "point": [
+    -78.88096,
+    35.81374
+   ]
+  },
+  {
+   "id": "cary-hood-wellington-place",
+   "name": "Wellington Place",
+   "bbox": [
+    -78.76106,
+    35.74587,
+    -78.75515,
+    35.75148
+   ],
+   "point": [
+    -78.7581,
+    35.74868
+   ]
+  },
+  {
+   "id": "cary-hood-wellington-ridge",
+   "name": "Wellington Ridge",
+   "bbox": [
+    -78.76559,
+    35.7489,
+    -78.75979,
+    35.75438
+   ],
+   "point": [
+    -78.76269,
+    35.75164
+   ]
+  },
+  {
+   "id": "cary-hood-wellsley",
+   "name": "Wellsley",
+   "bbox": [
+    -78.86562,
+    35.77772,
+    -78.85718,
+    35.78906
+   ],
+   "point": [
+    -78.8614,
+    35.78339
+   ]
+  },
+  {
+   "id": "cary-hood-wessex",
+   "name": "Wessex",
+   "bbox": [
+    -78.78545,
+    35.82447,
+    -78.77342,
+    35.83043
+   ],
+   "point": [
+    -78.77944,
+    35.82745
+   ]
+  },
+  {
+   "id": "cary-hood-west-glen",
+   "name": "West Glen",
+   "bbox": [
+    -78.75469,
+    35.66185,
+    -78.75181,
+    35.66393
+   ],
+   "point": [
+    -78.75325,
+    35.66289
+   ]
+  },
+  {
+   "id": "cary-hood-west-lake",
+   "name": "West Lake",
+   "bbox": [
+    -78.75756,
+    35.66567,
+    -78.7516,
+    35.66963
+   ],
+   "point": [
+    -78.75458,
+    35.66765
+   ]
+  },
+  {
+   "id": "cary-hood-west-lake-townhomes",
+   "name": "West Lake Townhomes",
+   "bbox": [
+    -78.75945,
+    35.66232,
+    -78.75464,
+    35.66838
+   ],
+   "point": [
+    -78.75705,
+    35.66535
+   ]
+  },
+  {
+   "id": "cary-hood-west-pines",
+   "name": "West Pines",
+   "bbox": [
+    -78.79364,
+    35.80561,
+    -78.79077,
+    35.80663
+   ],
+   "point": [
+    -78.7922,
+    35.80612
+   ]
+  },
+  {
+   "id": "cary-hood-west-street",
+   "name": "West Street",
+   "bbox": [
+    -78.78675,
+    35.78894,
+    -78.78585,
+    35.78982
+   ],
+   "point": [
+    -78.7863,
+    35.78938
+   ]
+  },
+  {
+   "id": "cary-hood-westfield",
+   "name": "Westfield",
+   "bbox": [
+    -78.81175,
+    35.77541,
+    -78.8055,
+    35.77744
+   ],
+   "point": [
+    -78.80863,
+    35.77643
+   ]
+  },
+  {
+   "id": "cary-hood-westlake",
+   "name": "Westlake",
+   "bbox": [
+    -78.75475,
+    35.66356,
+    -78.75181,
+    35.66573
+   ],
+   "point": [
+    -78.75328,
+    35.66465
+   ]
+  },
+  {
+   "id": "cary-hood-weston-corners-residential",
+   "name": "Weston Corners Residential",
+   "bbox": [
+    -78.82211,
+    35.81357,
+    -78.8173,
+    35.8167
+   ],
+   "point": [
+    -78.8197,
+    35.81514
+   ]
+  },
+  {
+   "id": "cary-hood-weston-estates",
+   "name": "Weston Estates",
+   "bbox": [
+    -78.82044,
+    35.81528,
+    -78.8117,
+    35.82419
+   ],
+   "point": [
+    -78.81607,
+    35.81974
+   ]
+  },
+  {
+   "id": "cary-hood-weston-lakeside",
+   "name": "Weston Lakeside",
+   "bbox": [
+    -78.78662,
+    35.83262,
+    -78.78177,
+    35.83534
+   ],
+   "point": [
+    -78.78419,
+    35.83398
+   ]
+  },
+  {
+   "id": "cary-hood-weston-manor",
+   "name": "Weston Manor",
+   "bbox": [
+    -78.79037,
+    35.82507,
+    -78.7853,
+    35.82731
+   ],
+   "point": [
+    -78.78783,
+    35.82619
+   ]
+  },
+  {
+   "id": "cary-hood-weston-oaks",
+   "name": "Weston Oaks",
+   "bbox": [
+    -78.81449,
+    35.82222,
+    -78.807,
+    35.82675
+   ],
+   "point": [
+    -78.81074,
+    35.82448
+   ]
+  },
+  {
+   "id": "cary-hood-weston-place",
+   "name": "Weston Place",
+   "bbox": [
+    -78.8108,
+    35.81192,
+    -78.80502,
+    35.81556
+   ],
+   "point": [
+    -78.80791,
+    35.81374
+   ]
+  },
+  {
+   "id": "cary-hood-weston-point",
+   "name": "Weston Point",
+   "bbox": [
+    -78.79766,
+    35.81796,
+    -78.78902,
+    35.82496
+   ],
+   "point": [
+    -78.79334,
+    35.82146
+   ]
+  },
+  {
+   "id": "cary-hood-westover-park-townhomes",
+   "name": "Westover Park Townhomes",
+   "bbox": [
+    -78.85127,
+    35.81357,
+    -78.84738,
+    35.81632
+   ],
+   "point": [
+    -78.84932,
+    35.81494
+   ]
+  },
+  {
+   "id": "cary-hood-westpark-condominiums",
+   "name": "Westpark Condominiums",
+   "bbox": [
+    -78.78551,
+    35.78316,
+    -78.78406,
+    35.78465
+   ],
+   "point": [
+    -78.78478,
+    35.78391
+   ]
+  },
+  {
+   "id": "cary-hood-westport-at-twin-lakes",
+   "name": "Westport at Twin Lakes",
+   "bbox": [
+    -78.85257,
+    35.83076,
+    -78.84847,
+    35.83615
+   ],
+   "point": [
+    -78.85052,
+    35.83346
+   ]
+  },
+  {
+   "id": "cary-hood-westvale",
+   "name": "Westvale",
+   "bbox": [
+    -78.88345,
+    35.80426,
+    -78.88054,
+    35.80883
+   ],
+   "point": [
+    -78.88199,
+    35.80655
+   ]
+  },
+  {
+   "id": "cary-hood-westview-cove",
+   "name": "Westview Cove",
+   "bbox": [
+    -78.80455,
+    35.7825,
+    -78.80185,
+    35.78352
+   ],
+   "point": [
+    -78.8032,
+    35.78301
+   ]
+  },
+  {
+   "id": "cary-hood-westwood-park-apartments",
+   "name": "Westwood Park Apartments",
+   "bbox": [
+    -78.87403,
+    35.79859,
+    -78.87109,
+    35.80017
+   ],
+   "point": [
+    -78.87256,
+    35.79938
+   ]
+  },
+  {
+   "id": "cary-hood-wexford",
+   "name": "Wexford",
+   "bbox": [
+    -78.85923,
+    35.83059,
+    -78.8553,
+    35.83429
+   ],
+   "point": [
+    -78.85726,
+    35.83244
+   ]
+  },
+  {
+   "id": "cary-hood-weycroft",
+   "name": "Weycroft",
+   "bbox": [
+    -78.90546,
+    35.82952,
+    -78.89959,
+    35.83793
+   ],
+   "point": [
+    -78.90252,
+    35.83373
+   ]
+  },
+  {
+   "id": "cary-hood-weycroft-reserve",
+   "name": "Weycroft Reserve",
+   "bbox": [
+    -78.93437,
+    35.83182,
+    -78.92838,
+    35.83602
+   ],
+   "point": [
+    -78.93137,
+    35.83392
+   ]
+  },
+  {
+   "id": "cary-hood-wheatley",
+   "name": "Wheatley",
+   "bbox": [
+    -78.82169,
+    35.77103,
+    -78.81916,
+    35.77337
+   ],
+   "point": [
+    -78.82042,
+    35.7722
+   ]
+  },
+  {
+   "id": "cary-hood-wheeler-woods",
+   "name": "Wheeler Woods",
+   "bbox": [
+    -78.74725,
+    35.67045,
+    -78.74578,
+    35.6725
+   ],
+   "point": [
+    -78.74651,
+    35.67148
+   ]
+  },
+  {
+   "id": "cary-hood-whisperwood",
+   "name": "Whisperwood",
+   "bbox": [
+    -78.76439,
+    35.72232,
+    -78.75909,
+    35.72668
+   ],
+   "point": [
+    -78.76174,
+    35.7245
+   ]
+  },
+  {
+   "id": "cary-hood-white-oak-estates",
+   "name": "White Oak Estates",
+   "bbox": [
+    -78.88668,
+    35.78745,
+    -78.8762,
+    35.79344
+   ],
+   "point": [
+    -78.88144,
+    35.79045
+   ]
+  },
+  {
+   "id": "cary-hood-whitebridge",
+   "name": "Whitebridge",
+   "bbox": [
+    -78.8551,
+    35.783,
+    -78.84729,
+    35.78811
+   ],
+   "point": [
+    -78.85119,
+    35.78556
+   ]
+  },
+  {
+   "id": "cary-hood-whitford-place-subdivision",
+   "name": "Whitford Place Subdivision",
+   "bbox": [
+    -78.89963,
+    35.83439,
+    -78.89788,
+    35.83668
+   ],
+   "point": [
+    -78.89875,
+    35.83554
+   ]
+  },
+  {
+   "id": "cary-hood-whittington-park-townhomes",
+   "name": "Whittington Park Townhomes",
+   "bbox": [
+    -78.78924,
+    35.80203,
+    -78.78678,
+    35.80332
+   ],
+   "point": [
+    -78.78801,
+    35.80268
+   ]
+  },
+  {
+   "id": "cary-hood-wickham-place",
+   "name": "Wickham Place",
+   "bbox": [
+    -78.76925,
+    35.79678,
+    -78.76705,
+    35.79779
+   ],
+   "point": [
+    -78.76815,
+    35.79729
+   ]
+  },
+  {
+   "id": "cary-hood-williamsburg-commons",
+   "name": "Williamsburg Commons",
+   "bbox": [
+    -78.78139,
+    35.72573,
+    -78.77754,
+    35.72743
+   ],
+   "point": [
+    -78.77946,
+    35.72658
+   ]
+  },
+  {
+   "id": "cary-hood-willoughby-place",
+   "name": "Willoughby Place",
+   "bbox": [
+    -78.7732,
+    35.79646,
+    -78.7671,
+    35.79948
+   ],
+   "point": [
+    -78.77015,
+    35.79797
+   ]
+  },
+  {
+   "id": "cary-hood-willow-creek-apartments",
+   "name": "Willow Creek Apartments",
+   "bbox": [
+    -78.84773,
+    35.81371,
+    -78.84628,
+    35.81707
+   ],
+   "point": [
+    -78.847,
+    35.81539
+   ]
+  },
+  {
+   "id": "cary-hood-willow-oak",
+   "name": "Willow Oak",
+   "bbox": [
+    -78.8459,
+    35.76394,
+    -78.84318,
+    35.76718
+   ],
+   "point": [
+    -78.84454,
+    35.76556
+   ]
+  },
+  {
+   "id": "cary-hood-wilson-place",
+   "name": "Wilson Place",
+   "bbox": [
+    -78.80988,
+    35.80524,
+    -78.80706,
+    35.8087
+   ],
+   "point": [
+    -78.80847,
+    35.80697
+   ]
+  },
+  {
+   "id": "cary-hood-windbrooke-townhomes",
+   "name": "Windbrooke Townhomes",
+   "bbox": [
+    -78.79811,
+    35.8145,
+    -78.79443,
+    35.81828
+   ],
+   "point": [
+    -78.79627,
+    35.81639
+   ]
+  },
+  {
+   "id": "cary-hood-windermere",
+   "name": "Windermere",
+   "bbox": [
+    -78.80507,
+    35.69297,
+    -78.79598,
+    35.69794
+   ],
+   "point": [
+    -78.80052,
+    35.69546
+   ]
+  },
+  {
+   "id": "cary-hood-windsong-of-lochmere",
+   "name": "Windsong of Lochmere",
+   "bbox": [
+    -78.77467,
+    35.72839,
+    -78.77207,
+    35.73191
+   ],
+   "point": [
+    -78.77337,
+    35.73015
+   ]
+  },
+  {
+   "id": "cary-hood-windsor-oaks",
+   "name": "Windsor Oaks",
+   "bbox": [
+    -78.79782,
+    35.71067,
+    -78.78809,
+    35.71677
+   ],
+   "point": [
+    -78.79296,
+    35.71372
+   ]
+  },
+  {
+   "id": "cary-hood-winsor-at-tryon-village",
+   "name": "Winsor at Tryon Village",
+   "bbox": [
+    -78.74669,
+    35.74829,
+    -78.74124,
+    35.75193
+   ],
+   "point": [
+    -78.74396,
+    35.75011
+   ]
+  },
+  {
+   "id": "cary-hood-wishing-well-village",
+   "name": "Wishing Well Village",
+   "bbox": [
+    -78.79431,
+    35.77213,
+    -78.78865,
+    35.77466
+   ],
+   "point": [
+    -78.79148,
+    35.77339
+   ]
+  },
+  {
+   "id": "cary-hood-woodcreek-apartments",
+   "name": "Woodcreek Apartments",
+   "bbox": [
+    -78.74546,
+    35.76734,
+    -78.74279,
+    35.77063
+   ],
+   "point": [
+    -78.74412,
+    35.76899
+   ]
+  },
+  {
+   "id": "cary-hood-woodhall",
+   "name": "Woodhall",
+   "bbox": [
+    -78.9431,
+    35.78802,
+    -78.9348,
+    35.79424
+   ],
+   "point": [
+    -78.93895,
+    35.79113
+   ]
+  },
+  {
+   "id": "cary-hood-woodland-acres",
+   "name": "Woodland Acres",
+   "bbox": [
+    -78.77012,
+    35.82604,
+    -78.76442,
+    35.82804
+   ],
+   "point": [
+    -78.76727,
+    35.82704
+   ]
+  },
+  {
+   "id": "cary-hood-woodland-terrace",
+   "name": "Woodland Terrace",
+   "bbox": [
+    -78.78056,
+    35.7645,
+    -78.7776,
+    35.76779
+   ],
+   "point": [
+    -78.77908,
+    35.76614
+   ]
+  },
+  {
+   "id": "cary-hood-woodlands-at-green-level-cross",
+   "name": "Woodlands at Green Level Cross",
+   "bbox": [
+    -78.90924,
+    35.78768,
+    -78.90132,
+    35.79219
+   ],
+   "point": [
+    -78.90528,
+    35.78994
+   ]
+  },
+  {
+   "id": "cary-hood-woods-at-fairbanks",
+   "name": "Woods at Fairbanks",
+   "bbox": [
+    -78.80717,
+    35.80708,
+    -78.8027,
+    35.80967
+   ],
+   "point": [
+    -78.80488,
+    35.80838
+   ]
+  },
+  {
+   "id": "cary-hood-woods-of-fairfax",
+   "name": "Woods of Fairfax",
+   "bbox": [
+    -78.83407,
+    35.78072,
+    -78.8314,
+    35.78268
+   ],
+   "point": [
+    -78.83273,
+    35.7817
+   ]
+  },
+  {
+   "id": "cary-hood-woods-of-kildaire",
+   "name": "Woods of Kildaire",
+   "bbox": [
+    -78.80334,
+    35.75166,
+    -78.80041,
+    35.75292
+   ],
+   "point": [
+    -78.80187,
+    35.75229
+   ]
+  },
+  {
+   "id": "cary-hood-woods-of-kildare",
+   "name": "Woods of Kildare",
+   "bbox": [
+    -78.79491,
+    35.75164,
+    -78.78622,
+    35.75735
+   ],
+   "point": [
+    -78.79056,
+    35.7545
+   ]
+  },
+  {
+   "id": "cary-hood-woodshire",
+   "name": "Woodshire",
+   "bbox": [
+    -78.76257,
+    35.74704,
+    -78.7609,
+    35.74964
+   ],
+   "point": [
+    -78.76173,
+    35.74834
+   ]
+  },
+  {
+   "id": "cary-hood-woodway-apts-at-silverton",
+   "name": "Woodway Apts at Silverton",
+   "bbox": [
+    -78.80333,
+    35.81692,
+    -78.79801,
+    35.82071
+   ],
+   "point": [
+    -78.80067,
+    35.81882
+   ]
+  },
+  {
+   "id": "cary-hood-woodwinds",
+   "name": "Woodwinds",
+   "bbox": [
+    -78.82017,
+    35.75729,
+    -78.81414,
+    35.76203
+   ],
+   "point": [
+    -78.81715,
+    35.75966
+   ]
+  },
+  {
+   "id": "cary-hood-wordsmith-court",
+   "name": "Wordsmith Court",
+   "bbox": [
+    -78.75979,
+    35.75301,
+    -78.75807,
+    35.75412
+   ],
+   "point": [
+    -78.75893,
+    35.75357
+   ]
+  },
+  {
+   "id": "cary-hood-wrenn-meadow",
+   "name": "Wrenn Meadow",
+   "bbox": [
+    -78.78135,
+    35.69413,
+    -78.77756,
+    35.69983
+   ],
+   "point": [
+    -78.77945,
+    35.69698
+   ]
+  },
+  {
+   "id": "cary-hood-wyndfall",
+   "name": "Wyndfall",
+   "bbox": [
+    -78.80908,
+    35.71362,
+    -78.79883,
+    35.725
+   ],
+   "point": [
+    -78.80395,
+    35.71931
+   ]
+  },
+  {
+   "id": "cary-hood-wynston-ridge",
+   "name": "Wynston Ridge",
+   "bbox": [
+    -78.75488,
+    35.73027,
+    -78.74614,
+    35.73353
+   ],
+   "point": [
+    -78.75051,
+    35.7319
+   ]
+  },
+  {
+   "id": "cary-hood-wynwood-south",
+   "name": "Wynwood South",
+   "bbox": [
+    -78.7551,
+    35.75237,
+    -78.75224,
+    35.75553
+   ],
+   "point": [
+    -78.75367,
+    35.75395
+   ]
+  },
+  {
+   "id": "cary-hood-young-farm-subdivision",
+   "name": "Young Farm Subdivision",
+   "bbox": [
+    -78.93593,
+    35.78806,
+    -78.92889,
+    35.7947
+   ],
+   "point": [
+    -78.93241,
+    35.79138
+   ]
+  }
+ ]
+}

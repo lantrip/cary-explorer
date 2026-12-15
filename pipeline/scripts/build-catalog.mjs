@@ -24,6 +24,7 @@ import { computeRelationships, computeStationLinks } from '../lib/relationships.
 import { findContainedTwin } from '../lib/twins.mjs'
 import { curatedRelationships, loadCurated } from '../lib/curated.mjs'
 import { buildCollections } from '../lib/collections.mjs'
+import { buildNeighborhoods } from '../lib/neighborhoods.mjs'
 import { CREEK_MIN_M, creekCardDescription, creekDescription, creekPin, creekRelationships, groupCreeks, simplifyCreekLines } from '../lib/creeks.mjs'
 import { CARY_BASIN_REFERENCES, caryLineWatershedIds, cityBasinLine, cityBasins, intersectsScope, mapWatersheds, prepareWatershed, representativePoint, simplifyPolygons, watershedDescription, watershedRelationships } from '../lib/watersheds.mjs'
 import { groupLibraries } from '../lib/libraries.mjs'
@@ -568,6 +569,8 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
   const wasteData = readJson(join(SRC, 'wake', 'solid-waste', 'data.geojson'))
   const wasteMeta = readJson(join(SRC, 'wake', 'solid-waste', 'meta.json'))
   const entrancesData = readJson(join(SRC, 'wake', 'park-entrances', 'data.geojson'))
+  const hoodsData = readJson(join(cary('residential-boundaries'), 'data.geojson'))
+  const hoodsMeta = readJson(join(cary('residential-boundaries'), 'meta.json'))
   const entrancesMeta = readJson(join(SRC, 'wake', 'park-entrances', 'meta.json'))
   const featuresMeta = readJson(join(cary('parks-and-recreation-feature-map'), 'meta.json'))
   const scope = createScope({
@@ -1202,11 +1205,20 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
       retrievedAt: featuresMeta.retrievedAt,
     })
   }
+  // Neighbourhood names are search-only: the source is credited but contributes no places, layers or counts.
+  sources.push({
+    id: 'cary-residential-boundaries',
+    title: title('cary-residential-boundaries'),
+    name: 'Town of Cary',
+    url: hoodsMeta.url,
+    license: 'CC0 1.0',
+    retrievedAt: hoodsMeta.retrievedAt,
+  })
   // Registry fields for the release manifest (decision 19): credit string, publisher modified date, coverage.
   const metaBySource = {
     'cary-parks': parksMeta, 'cary-greenways': greenMeta, 'cary-town-limits': limitsMeta, 'cary-park-features': featuresMeta, 'wake-parks': wakeMeta,
     'wake-park-entrances': entrancesMeta, 'wake-fire-stations': fireMeta, 'wake-libraries': libMeta, 'wake-solid-waste': wasteMeta, 'wake-greenways': wakeGreenMeta,
-    'usgs-wbd-huc12': wbdMeta, 'usgs-3dhp-streams': streamsMeta,
+    'usgs-wbd-huc12': wbdMeta, 'usgs-3dhp-streams': streamsMeta, 'cary-residential-boundaries': hoodsMeta,
   }
   for (const s of sources) Object.assign(s, sourceRegistryFields(s.id, metaBySource[s.id]), { licenceStatus: registryLicenceStatus(registry, s.id) })
   const relationships = computeRelationships(relItems.filter((r) => placeIds.has(r.id)))
@@ -1244,6 +1256,7 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
     'layers/town-limits.geojson': JSON.stringify(layer(townLimitsFeatures(limitsData.features), TOWN_LIMITS_DECIMALS, () => 'cary-town-limits')) + '\n',
     'relationships.json': JSON.stringify(relationships, null, 1) + '\n',
     'collections.json': JSON.stringify(buildCollections(catalog.places, details, { trailMiles }), null, 1) + '\n',
+    'neighborhoods.json': JSON.stringify(buildNeighborhoods(hoodsData.features), null, 1) + '\n',
   }
   for (const [id, d] of Object.entries(details)) outputs[`places/${id}.json`] = JSON.stringify(d) + '\n'
 

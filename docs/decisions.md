@@ -447,6 +447,16 @@ Sources by field: Wake parks layer for `wake-park-*` places (flags, ADDRESS plus
 
 **Applies to:** `pipeline/scripts/build-catalog.mjs`, `pipeline/lib/validate.mjs`, `src/features/map/townLimits.ts`, `src/features/map/geometryStyles.ts`, `src/features/themes/taxonomy.ts`, #137.
 
+## 43. Neighbourhood search (#144)
+
+**Context:** Residents search by their subdivision name ("Preston", "Lochmere"). The Town of Cary publishes residential boundaries as open data (`residential-boundaries`, CC0 1.0). Each record is a subdivision or complex, not an HOA. The dataset also has parcel and owner names, which can contain a person's name.
+
+**Decision:** The build keeps only records with type Residential (797 of 1,419). It cleans each name, drops phase, section and zoning tails, and drops a trailing town code. It skips placeholders and parcel or owner names, and merges records that share a name. The snapshot keeps only each record's bounding box (`bboxOnly`), not the shapes. The result is 781 neighbourhoods, each with a name, a bounding box and a centre point. The file is `neighborhoods.<hash>.json`, about 28 KB gzipped against a 40 KB budget, and it is listed in the manifest. In the app, neighbourhoods are a search group under place results (up to 3), labelled "Neighbourhood · Cary". Choosing one fits the map to its box, with zoom capped at 15, and says "Boundaries are approximate." There are no outlines, pins, cards, counts or filters. Category and town searches still win. If the file is missing, the app works as before, and it loads on first typing.
+
+**Consequence:** Names come from the publisher and may not match local usage. Boxes are approximate. Whether outlines show on the map is still a team decision. The release check requires unique ids and names, boxes inside the study area and points inside their box.
+
+**Applies to:** `pipeline/lib/neighborhoods.mjs`, `pipeline/scripts/build-catalog.mjs`, `pipeline/lib/validate.mjs`, `src/features/neighborhoods/neighborhoods.ts`, `src/features/search/SearchBox.tsx`, #144.
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.

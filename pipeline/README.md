@@ -25,6 +25,8 @@ The same output comes from the same snapshots, so a re-run on unchanged snapshot
 
 An `arcgis-hub` source also needs `hubItemId` (the 32-character item id) and may set `hubLayer` and `where`. An `arcgis` source may also set `bbox` (`[west, south, east, north]`, WGS84, features intersecting it are kept whole), `geometry: false` (attributes only) and `geometryPrecision` (decimal places). It downloads a fresh GeoJSON export from ArcGIS Hub for public items whose own REST host is unreachable (`pipeline/lib/fetch-hub.mjs`). The run fails unless the Hub dataset's `license` equals the registry `licence` and the export count equals the dataset's record count.
 
+Any source may set `bboxOnly: true`, which swaps each record's geometry for its bounding rectangle in the snapshot (used by `cary-residential-boundaries`, whose full polygons are 8 MB and are not needed).
+
 Only `open` sources can be enabled. Sources that are `restricted` or `unclear` stay out of the pipeline until their terms are confirmed.
 
 ## Snapshot layout
@@ -62,11 +64,15 @@ Each `places/<id>.json` has `sourceRecords`: `{ sourceId, recordId }` for every 
 
 `data:build` writes to `pipeline/.staging/`. `data:publish` validates, then writes into `public/data/`:
 
-1. Each artifact goes to a hashed name (`catalog.<h>.json`, `relationships.<h>.json`, `layers/<name>.<h>.geojson`, `places/<h>/<id>.json`) where `<h>` is the first 12 hex of the SHA-256 of the file text (for places, of all detail files in sorted id order). An artifact that already exists is not rewritten. Files are written to a temp name and renamed; the places folder is written as `places/<h>.tmp-<pid>/` and renamed.
+1. Each artifact goes to a hashed name (`catalog.<h>.json`, `relationships.<h>.json`, `layers/<name>.<h>.geojson`, `places/<h>/<id>.json`, and `collections.<h>.json` and `neighborhoods.<h>.json` when staged) where `<h>` is the first 12 hex of the SHA-256 of the file text (for places, of all detail files in sorted id order). An artifact that already exists is not rewritten. Files are written to a temp name and renamed; the places folder is written as `places/<h>.tmp-<pid>/` and renamed.
 2. `manifest.json` is written last (temp file, rename). This is the switch-over; any failure earlier leaves the old manifest live.
 3. Prune: artifacts referenced by neither the new nor the previous manifest are deleted, including legacy unhashed files. The previous release stays so open tabs keep working. A prune failure is a warning.
 
 Code that reads published data resolves paths through `pipeline/lib/release.mjs` (`readRelease(dataDir)`), never fixed names. If a source fails, the run reports which source failed and the last good release stays in place.
+
+## Neighbourhoods (search only)
+
+`cary-residential-boundaries` (Town of Cary open data, CC0) is built by `pipeline/lib/neighborhoods.mjs` into `neighborhoods.<h>.json`, listed as `artifacts.neighborhoods` in the manifest: `{ sourceId, neighborhoods: [{ id, name, bbox, point }] }`. The source appears in the catalog's `sources` list for the credits but adds no places, layers or counts. Rules, in order: keep `type` "Residential"; collapse spaces; "Highlands, The" becomes "The Highlands"; drop trailing phase or section tails ("Ph 2", "Phase III", "Sec 3", "MR-3"); skip placeholders ("UNDEV...", under 3 letters); title-case names that are ALL CAPS; group records with the same slug into one entry (bbox union, point at the centre of the largest record's box); ids are `cary-hood-<slug>`, coordinates have 5 decimals, sorted by name. The gate checks unique ids, non-empty names, bbox inside the study area and point inside its bbox. The artifact is optional, loaded on demand (not part of initial data) and has its own budget.
 
 ## Greenways layer status
 

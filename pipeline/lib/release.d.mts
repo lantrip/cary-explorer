@@ -2,7 +2,7 @@ export interface Release {
   manifest: {
     version: string
     generatedFrom: string | null
-    artifacts: { catalog: string; relationships: string; layers: Record<string, string>; places: string; collections?: string }
+    artifacts: { catalog: string; relationships: string; layers: Record<string, string>; places: string; collections?: string; neighborhoods?: string }
     sources: unknown[]
   }
   catalogPath: string
@@ -10,6 +10,7 @@ export interface Release {
   layerPaths: Record<string, string>
   placesDir: string
   collectionsPath?: string
+  neighborhoodsPath?: string
 }
 export function readRelease(dataDir: string): Release
 export function artifactPath(dataDir: string, rel: string): string

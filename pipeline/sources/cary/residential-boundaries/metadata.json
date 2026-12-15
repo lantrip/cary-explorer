@@ -1,0 +1,165 @@
+{
+  "visibility": "domain",
+  "fields": [
+    {
+      "name": "geo_shape",
+      "description": null,
+      "annotations": {},
+      "label": "geo_shape",
+      "type": "geo_shape"
+    },
+    {
+      "name": "geo_point_2d",
+      "description": null,
+      "annotations": {},
+      "label": "geo_point_2d",
+      "type": "geo_point_2d"
+    },
+    {
+      "name": "areaname",
+      "description": null,
+      "annotations": {},
+      "label": "AreaName",
+      "type": "text"
+    },
+    {
+      "name": "subdivcode1",
+      "description": null,
+      "annotations": {},
+      "label": "Subdiv Code 1",
+      "type": "text"
+    },
+    {
+      "name": "subdivcode2",
+      "description": null,
+      "annotations": {},
+      "label": "Subdiv Code 2",
+      "type": "text"
+    },
+    {
+      "name": "type",
+      "description": null,
+      "annotations": {},
+      "label": "Type",
+      "type": "text"
+    },
+    {
+      "name": "subtype",
+      "description": null,
+      "annotations": {},
+      "label": "SubType",
+      "type": "text"
+    },
+    {
+      "name": "recordupdated",
+      "description": null,
+      "annotations": {},
+      "label": "Record Updated",
+      "type": "datetime"
+    },
+    {
+      "name": "cadnum",
+      "description": null,
+      "annotations": {},
+      "label": "CAD Num",
+      "type": "text"
+    }
+  ],
+  "dataset_id": "residential-boundaries",
+  "dataset_uid": "da_u960t7",
+  "has_records": true,
+  "features": [
+    "geo",
+    "analyze",
+    "timeserie"
+  ],
+  "attachments": [],
+  "alternative_exports": [],
+  "data_visible": true,
+  "metas": {
+    "default": {
+      "title": "Residential Boundaries",
+      "description": "<p>This dataset contains existing and approved residential boundaries in Cary, NC. For additional information on properties check out our <a href=\"https://www.townofcary.org/business-development/developing-in-cary/property-research\" target=\"_blank\"><u>website</u></a>.</p>\n<p>This dataset is updated as residential boundaries are changed.</p>",
+      "theme": [
+        "Spatial planning, Town planning, Permits, Buildings, Equipment, Housing",
+        "Geographic Information System (GIS)"
+      ],
+      "keyword": [
+        "Residential",
+        "Apartment",
+        "Condo",
+        "Townhouse",
+        "Family",
+        "GIS"
+      ],
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "language": "en",
+      "modified": "2026-12-14T02:02:23+00:00",
+      "publisher": "Cary",
+      "references": "https://maps-apis.carync.gov/server/rest/services/LandUse/LandUseOperations/FeatureServer/7",
+      "attributions": null,
+      "update_frequency": null,
+      "bbox": {
+        "type": "Feature",
+        "geometry": {
+          "coordinates": [
+            [
+              [
+                -78.66713809780777,
+                35.9459116961807
+              ],
+              [
+                -79.01102688163519,
+                35.9459116961807
+              ],
+              [
+                -79.01102688163519,
+                35.613294560462236
+              ],
+              [
+                -78.66713809780777,
+                35.613294560462236
+              ],
+              [
+                -78.66713809780777,
+                35.9459116961807
+              ]
+            ]
+          ],
+          "type": "Polygon"
+        },
+        "properties": {}
+      },
+      "data_processed": "2026-12-14T02:02:23+00:00",
+      "federated": false,
+      "geographic_reference": [
+        "us_60_37037",
+        "us_60_37183"
+      ],
+      "geographic_reference_auto": true,
+      "geometry_types": [
+        "MultiPolygon",
+        "Polygon"
+      ],
+      "metadata_languages": [
+        "en"
+      ],
+      "metadata_processed": "2026-12-14T02:02:23.201000+00:00",
+      "modified_updates_on_data_change": true,
+      "modified_updates_on_metadata_change": true,
+      "parent_domain": null,
+      "records_count": 1419,
+      "shared_catalog": null,
+      "source_dataset": null,
+      "source_domain": null,
+      "source_domain_address": null,
+      "source_domain_title": null,
+      "territory": [
+        "Chatham",
+        "Wake"
+      ],
+      "timezone": "US/Eastern"
+    }
+  }
+}

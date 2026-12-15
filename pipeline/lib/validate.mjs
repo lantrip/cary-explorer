@@ -1,4 +1,5 @@
 import { validateCollections } from './collections.mjs'
+import { validateNeighborhoods } from './neighborhoods.mjs'
 import { amenitiesOf, validateDetail } from './visit.mjs'
 
 // Release gates. validateRelease({ catalog, layers, relationships, previousManifest, lastRun, env, allowStale })
@@ -49,6 +50,7 @@ export function validateRelease({
   relationships = { relationships: [] },
   details = null,
   collections = null,
+  neighborhoods = null,
   previousManifest = null,
   lastRun = null,
   env = process.env,
@@ -151,6 +153,9 @@ export function validateRelease({
 
   // Collections (optional artifact): unique ids, titles present, every place in the catalog
   if (collections) errors.push(...validateCollections(collections, ids))
+
+  // Neighbourhoods (optional artifact): unique ids, names present, bbox inside the study area, point inside its bbox
+  if (neighborhoods) errors.push(...validateNeighborhoods(neighborhoods, BOUNDS))
 
   // Counties
   const countyCounts = {}
