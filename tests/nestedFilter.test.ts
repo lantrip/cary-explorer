@@ -32,17 +32,17 @@ const place = (id: string, category: CategoryId): Place => ({
 })
 const ALL = [...ALL_THEME_IDS]
 // Every category except art has places, like the live catalog.
-const DATA: CategoryId[] = ['park', 'trail', 'history', 'wildlife', 'creek', 'watershed', 'community', 'fire-station', 'library']
+const DATA: CategoryId[] = ['park', 'trail', 'history', 'wildlife', 'creek', 'watershed', 'community', 'fire-station', 'library', 'drop-off']
 const AC: ThemeId = 'art-community'
 const PT: ThemeId = 'parks-trails'
 
 describe('shownLayers and canOpenTheme', () => {
   it('leaves out categories without data and keeps geometry layers', () => {
-    expect(shownLayers(AC, DATA)).toEqual(['community', 'fire-station', 'library'])
+    expect(shownLayers(AC, DATA)).toEqual(['community', 'fire-station', 'library', 'drop-off'])
     expect(shownLayers(PT, DATA)).toEqual(['park', 'trail', 'park-outlines', 'proposed-trails'])
   })
   it('treats a null catalog as every category having data', () => {
-    expect(shownLayers(AC, null)).toEqual(['art', 'community', 'fire-station', 'library'])
+    expect(shownLayers(AC, null)).toEqual(['art', 'community', 'fire-station', 'library', 'drop-off'])
   })
   it('returns nothing when no category has data, even for geometry', () => {
     expect(shownLayers(PT, ['creek', 'watershed'])).toEqual([])

@@ -103,7 +103,7 @@ export function VisitInfo({ place, sources }: VisitInfoProps) {
           <p className="text-[14px] text-ink-muted">Visit details aren&apos;t available for this place.</p>
         )}
 
-        {/* Park visit fields (parking, restrooms, wheelchair...) do not apply to a fire station, watershed, creek or library: only the category's own known fields show. */}
+        {/* Park visit fields (parking, restrooms, wheelchair...) do not apply to a fire station, watershed, creek, library or drop-off site: only the category's own known fields show. */}
         {split && showsParkVisitFields(place.category) && (
           <div className="space-y-1 text-[13px] text-ink-muted md:text-xs md:leading-[17px]">
             {split.known.length === 0 && <p className="text-[14px] text-ink md:text-[13px] md:leading-[18px]">No visit details verified yet.</p>}

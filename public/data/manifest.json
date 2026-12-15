@@ -1,15 +1,15 @@
 {
- "version": "bf6a587a7e93ac6c",
- "generatedFrom": "2026-12-15T06:00:09.135Z",
+ "version": "6c53b07cef50438a",
+ "generatedFrom": "2026-12-15T06:59:57.772Z",
  "artifacts": {
-  "catalog": "catalog.b2106d6cb0cc.json",
+  "catalog": "catalog.81a99c57e03b.json",
   "relationships": "relationships.dda84234074c.json",
   "layers": {
    "greenways": "layers/greenways.2b0764aa38f1.geojson",
    "parks": "layers/parks.d1eed74e5cda.geojson",
    "water": "layers/water.acb6378cc0b1.geojson"
   },
-  "places": "places/8ac7a5b906ba/",
+  "places": "places/48974aa10325/",
   "collections": "collections.29bdbc829600.json"
  },
  "sources": [
@@ -157,6 +157,21 @@
    "sourceModified": "2026-09-01T14:36:42.334Z",
    "coverage": "Wake County",
    "lastSuccess": "2026-12-15T05:58:54.184Z",
+   "ok": true,
+   "cadence": "monthly",
+   "cadenceDays": 31
+  },
+  {
+   "id": "wake-solid-waste",
+   "title": "Wake solid waste facilities",
+   "attribution": "Wake County GIS (CC BY 4.0)",
+   "recordCount": 20,
+   "retrievedAt": "2026-12-15T06:59:57.772Z",
+   "licence": "CC BY 4.0",
+   "licenceStatus": "open",
+   "sourceModified": "2026-03-03T13:01:46.008Z",
+   "coverage": "Wake County",
+   "lastSuccess": "2026-12-15T06:59:57.772Z",
    "ok": true,
    "cadence": "monthly",
    "cadenceDays": 31

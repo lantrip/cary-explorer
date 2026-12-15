@@ -12,6 +12,7 @@ export type CategoryId =
   | 'community'
   | 'fire-station'
   | 'library'
+  | 'drop-off'
 
 /** Visit fields a place can be filtered by; present only when the field is known with a source. */
 export type AmenityKey =

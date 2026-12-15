@@ -427,6 +427,16 @@ Sources by field: Wake parks layer for `wake-park-*` places (flags, ADDRESS plus
 
 **Applies to:** `src/features/places/catalog.ts`, `src/features/themes/taxonomy.ts`, `src/features/themes/layerSelection.ts`, `src/features/search/intent.ts`, #131.
 
+## 41. Waste drop-off sites (#138)
+
+**Context:** Residents need to know where they can take household garbage, recycling and hazardous waste. Wake County GIS publishes the Solid Waste Facilities layer (`wake-solid-waste`, item licence CC BY 4.0, checked 2026-12-15). It lists 21 sites with their address, posted hours, who may use them and the materials each one takes.
+
+**Decision:** Each site whose `OPENTO` is not "Businesses only" becomes a `drop-off` place with id `wake-dropoff-<slug of OPERATOR>` (for example `wake-dropoff-convenience-center-2`), name OPERATOR, and town by Census point-in-polygon. Twenty sites are imported. The one businesses-only site is skipped and counted in the build log. None lies outside the coverage area. The description is "<TYPE>. <OPENTO>. Accepts: <MATERIALS>." The card shows the address and hours as posted in the layer, with source `wake-solid-waste` and the layer's last edit date. No relationships are built. In the app, `drop-off` is a category under Art & community ("Drop-off sites"), off by default like fire stations. Search words such as drop-off, recycling, convenience center, landfill and dump map to it.
+
+**Consequence:** Hours come from the layer and may lag each site's own page, so a person should check them before launch. The 12 convenience centers are for Wake residents only, and the description says so. Placement under Art & community is temporary; the category moves to Civic when #129 lands.
+
+**Applies to:** `pipeline/lib/dropoffs.mjs`, `pipeline/scripts/build-catalog.mjs`, `src/features/themes/taxonomy.ts`, `src/features/search/intent.ts`, `docs/sources.md`, #138.
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.

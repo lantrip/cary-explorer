@@ -27,6 +27,7 @@ import { buildCollections } from '../lib/collections.mjs'
 import { CREEK_MIN_M, creekCardDescription, creekDescription, creekPin, creekRelationships, groupCreeks, simplifyCreekLines } from '../lib/creeks.mjs'
 import { CARY_BASIN_REFERENCES, caryLineWatershedIds, cityBasinLine, cityBasins, intersectsScope, mapWatersheds, prepareWatershed, representativePoint, simplifyPolygons, watershedDescription, watershedRelationships } from '../lib/watersheds.mjs'
 import { groupLibraries } from '../lib/libraries.mjs'
+import { groupDropoffs } from '../lib/dropoffs.mjs'
 import { sourceRegistryFields } from '../lib/source-registry.mjs'
 import { registryEntry } from '../lib/health.mjs'
 import { formatRepairReport, newReport, repairFeatures } from '../lib/repair.mjs'
@@ -554,6 +555,8 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
   const fireMeta = readJson(join(SRC, 'wake', 'fire-stations', 'meta.json'))
   const libData = readJson(join(SRC, 'wake', 'libraries', 'data.geojson'))
   const libMeta = readJson(join(SRC, 'wake', 'libraries', 'meta.json'))
+  const wasteData = readJson(join(SRC, 'wake', 'solid-waste', 'data.geojson'))
+  const wasteMeta = readJson(join(SRC, 'wake', 'solid-waste', 'meta.json'))
   const entrancesData = readJson(join(SRC, 'wake', 'park-entrances', 'data.geojson'))
   const entrancesMeta = readJson(join(SRC, 'wake', 'park-entrances', 'meta.json'))
   const featuresMeta = readJson(join(cary('parks-and-recreation-feature-map'), 'meta.json'))
@@ -821,6 +824,33 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
   const libraryStats = { published: libraries.length, skipped: libGroup.skipped, outside: libGroup.libraries.length - libraries.length }
   console.log(`libraries: ${libraryStats.published} published, ${libraryStats.skipped} skipped (non-empty STATUS), ${libraryStats.outside} outside coverage`)
 
+  // Wake solid waste drop-off sites (#138): sites inside the core or nearby area become `drop-off` places; "Businesses only" is skipped.
+  const wasteGroup = groupDropoffs(wasteData.features)
+  const dropoffs = wasteGroup.sites.filter((s) => classify(s.pt, scope) !== 'outside')
+  allIds = assignIds(allIds, dropoffs.map((s) => ({ key: `wake-solid-waste:${s.name.toLowerCase()}`, prefix: 'wake-dropoff', name: s.name })))
+  for (const s of dropoffs) {
+    const pt = roundPos(s.pt, COORD_DECIMALS)
+    const county = countyOf(pt, counties) ?? 'Wake'
+    const place = {
+      id: allIds[`wake-solid-waste:${s.name.toLowerCase()}`],
+      name: s.name,
+      aliases: [],
+      category: 'drop-off',
+      municipality: municipalityOf(pt, towns, county),
+      county,
+      coverage: classify(s.pt, scope),
+      centroid: pt,
+      description: s.description,
+      sourceIds: ['wake-solid-waste'],
+    }
+    if (s.address) place.address = s.address
+    places.push(place)
+    visitCtx.set(place.id, { dropoff: { address: s.address, hours: s.hours } })
+    addRecord(place.id, 'wake-solid-waste', s.name)
+  }
+  const dropoffStats = { published: dropoffs.length, skipped: wasteGroup.skipped, outside: wasteGroup.sites.length - dropoffs.length }
+  console.log(`drop-off sites: ${dropoffStats.published} published, ${dropoffStats.skipped} skipped (businesses only), ${dropoffStats.outside} outside coverage`)
+
   // Wake County greenways outside Cary: named systems become trail places, lines go to the greenways layer.
   const wakeGw = groupWakeGreenways(wakeGreenData.features)
   const trailCandidates = places.map((p) => ({
@@ -1072,6 +1102,17 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
     })
   }
 
+  if (dropoffs.length) {
+    sources.push({
+      id: 'wake-solid-waste',
+      title: title('wake-solid-waste'),
+      name: 'Wake County GIS',
+      url: wasteMeta.url,
+      license: 'CC BY 4.0',
+      retrievedAt: wasteMeta.retrievedAt,
+    })
+  }
+
   if (regionalTrails.length) {
     sources.push({
       id: 'wake-greenways',
@@ -1114,6 +1155,7 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
     wakeGreenways: verifiedDate(wakeGreenMeta),
     fire: verifiedDate(fireMeta),
     library: verifiedDate(libMeta),
+    dropoff: verifiedDate(wasteMeta),
   }, records)
   // The same watersheds that carry the Cary line get the Town of Cary learn-more links (detail files only).
   for (const id of caryLineIds) details[id].references = CARY_BASIN_REFERENCES.map((r) => ({ ...r }))
@@ -1141,7 +1183,7 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
   // Registry fields for the release manifest (decision 19): credit string, publisher modified date, coverage.
   const metaBySource = {
     'cary-parks': parksMeta, 'cary-greenways': greenMeta, 'cary-park-features': featuresMeta, 'wake-parks': wakeMeta,
-    'wake-park-entrances': entrancesMeta, 'wake-fire-stations': fireMeta, 'wake-libraries': libMeta, 'wake-greenways': wakeGreenMeta,
+    'wake-park-entrances': entrancesMeta, 'wake-fire-stations': fireMeta, 'wake-libraries': libMeta, 'wake-solid-waste': wasteMeta, 'wake-greenways': wakeGreenMeta,
     'usgs-wbd-huc12': wbdMeta, 'usgs-3dhp-streams': streamsMeta,
   }
   for (const s of sources) Object.assign(s, sourceRegistryFields(s.id, metaBySource[s.id]), { licenceStatus: registryLicenceStatus(registry, s.id) })
@@ -1204,6 +1246,7 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
     dedupeSkips,
     trailDedupeSkips,
     libraries: libraryStats,
+    dropoffs: dropoffStats,
     wakeGreenways: { kept: wakeGw.kept, dropped: wakeGw.dropped, skipped: wakeGw.skipped, imported: regionalTrails.length },
     jurisdictionMismatches,
     geometryRepair,
