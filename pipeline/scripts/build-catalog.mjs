@@ -31,6 +31,7 @@ import { groupLibraries } from '../lib/libraries.mjs'
 import { groupDropoffs } from '../lib/dropoffs.mjs'
 import { SOURCE_ID as TEAM_SOURCE, validateTeamRows } from '../lib/team-content.mjs'
 import { easternDate, validateFeaturedRows } from '../lib/featured.mjs'
+import { validateStoryRows } from '../lib/stories.mjs'
 import { sourceRegistryFields } from '../lib/source-registry.mjs'
 import { registryEntry } from '../lib/health.mjs'
 import { formatRepairReport, newReport, repairFeatures } from '../lib/repair.mjs'
@@ -44,6 +45,7 @@ const OUT = join(ROOT, 'pipeline', '.staging')
 const CURATED = join(ROOT, 'pipeline', 'relationships.curated.json')
 const TEAM_DIR = join(SRC, 'team', 'curated-places')
 const FEATURED_DIR = join(SRC, 'team', 'featured')
+const STORIES_DIR = join(SRC, 'team', 'stories')
 const LAST_RUN = join(ROOT, 'pipeline', '.last-run.json')
 
 /** The registry's dataset title for a catalog source id. Throws when the registry has none. */
@@ -556,7 +558,7 @@ export function findTrailTwin(name, lines, candidates) {
   return best
 }
 
-export function build({ write = true, outDir = OUT, curatedPath = CURATED, teamDir = TEAM_DIR, featuredDir = FEATURED_DIR, today = easternDate() } = {}) {
+export function build({ write = true, outDir = OUT, curatedPath = CURATED, teamDir = TEAM_DIR, featuredDir = FEATURED_DIR, storiesDir = STORIES_DIR, today = easternDate() } = {}) {
   const parksData = readJson(join(cary('parks-and-recreation-feature-polygons'), 'data.geojson'))
   const pointsData = readJson(join(cary('parks-and-recreation-feature-map'), 'data.geojson'))
   const greenData = readJson(join(cary('proposed-greenway-trails'), 'data.geojson'))
@@ -1292,6 +1294,20 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED, teamD
     featured = { entries: result.entries.length, skipped: new Set(result.problems.map((p) => p.row)).size, expired: result.expired, problems: result.problems }
     if (result.entries.length) featuredText = JSON.stringify({ entries: result.entries }, null, 1) + '\n'
   }
+  // Stories on the place card (#133): same idea as featured. No snapshot, or no good story, means no artifact.
+  let stories = null
+  let storiesText
+  if (readOptional(join(storiesDir, 'meta.json'), null) && Array.isArray(readOptional(join(storiesDir, 'data.json'), null))) {
+    const result = validateStoryRows(readJson(join(storiesDir, 'data.json')), { placeIds: new Set(catalog.places.map((p) => p.id)), today })
+    const placeCount = Object.keys(result.stories).length
+    stories = {
+      stories: Object.values(result.stories).reduce((n, list) => n + list.length, 0),
+      places: placeCount,
+      skipped: new Set(result.problems.map((p) => p.row)).size,
+      problems: result.problems,
+    }
+    if (placeCount) storiesText = JSON.stringify({ places: result.stories }, null, 1) + '\n'
+  }
   // Every geometry that reaches a published layer is repaired (after rounding, so rounding collapses are caught too).
   const sourceOfPlace = new Map(places.map((p) => [p.id, p.sourceIds?.[0]]))
   const geometryRepair = newReport()
@@ -1316,6 +1332,7 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED, teamD
     'neighborhoods.json': JSON.stringify(buildNeighborhoods(hoodsData.features), null, 1) + '\n',
   }
   if (featuredText !== undefined) outputs['featured.json'] = featuredText
+  if (storiesText !== undefined) outputs['stories.json'] = storiesText
   for (const [id, d] of Object.entries(details)) outputs[`places/${id}.json`] = JSON.stringify(d) + '\n'
 
   if (write) {
@@ -1324,6 +1341,7 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED, teamD
     mkdirSync(join(outDir, 'places'), { recursive: true })
     // A featured.json left from an earlier build must not outlive its entries.
     if (featuredText === undefined) rmSync(join(outDir, 'featured.json'), { force: true })
+    if (storiesText === undefined) rmSync(join(outDir, 'stories.json'), { force: true })
     for (const [file, text] of Object.entries(outputs)) writeFileSync(join(outDir, file), text)
     // ids.json is repo state, so only the default build touches it.
     if (outDir === OUT) writeFileSync(idsPath, JSON.stringify(allIds, null, 2) + '\n')
@@ -1345,6 +1363,7 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED, teamD
     dropoffs: dropoffStats,
     teamContent,
     featured,
+    stories,
     wakeGreenways: { kept: wakeGw.kept, dropped: wakeGw.dropped, skipped: wakeGw.skipped, imported: regionalTrails.length },
     jurisdictionMismatches,
     geometryRepair,
@@ -1439,6 +1458,19 @@ export function reportFeatured(featured, lastRunPath) {
   }
 }
 
+/** Prints the stories-tab report and adds it to the refresh run report, next to featured. Never throws. */
+export function reportStories(stories, lastRunPath) {
+  console.log(`team-stories: ${stories.stories} stories on ${stories.places} places, ${stories.skipped} rows skipped`)
+  for (const p of stories.problems) console.log(`  row ${p.row}, column ${p.column}: ${p.reason}`)
+  if (!existsSync(lastRunPath)) return
+  try {
+    const run = JSON.parse(readFileSync(lastRunPath, 'utf8'))
+    writeFileSync(lastRunPath, JSON.stringify({ ...run, stories }, null, 2) + '\n')
+  } catch (e) {
+    console.warn(`could not add the stories report to ${lastRunPath}: ${e.message}`)
+  }
+}
+
 function main() {
   const i = process.argv.indexOf('--out')
   if (i !== -1 && !process.argv[i + 1]) throw new Error('--out needs a directory')
@@ -1452,6 +1484,7 @@ function main() {
   for (const line of formatRepairReport(r.geometryRepair)) console.log(line)
   if (r.teamContent) reportTeamContent(r.teamContent, LAST_RUN)
   if (r.featured) reportFeatured(r.featured, LAST_RUN)
+  if (r.stories) reportStories(r.stories, LAST_RUN)
   console.log(`places: ${r.catalog.places.length}`)
   console.log('by category:', tally('category'))
   console.log('by county:', tally('county'))

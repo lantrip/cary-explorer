@@ -8,7 +8,7 @@ import { fetchSheet } from './fetch-sheet.mjs'
 
 const TYPES = new Set(['ods', 'arcgis', 'arcgis-hub', 'sheet-csv'])
 /** Env var holding the sheet's published CSV link, per sheet-csv source id. The link is never stored in the repo. */
-export const SHEET_ENV = { 'team-curated-places': 'CONTENT_SHEET_CURATED_CSV', 'team-featured': 'CONTENT_SHEET_FEATURED_CSV' }
+export const SHEET_ENV = { 'team-curated-places': 'CONTENT_SHEET_CURATED_CSV', 'team-featured': 'CONTENT_SHEET_FEATURED_CSV', 'team-stories': 'CONTENT_SHEET_STORIES_CSV' }
 const LICENCE_STATUS = new Set(['open', 'restricted', 'unclear'])
 const CADENCE = new Set(['weekly', 'monthly'])
 const REQUIRED = ['id', 'publisher', 'title', 'type', 'url', 'licence', 'licenceStatus', 'attribution', 'cadence', 'fields', 'dir', 'enabled']

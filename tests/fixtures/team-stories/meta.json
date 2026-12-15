@@ -1,0 +1,20 @@
+{
+  "sourceId": "team-stories",
+  "url": "https://docs.google.com/spreadsheets/",
+  "licence": "Cary Explorer team content (licence wording to be agreed, #132)",
+  "licenceStatus": "open",
+  "attribution": "Cary Explorer team",
+  "retrievedAt": "2026-12-14T09:00:00.000Z",
+  "sourceModified": null,
+  "recordCount": 23,
+  "expectedCount": 23,
+  "draftRowsLeftOut": 0,
+  "fields": [
+    "place_id",
+    "title",
+    "type",
+    "date",
+    "url",
+    "publish"
+  ]
+}

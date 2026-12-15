@@ -1011,5 +1011,20 @@
     "dir": "team/featured",
     "enabled": true,
     "note": "Which place the app features on which dates, from a Google Sheet tab published as CSV. Produces no places. The link is not in the repo: it comes from the CONTENT_SHEET_FEATURED_CSV environment variable (a repository variable in the data refresh workflow). Unset means skipped."
+  },
+  {
+    "id": "team-stories",
+    "publisher": "Cary Explorer team",
+    "title": "Team stories",
+    "type": "sheet-csv",
+    "url": "https://docs.google.com/spreadsheets/",
+    "licence": "Cary Explorer team content (licence wording to be agreed, #132)",
+    "licenceStatus": "open",
+    "attribution": "Cary Explorer team",
+    "cadence": "weekly",
+    "fields": ["place_id","title","type","date","url","publish"],
+    "dir": "team/stories",
+    "enabled": true,
+    "note": "Stories (video, broadcast, article links) about a place, from a Google Sheet tab published as CSV. Produces no places. The link is not in the repo: it comes from the CONTENT_SHEET_STORIES_CSV environment variable (a repository variable in the data refresh workflow). Unset means skipped."
   }
 ]
