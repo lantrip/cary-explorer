@@ -6,6 +6,7 @@
   "neighborhoods": 40960,
   "featured": 8192,
   "stories": 32768,
+  "events": 65536,
   "layer": 153600,
   "place": 4096,
   "initialData": 262144,

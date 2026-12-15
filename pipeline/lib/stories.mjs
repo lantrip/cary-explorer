@@ -21,7 +21,7 @@ function isDate(value) {
 }
 
 /** True for a plain https link with no username or password, up to URL_MAX characters. */
-function isSafeLink(value) {
+export function isSafeLink(value) {
   if (typeof value !== 'string' || value.length > URL_MAX) return false
   try {
     const u = new URL(value)

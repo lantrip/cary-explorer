@@ -50,6 +50,7 @@ jobs:
           CONTENT_SHEET_CURATED_CSV: ${{ vars.CONTENT_SHEET_CURATED_CSV }}
           CONTENT_SHEET_FEATURED_CSV: ${{ vars.CONTENT_SHEET_FEATURED_CSV }}
           CONTENT_SHEET_STORIES_CSV: ${{ vars.CONTENT_SHEET_STORIES_CSV }}
+          CONTENT_SHEET_EVENTS_CSV: ${{ vars.CONTENT_SHEET_EVENTS_CSV }}
         run: npm run data:refresh
 
       - name: Test

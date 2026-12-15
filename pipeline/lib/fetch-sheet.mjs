@@ -1,5 +1,6 @@
 // Google Sheets "Publish to web" CSV adapter (#132). The link comes from an env var, never the repo, and is never logged.
 import { FEATURED_REQUIRED, FEATURED_SOURCE_ID } from './featured.mjs'
+import { EVENTS_REQUIRED, EVENTS_SOURCE_ID } from './events.mjs'
 import { STORIES_REQUIRED, STORIES_SOURCE_ID } from './stories.mjs'
 import { readSheet } from './team-content.mjs'
 
@@ -35,6 +36,7 @@ export async function fetchSheetCsv(url, { fetch: fetchFn = globalThis.fetch } =
 function requiredColumns(source) {
   if (source.id === FEATURED_SOURCE_ID) return FEATURED_REQUIRED
   if (source.id === STORIES_SOURCE_ID) return STORIES_REQUIRED
+  if (source.id === EVENTS_SOURCE_ID) return EVENTS_REQUIRED
   return undefined
 }
 

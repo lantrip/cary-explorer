@@ -48,6 +48,25 @@ export function easternToday(now: Date = new Date()): string {
   return easternDay.format(now)
 }
 
+const easternParts = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/New_York',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+})
+
+/** The date (YYYY-MM-DD) and 24-hour time (HH:MM) in New York right now (or at `now`). */
+export function easternNow(now: Date = new Date()): { date: string; time: string } {
+  const parts: Record<string, string> = {}
+  for (const p of easternParts.formatToParts(now)) parts[p.type] = p.value
+  // Some engines write midnight as "24" even with h23.
+  const hour = parts.hour === '24' ? '00' : parts.hour
+  return { date: `${parts.year}-${parts.month}-${parts.day}`, time: `${hour}:${parts.minute}` }
+}
+
 /** The entry whose days include `today`; the newest start wins, a tie goes to the higher row. */
 export function activeFeatured(entries: readonly FeaturedEntry[], today: string): FeaturedEntry | null {
   let best: FeaturedEntry | null = null

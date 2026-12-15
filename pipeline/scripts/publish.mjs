@@ -20,7 +20,7 @@ const serialize = (value) => JSON.stringify(value, null, 1) + '\n'
 const referenced = (m) => {
   const a = m?.artifacts
   if (!a) return new Set()
-  return new Set([a.catalog, a.relationships, a.collections, a.neighborhoods, a.featured, a.stories, ...Object.values(a.layers ?? {}), String(a.places ?? '').replace(/\/$/, '')])
+  return new Set([a.catalog, a.relationships, a.collections, a.neighborhoods, a.featured, a.stories, a.events, ...Object.values(a.layers ?? {}), String(a.places ?? '').replace(/\/$/, '')])
 }
 
 /** Deletes artifact files and folders that neither the new nor the previous manifest references. */
@@ -33,7 +33,7 @@ function prune(outDir, next, previous) {
       if (test(name) && !keep.has(rel)) rmSync(join(dir, name), { recursive: true, force: true })
     }
   }
-  sweep(outDir, '', (n) => /^(catalog|relationships|collections|neighborhoods|featured|stories)(\..+)?\.json(\.tmp-.*)?$/.test(n) || /^manifest\.json\.tmp-/.test(n))
+  sweep(outDir, '', (n) => /^(catalog|relationships|collections|neighborhoods|featured|stories|events)(\..+)?\.json(\.tmp-.*)?$/.test(n) || /^manifest\.json\.tmp-/.test(n))
   sweep(join(outDir, 'layers'), 'layers', () => true)
   sweep(join(outDir, 'places'), 'places', () => true)
 }
@@ -55,7 +55,7 @@ export function publish({
     return fail()
   }
 
-  let catalogText, catalog, layers = {}, layerTexts = {}, relText, relationships, collTexts, collections, hoodTexts, neighborhoods, featuredTexts, featured, storiesTexts, stories
+  let catalogText, catalog, layers = {}, layerTexts = {}, relText, relationships, collTexts, collections, hoodTexts, neighborhoods, featuredTexts, featured, storiesTexts, stories, eventsTexts, events
   const details = {}
   const detailTexts = {}
   try {
@@ -103,6 +103,11 @@ export function publish({
       storiesTexts = readFileSync(join(stagingDir, 'stories.json'), 'utf8')
       stories = JSON.parse(storiesTexts)
     }
+    // Optional: written only when the team's events tab has at least one upcoming event.
+    if (existsSync(join(stagingDir, 'events.json'))) {
+      eventsTexts = readFileSync(join(stagingDir, 'events.json'), 'utf8')
+      events = JSON.parse(eventsTexts)
+    }
   } catch (e) {
     errors.push(`could not read staging: ${e.message}`)
     return fail()
@@ -138,7 +143,7 @@ export function publish({
     }
   } else warnings.push('no .last-run.json; source failure gate skipped')
 
-  const result = validateRelease({ catalog, layers, relationships, details, collections, neighborhoods, featured, stories, previousManifest, lastRun, env, allowStale })
+  const result = validateRelease({ catalog, layers, relationships, details, collections, neighborhoods, featured, stories, events, previousManifest, lastRun, env, allowStale })
   errors.push(...result.errors)
   warnings.push(...result.warnings)
   if (errors.length) return fail()
@@ -154,6 +159,7 @@ export function publish({
   if (hoodTexts !== undefined) hash.update(`\0neighborhoods\0${hoodTexts}`)
   if (featuredTexts !== undefined) hash.update(`\0featured\0${featuredTexts}`)
   if (storiesTexts !== undefined) hash.update(`\0stories\0${storiesTexts}`)
+  if (eventsTexts !== undefined) hash.update(`\0events\0${eventsTexts}`)
   const failed = new Map((lastRun?.sources ?? []).filter((s) => !s.ok).map((s) => [s.id, s]))
   const prevById = new Map((previousManifest?.sources ?? []).map((s) => [s.id, s]))
   const counts = countBySource(catalog, details)
@@ -211,6 +217,10 @@ export function publish({
   if (storiesTexts !== undefined) {
     artifacts.stories = `stories.${h12(storiesTexts)}.json`
     files[artifacts.stories] = storiesTexts
+  }
+  if (eventsTexts !== undefined) {
+    artifacts.events = `events.${h12(eventsTexts)}.json`
+    files[artifacts.events] = eventsTexts
   }
   for (const name of Object.keys(layerTexts).sort()) {
     const base = name.replace(/\.geojson$/, '')

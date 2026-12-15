@@ -6,6 +6,7 @@ export const PER_PLACE_MAX: number
 export const STORY_TYPES: string[]
 export const STORIES_COLUMNS: string[]
 export const STORIES_REQUIRED: string[]
+export function isSafeLink(value: unknown): boolean
 export interface StoryProblem {
   row: number
   column: string

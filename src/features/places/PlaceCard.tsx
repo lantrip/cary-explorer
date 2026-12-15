@@ -18,6 +18,7 @@ import { distanceMeters, formatMilesShort } from '../location/distance'
 import { useLocationStore } from '../location/locationStore'
 import { CoverageLabel } from '../towns/CoverageLabel'
 import { ConnectedPlaces } from './ConnectedPlaces'
+import { EventsSection } from './EventsSection'
 import { StoriesSection } from './StoriesSection'
 import { ReleaseLine } from './ReleaseLine'
 import { useRelease } from './release'
@@ -289,6 +290,8 @@ export function PlaceCard({ place, onClose }: PlaceCardProps) {
         </div>
 
         <ConnectedPlaces place={place} />
+
+        <EventsSection place={place} />
 
         <StoriesSection place={place} />
 

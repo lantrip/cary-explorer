@@ -68,6 +68,9 @@ interface AppState {
   // Open curated collection (URL `collection=<id>`); the map and panel show only its places.
   collectionId: string | null
   setCollectionId: (id: string | null) => void
+  // Upcoming-events list open. Transient panel state, not in the URL; opening it closes the place card and any collection.
+  eventsOpen: boolean
+  setEventsOpen: (open: boolean) => void
   openAbout: () => void
   closeAbout: () => void
   // One-shot camera move for the map (applied by `seq`, no animation).
@@ -127,9 +130,20 @@ export const useAppStore = create<AppState>()((set) => ({
   missingPlaceId: null,
   aboutOpen: false,
   collectionId: null,
+  eventsOpen: false,
+  setEventsOpen: (eventsOpen) =>
+    set((s) => ({
+      eventsOpen,
+      // The list replaces the card and the collection view; the map goes back to the whole catalog.
+      selectedPlaceId: eventsOpen ? null : s.selectedPlaceId,
+      collectionId: eventsOpen ? null : s.collectionId,
+      panelCollapsed: eventsOpen ? false : s.panelCollapsed,
+      sheetState: eventsOpen && s.sheetState === 'peek' ? 'half' : s.sheetState,
+    })),
   setCollectionId: (collectionId) =>
     set((s) => ({
       collectionId,
+      eventsOpen: collectionId !== null ? false : s.eventsOpen,
       // Opening shows the panel again; the list is the collection's own, so stay in the current view.
       panelCollapsed: collectionId !== null ? false : s.panelCollapsed,
       sheetState: collectionId !== null && s.sheetState === 'peek' ? 'half' : s.sheetState,
@@ -159,6 +173,7 @@ export const useAppStore = create<AppState>()((set) => ({
         town: a.town ?? null,
         aboutOpen: a.about ?? false,
         collectionId: a.collectionId ?? null,
+        eventsOpen: false,
         view,
         selectedPlaceId: a.selectedPlaceId,
         missingPlaceId: a.missingPlaceId ?? null,
@@ -178,6 +193,7 @@ export const useAppStore = create<AppState>()((set) => ({
   setSelectedPlaceId: (id) =>
     set((s) => ({
       selectedPlaceId: id,
+      eventsOpen: id !== null ? false : s.eventsOpen,
       droppedPin: id !== null ? null : s.droppedPin,
       selectionOrigin: 'user' as SelectionOrigin,
       missingPlaceId: null,

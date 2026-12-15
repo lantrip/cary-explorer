@@ -1,0 +1,162 @@
+[
+ {
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up event: lakeside test concert",
+  "date": "2027-01-09",
+  "start_time": "10:00",
+  "end_time": "12:00",
+  "url": "https://example.com/events/concert",
+  "publish": "yes",
+  "row": 2
+ },
+ {
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up event: soon test walk",
+  "date": "2026-12-20",
+  "start_time": "09:00",
+  "end_time": "10:30",
+  "url": "https://example.com/events/soon-walk",
+  "publish": "yes",
+  "row": 3
+ },
+ {
+  "place_id": "cary-park-jack-smith-park",
+  "title": "Made-up event: all-day test fair",
+  "date": "2027-03-06",
+  "start_time": "",
+  "end_time": "",
+  "url": "https://example.com/events/fair",
+  "publish": "yes",
+  "row": 4
+ },
+ {
+  "place_id": "cary-park-jack-smith-park",
+  "title": "Made-up event: evening test film",
+  "date": "2027-03-06",
+  "start_time": "18:30",
+  "end_time": "",
+  "url": "https://example.com/events/film",
+  "publish": "yes",
+  "row": 5
+ },
+ {
+  "place_id": "cary-park-hemlock-bluffs-nature-preserve",
+  "title": "Made-up event: later test class",
+  "date": "2027-11-13",
+  "start_time": "14:00",
+  "end_time": "15:00",
+  "url": "https://example.com/events/class",
+  "publish": "yes",
+  "row": 6
+ },
+ {
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up event: already happened",
+  "date": "2026-12-01",
+  "start_time": "10:00",
+  "end_time": "",
+  "url": "https://example.com/events/past",
+  "publish": "yes",
+  "row": 7
+ },
+ {
+  "place_id": "cary-park-no-such-place",
+  "title": "Made-up event: unknown place",
+  "date": "2027-01-15",
+  "start_time": "",
+  "end_time": "",
+  "url": "https://example.com/events/nowhere",
+  "publish": "yes",
+  "row": 8
+ },
+ {
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up event: bad date",
+  "date": "15/01/2027",
+  "start_time": "",
+  "end_time": "",
+  "url": "https://example.com/events/bad-date",
+  "publish": "yes",
+  "row": 9
+ },
+ {
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up event: too far ahead",
+  "date": "2029-06-01",
+  "start_time": "",
+  "end_time": "",
+  "url": "https://example.com/events/far",
+  "publish": "yes",
+  "row": 10
+ },
+ {
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up event: bad time",
+  "date": "2027-01-16",
+  "start_time": "25:00",
+  "end_time": "",
+  "url": "https://example.com/events/bad-time",
+  "publish": "yes",
+  "row": 11
+ },
+ {
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up event: end before start",
+  "date": "2027-01-17",
+  "start_time": "15:00",
+  "end_time": "14:00",
+  "url": "https://example.com/events/backwards",
+  "publish": "yes",
+  "row": 12
+ },
+ {
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up event: end only",
+  "date": "2027-01-18",
+  "start_time": "",
+  "end_time": "14:00",
+  "url": "https://example.com/events/end-only",
+  "publish": "yes",
+  "row": 13
+ },
+ {
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up event: insecure link",
+  "date": "2027-01-19",
+  "start_time": "",
+  "end_time": "",
+  "url": "http://example.com/events/http",
+  "publish": "yes",
+  "row": 14
+ },
+ {
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up event: call 919-555-0100",
+  "date": "2027-01-20",
+  "start_time": "",
+  "end_time": "",
+  "url": "https://example.com/events/phone",
+  "publish": "yes",
+  "row": 15
+ },
+ {
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up event: lakeside test concert",
+  "date": "2027-01-09",
+  "start_time": "10:00",
+  "end_time": "11:00",
+  "url": "https://example.com/events/concert-copy",
+  "publish": "yes",
+  "row": 16
+ },
+ {
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up event: draft",
+  "date": "2027-01-21",
+  "start_time": "",
+  "end_time": "",
+  "url": "https://example.com/events/draft",
+  "publish": "no",
+  "row": 17
+ }
+]
