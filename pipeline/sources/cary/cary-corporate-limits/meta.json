@@ -1,0 +1,17 @@
+{
+  "sourceId": "cary-town-limits",
+  "url": "https://data.townofcary.org/explore/dataset/cary-corporate-limits/",
+  "licence": "CC0-1.0",
+  "licenceStatus": "open",
+  "attribution": "Town of Cary Open Data (CC0 1.0)",
+  "retrievedAt": "2026-12-15T07:32:21.550Z",
+  "sourceModified": "2026-12-12T07:00:33+00:00",
+  "recordCount": 1,
+  "expectedCount": 1,
+  "fields": [
+    "name",
+    "munitype",
+    "muniarea",
+    "jurisd"
+  ]
+}

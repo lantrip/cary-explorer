@@ -31,7 +31,8 @@ import { createBasemapLayer } from './basemap'
 import { MapNotes } from './MapNotes'
 import { ICON_SIZE } from '../themes/icons'
 import { getClusterStyle, getLabelBorderStyle, getPinStyle } from './pinStyles'
-import { LAYER_Z, AREA_LAYER_MIN_ZOOM, geometryStyleFor } from './geometryStyles'
+import { LAYER_Z, AREA_LAYER_MIN_ZOOM, geometryStyleFor, townLimitsStyle } from './geometryStyles'
+import { useTownLimits } from './townLimits'
 import { useGeometryLayers } from './layers'
 import { isGeometryShown } from '../themes/layerSelection'
 import type { GeometryKind, GeometryStatus } from './layers'
@@ -153,6 +154,7 @@ export function MapView() {
   const baseSourceRef = useRef<VectorSource | null>(null)
   const selectedLayerRef = useRef<VectorLayer<VectorSource> | null>(null)
   const lineSourceRef = useRef<VectorSource | null>(null)
+  const townLimitsSourceRef = useRef<VectorSource | null>(null)
   const areaSourceRef = useRef<VectorSource | null>(null)
   const selectedGeomSourceRef = useRef<VectorSource | null>(null)
   const youSourceRef = useRef<VectorSource | null>(null)
@@ -177,6 +179,8 @@ export function MapView() {
   const isDesktop = useIsDesktop()
   const panelCollapsed = useAppStore((s) => s.panelCollapsed)
   const geometry = useGeometryLayers()
+  const townLimitsOn = layerSelection.includes('town-limits')
+  const townLimits = useTownLimits(townLimitsOn)
   useWindowHeightTick()
 
   useEffect(() => {
@@ -239,6 +243,9 @@ export function MapView() {
       minZoom: AREA_LAYER_MIN_ZOOM,
       style: geometryStyle(false),
     })
+    // Context only: under everything else, and left out of `kindOf` below, so it is never picked.
+    const townLimitsSource = new VectorSource()
+    const townLimitsLayer = new VectorLayer({ source: townLimitsSource, zIndex: LAYER_Z.townLimits, style: townLimitsStyle })
     const lineLayer = new VectorLayer({ source: lineSource, zIndex: LAYER_Z.lines, style: geometryStyle(false) })
     // The selected place's geometry: its own top layer, above lines and points, and never picked.
     const selectedGeomLayer = new VectorLayer({
@@ -291,7 +298,7 @@ export function MapView() {
         // to the card, so a pinch then zoomed the whole page. The app is full-screen and never scrolls, so the
         // map always takes wheel and pinch input under the pointer. Keyboard pan/zoom still need map focus.
         interactions: defaultInteractions({ onFocusOnly: false }),
-        layers: [createBasemapLayer(reportTileEvent), areaLayer, lineLayer, clusterLayer, selectedGeomLayer, selectedLayer, youLayer, pinLayer],
+        layers: [createBasemapLayer(reportTileEvent), townLimitsLayer, areaLayer, lineLayer, clusterLayer, selectedGeomLayer, selectedLayer, youLayer, pinLayer],
         view: new View({
           center: fromLonLat(CARY_CENTER),
           zoom: 12,
@@ -459,6 +466,7 @@ export function MapView() {
     baseSourceRef.current = baseSource
     selectedLayerRef.current = selectedLayer
     lineSourceRef.current = lineSource
+    townLimitsSourceRef.current = townLimitsSource
     areaSourceRef.current = areaSource
     selectedGeomSourceRef.current = selectedGeomSource
 
@@ -478,6 +486,7 @@ export function MapView() {
       baseSourceRef.current = null
       selectedLayerRef.current = null
       lineSourceRef.current = null
+      townLimitsSourceRef.current = null
       areaSourceRef.current = null
       selectedGeomSourceRef.current = null
       flownIdRef.current = null
@@ -530,6 +539,14 @@ export function MapView() {
     const selected = allPlaces.find((p) => p.id === selectedPlaceId)
     if (selected) selectedSource.addFeature(toFeature(selected))
   }, [visiblePlaces, allPlaces, selectedPlaceId])
+
+  // The town limits outline follows its own switch only (it holds no places).
+  useEffect(() => {
+    const source = townLimitsSourceRef.current
+    if (!source) return
+    source.clear()
+    if (townLimitsOn) source.addFeatures(townLimits.features)
+  }, [townLimitsOn, townLimits.features])
 
   // Trail lines and park areas for the places that pass the theme and town filters (the same set as the pins).
   // Only the layer sources change here; the map is not recreated. The selected place's geometry goes on its own top layer.

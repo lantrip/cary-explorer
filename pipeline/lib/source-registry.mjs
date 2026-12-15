@@ -9,6 +9,7 @@ const COUNTIES = 'Wake, Chatham and Durham counties (in scope)'
 export const COVERAGE = {
   'cary-parks': 'Town of Cary',
   'cary-greenways': 'Town of Cary',
+  'cary-town-limits': 'Town of Cary',
   'cary-park-features': 'Town of Cary',
   'wake-parks': 'Wake County',
   'wake-park-entrances': 'Wake County',

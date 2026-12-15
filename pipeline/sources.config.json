@@ -75,6 +75,25 @@
     "enabled": true
   },
   {
+    "id": "cary-town-limits",
+    "publisher": "Town of Cary",
+    "title": "Cary corporate limits",
+    "type": "ods",
+    "url": "https://data.townofcary.org/explore/dataset/cary-corporate-limits/",
+    "licence": "CC0-1.0",
+    "licenceStatus": "open",
+    "attribution": "Town of Cary Open Data (CC0 1.0)",
+    "cadence": "weekly",
+    "fields": [
+      "name",
+      "munitype",
+      "muniarea",
+      "jurisd"
+    ],
+    "dir": "cary/cary-corporate-limits",
+    "enabled": true
+  },
+  {
     "id": "parks-and-recreation-feature-map",
     "publisher": "Town of Cary",
     "title": "Parks and Recreation Feature Map",

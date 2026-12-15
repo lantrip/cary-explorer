@@ -1,0 +1,174 @@
+{
+  "visibility": "domain",
+  "fields": [
+    {
+      "name": "name",
+      "description": null,
+      "annotations": {},
+      "label": "Municipality Name",
+      "type": "text"
+    },
+    {
+      "name": "munityp",
+      "description": null,
+      "annotations": {},
+      "label": "Municipal Type",
+      "type": "text"
+    },
+    {
+      "name": "muniarea",
+      "description": null,
+      "annotations": {},
+      "label": "Area in Square Miles",
+      "type": "double"
+    },
+    {
+      "name": "jurisd",
+      "description": null,
+      "annotations": {},
+      "label": "Jurisdiction",
+      "type": "text"
+    },
+    {
+      "name": "shape_area",
+      "description": null,
+      "annotations": {},
+      "label": "SHAPE.STArea()",
+      "type": "double"
+    },
+    {
+      "name": "shape_length",
+      "description": null,
+      "annotations": {},
+      "label": "SHAPE.STLength()",
+      "type": "double"
+    },
+    {
+      "name": "globalid",
+      "description": null,
+      "annotations": {},
+      "label": "GlobalID",
+      "type": "text"
+    },
+    {
+      "name": "created_date",
+      "description": null,
+      "annotations": {},
+      "label": "created_date",
+      "type": "datetime"
+    },
+    {
+      "name": "last_edited_date",
+      "description": null,
+      "annotations": {},
+      "label": "last_edited_date",
+      "type": "datetime"
+    },
+    {
+      "name": "geo_shape",
+      "description": null,
+      "annotations": {},
+      "label": "geo_shape",
+      "type": "geo_shape"
+    },
+    {
+      "name": "geo_point_2d",
+      "description": null,
+      "annotations": {},
+      "label": "geo_point_2d",
+      "type": "geo_point_2d"
+    }
+  ],
+  "dataset_id": "cary-corporate-limits",
+  "dataset_uid": "da_5h6p3m",
+  "has_records": true,
+  "features": [
+    "geo",
+    "analyze",
+    "timeserie"
+  ],
+  "attachments": [],
+  "alternative_exports": [],
+  "data_visible": true,
+  "metas": {
+    "default": {
+      "title": "Cary Corporate Limits",
+      "description": "Corporate Limit for Cary, NC.",
+      "theme": [
+        "Geographic Information System (GIS)",
+        "Spatial planning, Town planning, Permits, Buildings, Equipment, Housing",
+        "Administration, Government, Public finances, Citizenship"
+      ],
+      "keyword": [
+        "Town Limits",
+        "Corporate Limits",
+        "boundaries"
+      ],
+      "license": "CC0 1.0 Universal",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "language": "en",
+      "modified": "2026-12-12T07:00:33+00:00",
+      "publisher": "Cary, NC",
+      "references": "https://maps-apis.carync.gov/server/rest/services/Boundaries/AdministrativeAreas/FeatureServer/2",
+      "attributions": null,
+      "update_frequency": "UPDATE_CONT",
+      "bbox": {
+        "type": "Feature",
+        "geometry": {
+          "coordinates": [
+            [
+              [
+                -78.72945930808783,
+                35.89689135085791
+              ],
+              [
+                -78.95379709079862,
+                35.89689135085791
+              ],
+              [
+                -78.95379709079862,
+                35.64439167268574
+              ],
+              [
+                -78.72945930808783,
+                35.64439167268574
+              ],
+              [
+                -78.72945930808783,
+                35.89689135085791
+              ]
+            ]
+          ],
+          "type": "Polygon"
+        },
+        "properties": {}
+      },
+      "data_processed": "2026-12-12T07:00:33+00:00",
+      "federated": false,
+      "geographic_reference": [
+        "us_80_3710740"
+      ],
+      "geographic_reference_auto": true,
+      "geometry_types": [
+        "MultiPolygon"
+      ],
+      "metadata_languages": [
+        "en"
+      ],
+      "metadata_processed": "2026-12-12T07:00:33.774000+00:00",
+      "modified_updates_on_data_change": true,
+      "modified_updates_on_metadata_change": true,
+      "parent_domain": null,
+      "records_count": 1,
+      "shared_catalog": null,
+      "source_dataset": null,
+      "source_domain": null,
+      "source_domain_address": null,
+      "source_domain_title": null,
+      "territory": [
+        "Cary"
+      ],
+      "timezone": null
+    }
+  }
+}
