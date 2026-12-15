@@ -48,6 +48,7 @@ jobs:
       - name: Refresh data (snapshot, build, publish)
         env:
           CONTENT_SHEET_CURATED_CSV: ${{ vars.CONTENT_SHEET_CURATED_CSV }}
+          CONTENT_SHEET_FEATURED_CSV: ${{ vars.CONTENT_SHEET_FEATURED_CSV }}
         run: npm run data:refresh
 
       - name: Test

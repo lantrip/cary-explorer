@@ -119,7 +119,7 @@ The registry fields and the geometry repair log are explained in `docs/decisions
 
 ## Team content sheet
 
-The team can add its own places in a Google Sheet (#132). Only the **curated places** tab is wired up so far; stories, the featured place and events come later. Until the link below is set, nothing changes: the snapshot step prints `team-curated-places: no sheet configured, skipped`, and the release is the same as before.
+The team can add its own places in a Google Sheet (#132). The **curated places** tab and the **featured** tab are wired up so far; stories and events come later. Until the link below is set, nothing changes: the snapshot step prints `team-curated-places: no sheet configured, skipped`, and the release is the same as before.
 
 **Columns** (the first row is the header; names are not case sensitive; any other column is ignored):
 
@@ -146,6 +146,28 @@ The team can add its own places in a Google Sheet (#132). Only the **curated pla
 **Where problems show up.** The build prints `team-curated-places: N curated rows skipped` with one line per problem (row number, column and reason, never the cell text) and adds `teamContent` (`published`, `skipped`, `problems`) to `pipeline/.last-run.json`. The refresh PR body quotes that file under "Refresh report", so the team sees the problems there.
 
 **How a row becomes a place.** The town comes from the point (Census place boundaries, as for every place); the source is `team-curated-places` (credited "Cary Explorer team"); `website` becomes the place link and the original `id` is kept as its source record. The licence wording is a placeholder to be agreed (#132).
+
+### Featured tab
+
+The featured tab says which place the app features, and on which dates (#134). It makes no places: each row points at a place that already exists. Until its link is set, the snapshot step prints `team-featured: no sheet configured, skipped`, and the release is the same as before.
+
+**Columns** (first row is the header; names are not case sensitive; any other column is ignored):
+
+| Column | Needed | What goes in it |
+|--------|--------|-----------------|
+| `place_id` | yes | The id of a place in the catalog, for example `cary-park-symphony-lake-park` or a `team-` place from the curated tab. |
+| `start` | yes | First day it is featured, `YYYY-MM-DD`. |
+| `end` | yes | Last day it is featured (that day counts), `YYYY-MM-DD`. No more than 92 days after `start`. |
+| `note` | no | A short plain line shown under the place, up to 140 characters. No email addresses or phone numbers. |
+| `publish` | yes | `yes` to publish. Anything else is a draft and is left out with no warning. |
+
+**Publish the tab as CSV** the same way as the curated tab (File, Share, Publish to web, pick the featured tab, CSV). Put the link in the repository variable `CONTENT_SHEET_FEATURED_CSV` (Settings, Secrets and variables, Actions, Variables). The data refresh workflow passes it to the snapshot step; for a local run set the same environment variable (`CONTENT_SHEET_FEATURED_CSV=... npm run data:snapshot -- --only team-featured`). The result is `pipeline/sources/team/featured/{data.json,meta.json}`.
+
+**What the build rejects.** A row is skipped, and never fails the release, when: `place_id` is missing or not a place in the built catalog; `start` or `end` is missing or not a real date; `start` is after `end`; the span is over 92 days; `note` is over 140 characters or looks like an email address or phone number. Rows whose `end` is before the build date (New York time) are dropped without a warning and only counted.
+
+**Where it shows up.** The build prints `team-featured: N entries, M rows skipped, K expired` with one line per problem (row, column, reason, never the cell text) and adds `featured` (`entries`, `skipped`, `expired`, `problems`) to `pipeline/.last-run.json`. When at least one entry is left, the release gets one extra file, `featured.<hash>.json` (`{ "entries": [...] }`), listed as `artifacts.featured` in the manifest. With no entries there is no file and no manifest field.
+
+**When it appears.** A new or changed row shows in the app after the next weekly data refresh is merged. The app does not need a new release for the dates themselves: it picks the entry whose dates include today, in Eastern time, each day. If two entries cover the same day, the one with the later start wins (the lower row in the sheet loses a tie).
 
 ## Weekly workflow
 

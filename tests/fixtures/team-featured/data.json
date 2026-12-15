@@ -1,0 +1,13 @@
+[
+ {"row": 2, "place_id": "cary-park-symphony-lake-park", "start": "2026-12-10", "end": "2026-12-31", "note": "Made-up note: a test walk by the lake.", "publish": "yes"},
+ {"row": 3, "place_id": "cary-greenway-white-oak-creek-greenway", "start": "2026-12-20", "end": "2026-12-31", "note": "Made-up note: a later-starting test pick.", "publish": "yes"},
+ {"row": 4, "place_id": "cary-park-hemlock-bluffs-nature-preserve", "start": "2027-01-05", "end": "2027-02-01", "note": "", "publish": "yes"},
+ {"row": 5, "place_id": "cary-park-jack-smith-park", "start": "2026-11-01", "end": "2026-12-01", "note": "Made-up note: already over.", "publish": "yes"},
+ {"row": 6, "place_id": "cary-park-no-such-place", "start": "2026-12-10", "end": "2026-12-31", "note": "", "publish": "yes"},
+ {"row": 7, "place_id": "cary-park-dorothy-park", "start": "12/15/2026", "end": "2026-12-31", "note": "", "publish": "yes"},
+ {"row": 8, "place_id": "cary-park-dorothy-park", "start": "2026-12-31", "end": "2026-12-20", "note": "", "publish": "yes"},
+ {"row": 9, "place_id": "cary-park-dorothy-park", "start": "2026-12-20", "end": "2027-06-01", "note": "", "publish": "yes"},
+ {"row": 10, "place_id": "cary-park-dorothy-park", "start": "2026-12-20", "end": "2026-12-31", "note": "Ask pat@example.org for details.", "publish": "yes"},
+ {"row": 11, "place_id": "cary-park-dorothy-park", "start": "2026-12-20", "end": "2026-12-31", "note": "Call 919-555-0100 for details.", "publish": "yes"},
+ {"row": 12, "place_id": "cary-park-dorothy-park", "start": "2026-12-20", "end": "2026-12-31", "note": "A made-up note that goes on for far too long to fit in the short space the app has for it, so the sheet check should refuse it and report only the row.", "publish": "yes"}
+]

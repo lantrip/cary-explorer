@@ -3,6 +3,7 @@ import { EMPTY_CARD, PANEL_BODY, PANEL_META, PANEL_TITLE } from '../../lib/style
 import { useAppStore } from '../../store/useAppStore'
 import { CollectionsEntry, CollectionView } from '../collections/CollectionsPanel'
 import { useOpenCollection } from '../collections/collections'
+import { FeaturedBlock } from '../featured/FeaturedBlock'
 import { SavedPlaces } from '../favorites/SavedPlaces'
 import { emptyThemeText, emptyThemes, townBySlug } from '../towns/coverage'
 import { getTheme } from '../themes/themes'
@@ -95,6 +96,7 @@ export function PanelBody() {
           Tap a pin on the map, search by name, or switch to the list. Long-press the map to see which watershed a spot is in, or search by coordinates.
         </p>
       </div>
+      <FeaturedBlock />
       <CollectionsEntry />
       <SavedPlaces />
     </div>

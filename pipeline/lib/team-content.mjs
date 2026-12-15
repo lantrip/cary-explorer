@@ -63,12 +63,12 @@ export function parseCsv(input) {
 /**
  * Reads CSV text into { columns, rows }. Headers are matched ignoring case and surrounding spaces; only COLUMNS are kept.
  * Each row carries `row`, its sheet row number (the header is row 1). Rows with every kept cell empty are dropped.
- * Throws when a required column is missing (the link is probably not a published CSV).
+ * `required` defaults to the curated tab's columns. Throws when a required column is missing (the link is probably not a published CSV).
  */
-export function readSheet(csvText, wanted = COLUMNS) {
+export function readSheet(csvText, wanted = COLUMNS, required = REQUIRED_COLUMNS) {
   const records = parseCsv(csvText)
   const header = (records[0] ?? []).map((h) => h.trim().toLowerCase())
-  const missing = REQUIRED_COLUMNS.filter((c) => !header.includes(c))
+  const missing = required.filter((c) => !header.includes(c))
   if (missing.length) throw new Error(`sheet is missing required column(s): ${missing.join(', ')}`)
   const columns = wanted.filter((c) => header.includes(c))
   const rows = []
@@ -80,9 +80,9 @@ export function readSheet(csvText, wanted = COLUMNS) {
   return { columns, rows }
 }
 
-const EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/
+export const EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/
 // 10+ digit numbers with the usual separators, "+1" prefixes, and 7-digit "555-0100" forms.
-const PHONE = /(?:\+?\d{1,3}[\s.-]?)?(?:\(\d{3}\)|\d{3})[\s.-]?\d{3}[\s.-]?\d{4}|\b\d{3}[.-]\d{4}\b/
+export const PHONE = /(?:\+?\d{1,3}[\s.-]?)?(?:\(\d{3}\)|\d{3})[\s.-]?\d{3}[\s.-]?\d{4}|\b\d{3}[.-]\d{4}\b/
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const NUMBER = /^-?\d+(?:\.\d+)?$/
 const clean = (v) => (typeof v === 'string' ? v.trim().replace(/\s+/g, ' ') : '')
