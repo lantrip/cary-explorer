@@ -65,6 +65,7 @@ export const SRC_WAKE_GREENWAYS = 'wake-greenways'
 export const SRC_WAKE_FIRE = 'wake-fire-stations'
 export const SRC_WAKE_LIBRARIES = 'wake-libraries'
 export const SRC_WAKE_SOLID_WASTE = 'wake-solid-waste'
+export const SRC_TEAM_PLACES = 'team-curated-places'
 
 const PAVED = new Set(['asphalt', 'concrete'])
 
@@ -208,6 +209,7 @@ export function describeWakeAccessibility(segments) {
  *   wake?: Wake parks properties (wake-park-* places),
  *   library?: { address, hours } for wake-library-* places,
  *   dropoff?: { address, hours } for wake-dropoff-* places,
+ *   team?: { address, verifiedAt } for team-* places (curated sheet rows; verifiedAt is the row's own date or the snapshot date),
  *   fire?: { address } for wake-fire-* places (the only visit field a fire station has),
  *   caryPoints?: Cary park feature-map properties inside the park (cary-park-* places),
  *   entrances?: joined Wake park-entrance properties,
@@ -216,7 +218,7 @@ export function describeWakeAccessibility(segments) {
  * }
  */
 export function buildVisitFields(ctx = {}) {
-  const { wake, fire, library, dropoff, caryPoints = [], entrances = [], segments = [], wakeSegments, dates = {} } = ctx
+  const { wake, fire, library, dropoff, team, caryPoints = [], entrances = [], segments = [], wakeSegments, dates = {} } = ctx
   const label = Object.fromEntries(VISIT_FIELDS)
   const out = {}
   const set = (key, value, sourceId, date) => {
@@ -227,6 +229,7 @@ export function buildVisitFields(ctx = {}) {
   if (fire) set('address', text(fire.address), SRC_WAKE_FIRE, dates.fire)
   else if (library) set('address', text(library.address), SRC_WAKE_LIBRARIES, dates.library)
   else if (dropoff) set('address', text(dropoff.address), SRC_WAKE_SOLID_WASTE, dates.dropoff)
+  else if (team) set('address', text(team.address), SRC_TEAM_PLACES, team.verifiedAt)
   else if (wake) set('address', wakeAddress(wake), SRC_WAKE_PARKS, dates.wake)
   else set('address', consensus(entrances.map((e) => wakeAddress(e))), SRC_WAKE_ENTRANCES, dates.entrances)
 

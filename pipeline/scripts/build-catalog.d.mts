@@ -53,7 +53,8 @@ export function municipalityOf(
   county: string | undefined,
 ): string
 export function stripJurisdiction(jurisdiction: unknown): string
-export function build(options?: { write?: boolean; outDir?: string; curatedPath?: string }): {
+export function build(options?: { write?: boolean; outDir?: string; curatedPath?: string; teamDir?: string }): {
+  teamContent: { published: number; skipped: number; problems: { row: number; column: string; reason: string }[] } | null
   relationships: {
     relationships: { from: string; to: string; kind: string; distanceM?: number; basis?: string }[]
   }
@@ -134,3 +135,4 @@ export function findTrailTwin(
 ): { twin: { id: string; centroid: Position; names: Set<string> }; distanceM: number } | undefined
 export function registryTitle(registry: { id: string; title?: string }[], catalogId: string): string
 export function registryLicenceStatus(registry: { id: string; licenceStatus?: string }[], catalogId: string): string
+export function reportTeamContent(teamContent: { published: number; skipped: number; problems: { row: number; column: string; reason: string }[] }, lastRunPath: string): void

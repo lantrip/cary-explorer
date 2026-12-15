@@ -29,6 +29,7 @@ import { CREEK_MIN_M, creekCardDescription, creekDescription, creekPin, creekRel
 import { CARY_BASIN_REFERENCES, caryLineWatershedIds, cityBasinLine, cityBasins, intersectsScope, mapWatersheds, prepareWatershed, representativePoint, simplifyPolygons, watershedDescription, watershedRelationships } from '../lib/watersheds.mjs'
 import { groupLibraries } from '../lib/libraries.mjs'
 import { groupDropoffs } from '../lib/dropoffs.mjs'
+import { SOURCE_ID as TEAM_SOURCE, validateTeamRows } from '../lib/team-content.mjs'
 import { sourceRegistryFields } from '../lib/source-registry.mjs'
 import { registryEntry } from '../lib/health.mjs'
 import { formatRepairReport, newReport, repairFeatures } from '../lib/repair.mjs'
@@ -40,6 +41,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const SRC = join(ROOT, 'pipeline', 'sources')
 const OUT = join(ROOT, 'pipeline', '.staging')
 const CURATED = join(ROOT, 'pipeline', 'relationships.curated.json')
+const TEAM_DIR = join(SRC, 'team', 'curated-places')
+const LAST_RUN = join(ROOT, 'pipeline', '.last-run.json')
 
 /** The registry's dataset title for a catalog source id. Throws when the registry has none. */
 export function registryTitle(registry, catalogId) {
@@ -551,7 +554,7 @@ export function findTrailTwin(name, lines, candidates) {
   return best
 }
 
-export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}) {
+export function build({ write = true, outDir = OUT, curatedPath = CURATED, teamDir = TEAM_DIR } = {}) {
   const parksData = readJson(join(cary('parks-and-recreation-feature-polygons'), 'data.geojson'))
   const pointsData = readJson(join(cary('parks-and-recreation-feature-map'), 'data.geojson'))
   const greenData = readJson(join(cary('proposed-greenway-trails'), 'data.geojson'))
@@ -866,6 +869,38 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
   const dropoffStats = { published: dropoffs.length, skipped: wasteGroup.skipped, outside: wasteGroup.sites.length - dropoffs.length }
   console.log(`drop-off sites: ${dropoffStats.published} published, ${dropoffStats.skipped} skipped (businesses only), ${dropoffStats.outside} outside coverage`)
 
+  // Team curated places (#132): rows from the team's Google Sheet snapshot. No snapshot means no team places and no change.
+  // Bad rows never fail the build: they are skipped and returned as `teamContent.problems` for the refresh report.
+  const teamMeta = readOptional(join(teamDir, 'meta.json'), null)
+  const teamRows = readOptional(join(teamDir, 'data.json'), null)
+  let teamContent = null
+  if (teamMeta && Array.isArray(teamRows)) {
+    const result = validateTeamRows(teamRows, { existingIds: new Set(places.map((p) => p.id)), coverageOf: (pt) => classify(pt, scope) })
+    for (const t of result.places) {
+      const pt = roundPos(t.pt, COORD_DECIMALS)
+      const county = countyOf(pt, counties) ?? 'Wake'
+      const place = {
+        id: t.id,
+        name: t.name,
+        aliases: [],
+        category: t.category,
+        municipality: municipalityOf(pt, towns, county),
+        county,
+        coverage: classify(t.pt, scope),
+        centroid: pt,
+        description: t.description,
+        sourceIds: [TEAM_SOURCE],
+      }
+      if (t.address) place.address = t.address
+      if (t.website) place.url = t.website
+      places.push(place)
+      visitCtx.set(place.id, { team: { address: t.address, verifiedAt: t.updated ?? verifiedDate(teamMeta) } })
+      addRecord(place.id, TEAM_SOURCE, t.sheetId)
+    }
+    teamContent = { published: result.places.length, skipped: result.skipped, problems: result.problems }
+    console.log(`team curated places: ${teamContent.published} published, ${teamContent.skipped} curated rows skipped`)
+  }
+
   // Wake County greenways outside Cary: named systems become trail places, lines go to the greenways layer.
   const wakeGw = groupWakeGreenways(wakeGreenData.features)
   const trailCandidates = places.map((p) => ({
@@ -1128,6 +1163,17 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
     })
   }
 
+  if (teamContent?.published) {
+    sources.push({
+      id: TEAM_SOURCE,
+      title: title(TEAM_SOURCE),
+      name: 'Cary Explorer team',
+      url: teamMeta.url,
+      license: teamMeta.licence,
+      retrievedAt: teamMeta.retrievedAt,
+    })
+  }
+
   if (regionalTrails.length) {
     sources.push({
       id: 'wake-greenways',
@@ -1218,7 +1264,7 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
   const metaBySource = {
     'cary-parks': parksMeta, 'cary-greenways': greenMeta, 'cary-town-limits': limitsMeta, 'cary-park-features': featuresMeta, 'wake-parks': wakeMeta,
     'wake-park-entrances': entrancesMeta, 'wake-fire-stations': fireMeta, 'wake-libraries': libMeta, 'wake-solid-waste': wasteMeta, 'wake-greenways': wakeGreenMeta,
-    'usgs-wbd-huc12': wbdMeta, 'usgs-3dhp-streams': streamsMeta, 'cary-residential-boundaries': hoodsMeta,
+    'usgs-wbd-huc12': wbdMeta, 'usgs-3dhp-streams': streamsMeta, 'cary-residential-boundaries': hoodsMeta, [TEAM_SOURCE]: teamMeta,
   }
   for (const s of sources) Object.assign(s, sourceRegistryFields(s.id, metaBySource[s.id]), { licenceStatus: registryLicenceStatus(registry, s.id) })
   const relationships = computeRelationships(relItems.filter((r) => placeIds.has(r.id)))
@@ -1283,6 +1329,7 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED } = {}
     trailDedupeSkips,
     libraries: libraryStats,
     dropoffs: dropoffStats,
+    teamContent,
     wakeGreenways: { kept: wakeGw.kept, dropped: wakeGw.dropped, skipped: wakeGw.skipped, imported: regionalTrails.length },
     jurisdictionMismatches,
     geometryRepair,
@@ -1349,6 +1396,21 @@ function orderPlace(p) {
   return out
 }
 
+/** Prints the skipped-row report and adds it to the refresh run report, which the data refresh PR body quotes. Never throws. */
+export function reportTeamContent(teamContent, lastRunPath) {
+  if (teamContent.skipped) {
+    console.log(`team-curated-places: ${teamContent.skipped} curated rows skipped`)
+    for (const p of teamContent.problems) console.log(`  row ${p.row}, column ${p.column}: ${p.reason}`)
+  }
+  if (!existsSync(lastRunPath)) return
+  try {
+    const run = JSON.parse(readFileSync(lastRunPath, 'utf8'))
+    writeFileSync(lastRunPath, JSON.stringify({ ...run, teamContent }, null, 2) + '\n')
+  } catch (e) {
+    console.warn(`could not add the curated-row report to ${lastRunPath}: ${e.message}`)
+  }
+}
+
 function main() {
   const i = process.argv.indexOf('--out')
   if (i !== -1 && !process.argv[i + 1]) throw new Error('--out needs a directory')
@@ -1360,6 +1422,7 @@ function main() {
   }
   const dropByMiles = [...r.dropped].sort((a, b) => b.miles - a.miles).slice(0, 10)
   for (const line of formatRepairReport(r.geometryRepair)) console.log(line)
+  if (r.teamContent) reportTeamContent(r.teamContent, LAST_RUN)
   console.log(`places: ${r.catalog.places.length}`)
   console.log('by category:', tally('category'))
   console.log('by county:', tally('county'))

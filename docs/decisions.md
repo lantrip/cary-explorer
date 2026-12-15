@@ -457,6 +457,18 @@ Sources by field: Wake parks layer for `wake-park-*` places (flags, ADDRESS plus
 
 **Applies to:** `pipeline/lib/neighborhoods.mjs`, `pipeline/scripts/build-catalog.mjs`, `pipeline/lib/validate.mjs`, `src/features/neighborhoods/neighborhoods.ts`, `src/features/search/SearchBox.tsx`, #144.
 
+## 44. Team content sheet: curated places (#132)
+
+**Context:** The team keeps curated places in a Google Sheet. This change imports only the curated places tab. The stories, featured place and events tabs come with #133 to #135.
+
+**Decision:** The build downloads the tab as CSV from a "Publish to web" link. The link comes from the repository variable `CONTENT_SHEET_CURATED_CSV`, set by the lantrip team, and is never stored in the repo. Only `https://docs.google.com/spreadsheets/` links are used. With no link, the step is skipped and the release is unchanged. Any column other than the ten listed is dropped at download, so names or emails in extra columns never reach the repo. The columns are id, name, category, lat, lon, description (280 characters or fewer), website (https), address, publish and updated (YYYY-MM-DD). Only `yes` in publish publishes a row. Other values are drafts and never reach the repo. Valid rows become normal places with ids prefixed `team-`, town and county from the point, and source "Cary Explorer team". See [Team content sheet](../pipeline/README.md#team-content-sheet) for the full steps.
+
+Rows are rejected and reported by row, column and reason. The cell text is never reported. Rejected rows are not published, and they never break the release. Rejections cover a bad or duplicate id, an id that clashes with an existing place, an empty name, an unknown category, a trail, creek or watershed (these need a line or outline, and a row is a point), lat or lon that is not a number or is outside the study area, an empty or long description, a non-https website, a bad date, and any text that looks like an email address or phone number. Problems print in the build log and go into the refresh report that the data-refresh PR quotes.
+
+**Consequence:** The licence text is a placeholder: "Cary Explorer team content (licence wording to be agreed, #132)". The team still decides the licence wording and who can edit the sheet.
+
+**Applies to:** `pipeline/lib/team-content.mjs`, `pipeline/lib/fetch-sheet.mjs`, `pipeline/scripts/build-catalog.mjs`, `.github/workflows/data-refresh.yml`, #132.
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.
