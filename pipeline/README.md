@@ -119,7 +119,7 @@ The registry fields and the geometry repair log are explained in `docs/decisions
 
 ## Team content sheet
 
-The team can add its own places in a Google Sheet (#132). The **curated places** tab and the **featured** tab are wired up so far; stories and events come later. Until the link below is set, nothing changes: the snapshot step prints `team-curated-places: no sheet configured, skipped`, and the release is the same as before.
+The team can add its own places in a Google Sheet (#132). The **curated places**, **featured** and **stories** tabs are wired up so far; events come later. Until the link below is set, nothing changes: the snapshot step prints `team-curated-places: no sheet configured, skipped`, and the release is the same as before.
 
 **Columns** (the first row is the header; names are not case sensitive; any other column is ignored):
 
@@ -168,6 +168,29 @@ The featured tab says which place the app features, and on which dates (#134). I
 **Where it shows up.** The build prints `team-featured: N entries, M rows skipped, K expired` with one line per problem (row, column, reason, never the cell text) and adds `featured` (`entries`, `skipped`, `expired`, `problems`) to `pipeline/.last-run.json`. When at least one entry is left, the release gets one extra file, `featured.<hash>.json` (`{ "entries": [...] }`), listed as `artifacts.featured` in the manifest. With no entries there is no file and no manifest field.
 
 **When it appears.** A new or changed row shows in the app after the next weekly data refresh is merged. The app does not need a new release for the dates themselves: it picks the entry whose dates include today, in Eastern time, each day. If two entries cover the same day, the one with the later start wins (the lower row in the sheet loses a tie).
+
+### Stories tab
+
+The stories tab lists video, broadcast and article links about a place (#133). It makes no places: each row points at a place that already exists. Until its link is set, the snapshot step prints `team-stories: no sheet configured, skipped`, and the release is the same as before.
+
+**Columns** (first row is the header; names are not case sensitive; any other column is ignored; all are needed):
+
+| Column | What goes in it |
+|--------|-----------------|
+| `place_id` | The id of a place in the catalog. |
+| `title` | The story's title as plain text, up to 120 characters. No email addresses or phone numbers. |
+| `type` | `video`, `broadcast` or `article`. |
+| `date` | When it came out, `YYYY-MM-DD`, not later than today (New York time). |
+| `url` | An `https://` link, up to 500 characters, with no username or password in it. |
+| `publish` | `yes` to publish. Anything else is a draft and is left out with no warning. |
+
+**Publish the tab as CSV** the same way as the other tabs (File, Share, Publish to web, pick the stories tab, CSV). Put the link in the repository variable `CONTENT_SHEET_STORIES_CSV` (Settings, Secrets and variables, Actions, Variables). For a local run set the same environment variable (`CONTENT_SHEET_STORIES_CSV=... npm run data:snapshot -- --only team-stories`). The result is `pipeline/sources/team/stories/{data.json,meta.json}`.
+
+**What the build rejects.** A row is skipped, and never fails the release, when: `place_id` is missing or not a place in the built catalog; `title` is missing, over 120 characters, or looks like an email address or phone number; `type` is not one of the three; `date` is missing, not a real date, or after the build date; `url` is missing, not `https://`, has a username or password, or is over 500 characters. If the same place lists the same link twice, the later row is skipped. A place keeps its 10 newest stories; older ones are skipped.
+
+**Where it shows up.** The build prints `team-stories: N stories on M places, K rows skipped` with one line per problem (row, column, reason, never the cell text) and adds `stories` (`stories`, `places`, `skipped`, `problems`) to `pipeline/.last-run.json`. When at least one story is left, the release gets one extra file, `stories.<hash>.json` (`{ "places": { "<placeId>": [...] } }`, newest first), listed as `artifacts.stories` in the manifest. With none there is no file and no manifest field.
+
+**When it appears.** A new or changed row shows on the place card after the next weekly data refresh is merged. The app only links to the story: nothing is loaded from the linked site until someone taps the link.
 
 ## Weekly workflow
 

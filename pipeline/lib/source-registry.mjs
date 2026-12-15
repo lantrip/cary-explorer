@@ -20,6 +20,7 @@ export const COVERAGE = {
   'wake-greenways': 'Wake County',
   'team-curated-places': 'Cary area (chosen by the Cary Explorer team)',
   'team-featured': 'Cary area (chosen by the Cary Explorer team)',
+  'team-stories': 'Cary area (chosen by the Cary Explorer team)',
   'usgs-wbd-huc12': COUNTIES,
   'usgs-3dhp-streams': COUNTIES,
 }

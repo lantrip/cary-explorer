@@ -53,9 +53,10 @@ export function municipalityOf(
   county: string | undefined,
 ): string
 export function stripJurisdiction(jurisdiction: unknown): string
-export function build(options?: { write?: boolean; outDir?: string; curatedPath?: string; teamDir?: string; featuredDir?: string; today?: string }): {
+export function build(options?: { write?: boolean; outDir?: string; curatedPath?: string; teamDir?: string; featuredDir?: string; storiesDir?: string; today?: string }): {
   teamContent: { published: number; skipped: number; problems: { row: number; column: string; reason: string }[] } | null
   featured: { entries: number; skipped: number; expired: number; problems: { row: number; column: string; reason: string }[] } | null
+  stories: { stories: number; places: number; skipped: number; problems: { row: number; column: string; reason: string }[] } | null
   relationships: {
     relationships: { from: string; to: string; kind: string; distanceM?: number; basis?: string }[]
   }
@@ -138,3 +139,4 @@ export function registryTitle(registry: { id: string; title?: string }[], catalo
 export function registryLicenceStatus(registry: { id: string; licenceStatus?: string }[], catalogId: string): string
 export function reportTeamContent(teamContent: { published: number; skipped: number; problems: { row: number; column: string; reason: string }[] }, lastRunPath: string): void
 export function reportFeatured(featured: { entries: number; skipped: number; expired: number; problems: { row: number; column: string; reason: string }[] }, lastRunPath: string): void
+export function reportStories(stories: { stories: number; places: number; skipped: number; problems: { row: number; column: string; reason: string }[] }, lastRunPath: string): void

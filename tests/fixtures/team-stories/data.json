@@ -1,0 +1,209 @@
+[
+ {
+  "row": 2,
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up story: a test video about the lake",
+  "type": "video",
+  "date": "2026-12-03",
+  "url": "https://www.youtube.com/watch?v=FAKE0001",
+  "publish": "yes"
+ },
+ {
+  "row": 3,
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up story: a test broadcast piece",
+  "type": "Broadcast",
+  "date": "2026-11-20",
+  "url": "https://example.com/stories/broadcast-1",
+  "publish": "yes"
+ },
+ {
+  "row": 4,
+  "place_id": "cary-park-jack-smith-park",
+  "title": "Made-up story: a test article about the bluffs",
+  "type": "article",
+  "date": "2026-10-05",
+  "url": "https://example.com/stories/article-1",
+  "publish": "yes"
+ },
+ {
+  "row": 5,
+  "place_id": "cary-park-no-such-place",
+  "title": "Made-up story: unknown place",
+  "type": "video",
+  "date": "2026-12-01",
+  "url": "https://example.com/stories/x",
+  "publish": "yes"
+ },
+ {
+  "row": 6,
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up story: bad type",
+  "type": "podcast",
+  "date": "2026-12-01",
+  "url": "https://example.com/stories/bad-type",
+  "publish": "yes"
+ },
+ {
+  "row": 7,
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up story: in the future",
+  "type": "video",
+  "date": "2027-01-05",
+  "url": "https://example.com/stories/future",
+  "publish": "yes"
+ },
+ {
+  "row": 8,
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up story: plain http link",
+  "type": "article",
+  "date": "2026-12-01",
+  "url": "http://example.com/stories/http",
+  "publish": "yes"
+ },
+ {
+  "row": 9,
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up story: link with a login",
+  "type": "article",
+  "date": "2026-12-01",
+  "url": "https://user:pass@example.com/stories/login",
+  "publish": "yes"
+ },
+ {
+  "row": 10,
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up story: ask pat@example.org",
+  "type": "article",
+  "date": "2026-12-01",
+  "url": "https://example.com/stories/email",
+  "publish": "yes"
+ },
+ {
+  "row": 11,
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up story: very long title very long title very long title very long title very long title very long title very long title very long title very long title very long title ",
+  "type": "article",
+  "date": "2026-12-01",
+  "url": "https://example.com/stories/long",
+  "publish": "yes"
+ },
+ {
+  "row": 12,
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up story: same link again",
+  "type": "video",
+  "date": "2026-12-04",
+  "url": "https://www.youtube.com/watch?v=FAKE0001",
+  "publish": "yes"
+ },
+ {
+  "row": 13,
+  "place_id": "cary-park-symphony-lake-park",
+  "title": "Made-up story: a draft",
+  "type": "video",
+  "date": "2026-12-02",
+  "url": "https://example.com/stories/draft",
+  "publish": "no"
+ },
+ {
+  "row": 14,
+  "place_id": "cary-park-hemlock-bluffs-nature-preserve",
+  "title": "Made-up story: bluffs series part 1",
+  "type": "article",
+  "date": "2026-11-01",
+  "url": "https://example.com/stories/series-1",
+  "publish": "yes"
+ },
+ {
+  "row": 15,
+  "place_id": "cary-park-hemlock-bluffs-nature-preserve",
+  "title": "Made-up story: bluffs series part 2",
+  "type": "article",
+  "date": "2026-11-02",
+  "url": "https://example.com/stories/series-2",
+  "publish": "yes"
+ },
+ {
+  "row": 16,
+  "place_id": "cary-park-hemlock-bluffs-nature-preserve",
+  "title": "Made-up story: bluffs series part 3",
+  "type": "article",
+  "date": "2026-11-03",
+  "url": "https://example.com/stories/series-3",
+  "publish": "yes"
+ },
+ {
+  "row": 17,
+  "place_id": "cary-park-hemlock-bluffs-nature-preserve",
+  "title": "Made-up story: bluffs series part 4",
+  "type": "article",
+  "date": "2026-11-04",
+  "url": "https://example.com/stories/series-4",
+  "publish": "yes"
+ },
+ {
+  "row": 18,
+  "place_id": "cary-park-hemlock-bluffs-nature-preserve",
+  "title": "Made-up story: bluffs series part 5",
+  "type": "article",
+  "date": "2026-11-05",
+  "url": "https://example.com/stories/series-5",
+  "publish": "yes"
+ },
+ {
+  "row": 19,
+  "place_id": "cary-park-hemlock-bluffs-nature-preserve",
+  "title": "Made-up story: bluffs series part 6",
+  "type": "article",
+  "date": "2026-11-06",
+  "url": "https://example.com/stories/series-6",
+  "publish": "yes"
+ },
+ {
+  "row": 20,
+  "place_id": "cary-park-hemlock-bluffs-nature-preserve",
+  "title": "Made-up story: bluffs series part 7",
+  "type": "article",
+  "date": "2026-11-07",
+  "url": "https://example.com/stories/series-7",
+  "publish": "yes"
+ },
+ {
+  "row": 21,
+  "place_id": "cary-park-hemlock-bluffs-nature-preserve",
+  "title": "Made-up story: bluffs series part 8",
+  "type": "article",
+  "date": "2026-11-08",
+  "url": "https://example.com/stories/series-8",
+  "publish": "yes"
+ },
+ {
+  "row": 22,
+  "place_id": "cary-park-hemlock-bluffs-nature-preserve",
+  "title": "Made-up story: bluffs series part 9",
+  "type": "article",
+  "date": "2026-11-09",
+  "url": "https://example.com/stories/series-9",
+  "publish": "yes"
+ },
+ {
+  "row": 23,
+  "place_id": "cary-park-hemlock-bluffs-nature-preserve",
+  "title": "Made-up story: bluffs series part 10",
+  "type": "article",
+  "date": "2026-11-10",
+  "url": "https://example.com/stories/series-10",
+  "publish": "yes"
+ },
+ {
+  "row": 24,
+  "place_id": "cary-park-hemlock-bluffs-nature-preserve",
+  "title": "Made-up story: bluffs series part 11",
+  "type": "article",
+  "date": "2026-11-11",
+  "url": "https://example.com/stories/series-11",
+  "publish": "yes"
+ }
+]

@@ -7,6 +7,7 @@ export interface Budgets {
   initialData: number
   jsBundle: number
   featured?: number
+  stories?: number
 }
 export interface BudgetRow {
   file: string

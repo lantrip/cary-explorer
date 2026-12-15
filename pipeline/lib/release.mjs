@@ -28,5 +28,6 @@ export function readRelease(dataDir) {
     collectionsPath: a.collections ? artifactPath(dataDir, a.collections) : undefined,
     neighborhoodsPath: a.neighborhoods ? artifactPath(dataDir, a.neighborhoods) : undefined,
     featuredPath: a.featured ? artifactPath(dataDir, a.featured) : undefined,
+    storiesPath: a.stories ? artifactPath(dataDir, a.stories) : undefined,
   }
 }

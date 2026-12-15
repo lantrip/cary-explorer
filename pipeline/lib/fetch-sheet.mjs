@@ -1,5 +1,6 @@
 // Google Sheets "Publish to web" CSV adapter (#132). The link comes from an env var, never the repo, and is never logged.
 import { FEATURED_REQUIRED, FEATURED_SOURCE_ID } from './featured.mjs'
+import { STORIES_REQUIRED, STORIES_SOURCE_ID } from './stories.mjs'
 import { readSheet } from './team-content.mjs'
 
 export const MAX_CSV_BYTES = 1_000_000
@@ -31,13 +32,19 @@ export async function fetchSheetCsv(url, { fetch: fetchFn = globalThis.fetch } =
   return buf.toString('utf8')
 }
 
+function requiredColumns(source) {
+  if (source.id === FEATURED_SOURCE_ID) return FEATURED_REQUIRED
+  if (source.id === STORIES_SOURCE_ID) return STORIES_REQUIRED
+  return undefined
+}
+
 /**
  * Fetches the sheet and keeps only the allowlisted columns, and only published rows (drafts never reach the repo).
  * Returns { rows, drafts, columns }; rows carry their sheet row number.
  */
 export async function fetchSheet(source, { url, fetch: fetchFn } = {}) {
   const text = await fetchSheetCsv(url, { fetch: fetchFn })
-  const { columns, rows } = readSheet(text, source.fields, source.id === FEATURED_SOURCE_ID ? FEATURED_REQUIRED : undefined)
+  const { columns, rows } = readSheet(text, source.fields, requiredColumns(source))
   const published = rows.filter((r) => String(r.publish ?? '').trim().toLowerCase() === 'yes')
   return { columns, rows: published, drafts: rows.length - published.length }
 }

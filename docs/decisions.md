@@ -479,6 +479,16 @@ Rows are rejected and reported by row, column and reason. The cell text is never
 
 **Applies to:** `pipeline/lib/featured.mjs`, `pipeline/lib/fetch-sheet.mjs`, `pipeline/scripts/build-catalog.mjs`, `pipeline/scripts/publish.mjs`, `pipeline/scripts/check-budgets.mjs`, `.github/workflows/data-refresh.yml`, #134.
 
+## 46. Stories on the place card (#133)
+
+**Context:** The team wants to show its own stories (videos, broadcasts, articles) about a place on that place's card, without a new app release. The word "coverage" already means core or nearby area in the catalog, so it is not used here.
+
+**Decision:** The section is named "Stories". The team keeps a stories tab in the same Google Sheet (columns place_id, title, type, date, url, publish). The link comes from the repository variable `CONTENT_SHEET_STORIES_CSV` and is never stored in the repo. Stories are links only: no embeds, thumbnails, previews or other third-party loads; nothing is fetched from the linked site until someone taps. The build keeps rows that name a place in the catalog, have a title of 120 characters or fewer with no email address or phone number, a type of video, broadcast or article, a real date that is not after the build date (Eastern time), and an `https://` link with no username or password. Other rows are skipped and reported by row, column and reason, never by cell text. A repeated link for the same place is skipped. A place shows at most 10 stories, newest first. When at least one story is left, the release gets a hashed `stories.<hash>.json` listed in the manifest as `artifacts.stories`; with none, nothing is published and the release is unchanged. The app loads the stories file only when a place card first opens. See [Stories tab](../pipeline/README.md#stories-tab).
+
+**Consequence:** A new row shows after the next weekly data refresh is merged. The stories file has a size budget of 32 KiB gzipped.
+
+**Applies to:** `pipeline/lib/stories.mjs`, `pipeline/lib/fetch-sheet.mjs`, `pipeline/scripts/build-catalog.mjs`, `pipeline/scripts/publish.mjs`, `pipeline/scripts/check-budgets.mjs`, `.github/workflows/data-refresh.yml`, #133.
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.
