@@ -46,6 +46,8 @@ jobs:
           exit 1
 
       - name: Refresh data (snapshot, build, publish)
+        env:
+          CONTENT_SHEET_CURATED_CSV: ${{ vars.CONTENT_SHEET_CURATED_CSV }}
         run: npm run data:refresh
 
       - name: Test

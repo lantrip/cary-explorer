@@ -1,0 +1,9 @@
+[
+ { "row": 2, "id": "test-garden-one", "name": "Test Garden One", "category": "community", "lat": "35.7915", "lon": "-78.7811", "description": "A made-up garden used only in tests.", "website": "https://example.org/garden", "address": "1 Test Lane, Cary, NC", "publish": "yes", "updated": "2026-11-20" },
+ { "row": 3, "id": "team-test-hall-two", "name": "Test Hall Two", "category": "history", "lat": "35.7327", "lon": "-78.8503", "description": "A made-up hall in a different town.", "publish": "Yes" },
+ { "row": 4, "id": "bad-category", "name": "Test Place Three", "category": "restaurant", "lat": "35.79", "lon": "-78.78", "description": "Has an unknown category.", "publish": "yes" },
+ { "row": 5, "id": "bad-contact", "name": "Test Place Four", "category": "art", "lat": "35.79", "lon": "-78.78", "description": "Call 919-555-0100 for details.", "publish": "yes" },
+ { "row": 6, "id": "far-away", "name": "Test Place Five", "category": "art", "lat": "40.7", "lon": "-74.0", "description": "Far outside the study area.", "publish": "yes" },
+ { "row": 7, "id": "bad-site", "name": "Test Place Six", "category": "art", "lat": "35.79", "lon": "-78.78", "description": "Website is not https.", "website": "http://example.org", "publish": "yes" },
+ { "row": 8, "id": "draft-place", "name": "Test Place Seven", "category": "art", "lat": "35.79", "lon": "-78.78", "description": "A draft.", "publish": "no" }
+]

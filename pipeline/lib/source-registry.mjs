@@ -18,6 +18,7 @@ export const COVERAGE = {
   'wake-libraries': 'Wake County',
   'wake-solid-waste': 'Wake County',
   'wake-greenways': 'Wake County',
+  'team-curated-places': 'Cary area (chosen by the Cary Explorer team)',
   'usgs-wbd-huc12': COUNTIES,
   'usgs-3dhp-streams': COUNTIES,
 }

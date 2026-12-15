@@ -4,8 +4,11 @@ import { dirname, join } from 'node:path'
 import { fetchArcgis } from './fetch-arcgis.mjs'
 import { fetchHub } from './fetch-hub.mjs'
 import { fetchOds } from './fetch-ods.mjs'
+import { fetchSheet } from './fetch-sheet.mjs'
 
-const TYPES = new Set(['ods', 'arcgis', 'arcgis-hub'])
+const TYPES = new Set(['ods', 'arcgis', 'arcgis-hub', 'sheet-csv'])
+/** Env var holding the sheet's published CSV link, per sheet-csv source id. The link is never stored in the repo. */
+export const SHEET_ENV = { 'team-curated-places': 'CONTENT_SHEET_CURATED_CSV' }
 const LICENCE_STATUS = new Set(['open', 'restricted', 'unclear'])
 const CADENCE = new Set(['weekly', 'monthly'])
 const REQUIRED = ['id', 'publisher', 'title', 'type', 'url', 'licence', 'licenceStatus', 'attribution', 'cadence', 'fields', 'dir', 'enabled']
@@ -26,6 +29,7 @@ export function validateRegistry(sources) {
     if (s.where !== undefined && (typeof s.where !== 'string' || !s.where.trim())) errors.push(`${where}: where must be a non-empty string`)
     if (s.bboxOnly !== undefined && typeof s.bboxOnly !== 'boolean') errors.push(`${where}: bboxOnly must be boolean`)
     if (s.bbox !== undefined && !(Array.isArray(s.bbox) && s.bbox.length === 4 && s.bbox.every((n) => Number.isFinite(n)) && s.bbox[0] < s.bbox[2] && s.bbox[1] < s.bbox[3])) errors.push(`${where}: bbox must be [west, south, east, north]`)
+    if (s.type === 'sheet-csv' && !SHEET_ENV[s.id]) errors.push(`${where}: sheet-csv source has no env var for its link (SHEET_ENV)`)
     if (s.type === 'arcgis-hub' && !/^[0-9a-f]{32}$/.test(String(s.hubItemId ?? ''))) errors.push(`${where}: arcgis-hub needs hubItemId (32 hex)`)
     if (!Array.isArray(s.fields)) errors.push(`${where}: fields must be an array`)
     if (typeof s.enabled !== 'boolean') errors.push(`${where}: enabled must be boolean`)
@@ -87,8 +91,40 @@ async function writeAtomic(path, text, tag) {
   return { tmp, path }
 }
 
+/** Sheet source: keeps the allowlisted columns of published rows in data.json (rows carry their sheet row number). */
+async function snapshotSheet(source, { fetch: fetchFn, outRoot, now, env }) {
+  const { rows, drafts } = await fetchSheet(source, { url: env[SHEET_ENV[source.id]], fetch: fetchFn })
+  const meta = {
+    sourceId: source.id,
+    url: source.url,
+    licence: source.licence,
+    licenceStatus: source.licenceStatus,
+    attribution: source.attribution,
+    retrievedAt: now().toISOString(),
+    sourceModified: null,
+    recordCount: rows.length,
+    expectedCount: rows.length,
+    draftRowsLeftOut: drafts,
+    fields: source.fields,
+  }
+  const dir = join(outRoot, source.dir)
+  await mkdir(dir, { recursive: true })
+  const pending = [
+    await writeAtomic(join(dir, 'data.json'), JSON.stringify(rows, null, 1) + '\n', 'new'),
+    await writeAtomic(join(dir, 'meta.json'), JSON.stringify(meta, null, 2) + '\n', 'new'),
+  ]
+  try {
+    for (const p of pending) await rename(p.tmp, p.path)
+  } catch (e) {
+    await Promise.all(pending.map((p) => rm(p.tmp, { force: true })))
+    throw e
+  }
+  return meta
+}
+
 /** Fetch one source, check the count, and only then replace data.geojson / meta.json. Throws on failure. */
-export async function snapshotSource(source, { fetch: fetchFn = globalThis.fetch, outRoot, now = () => new Date() } = {}) {
+export async function snapshotSource(source, { fetch: fetchFn = globalThis.fetch, outRoot, now = () => new Date(), env = process.env } = {}) {
+  if (source.type === 'sheet-csv') return snapshotSheet(source, { fetch: fetchFn, outRoot, now, env })
   const adapter = source.type === 'arcgis' ? fetchArcgis : source.type === 'arcgis-hub' ? fetchHub : fetchOds
   const raw = await adapter(source, { fetch: fetchFn })
   const retrievedAt = now().toISOString()
@@ -130,7 +166,7 @@ export async function snapshotSource(source, { fetch: fetchFn = globalThis.fetch
 }
 
 /** Snapshot all enabled sources (or one via `only`). Writes lastRunPath. Returns { ok, results }. */
-export async function runSnapshots({ sources, only, fetch: fetchFn = globalThis.fetch, outRoot, lastRunPath, now = () => new Date(), log = () => {} }) {
+export async function runSnapshots({ sources, only, fetch: fetchFn = globalThis.fetch, outRoot, lastRunPath, now = () => new Date(), log = () => {}, env = process.env }) {
   const problems = validateRegistry(sources)
   if (problems.length) throw new Error(`invalid registry:\n  ${problems.join('\n  ')}`)
   const startedAt = now().toISOString()
@@ -146,8 +182,14 @@ export async function runSnapshots({ sources, only, fetch: fetchFn = globalThis.
   }
   const results = []
   for (const s of chosen) {
+    if (s.type === 'sheet-csv' && !String(env[SHEET_ENV[s.id]] ?? '').trim()) {
+      // No link configured yet: not a failure, and any existing snapshot stays as it is.
+      results.push({ id: s.id, ok: true, skipped: true, recordCount: null, expectedCount: null, error: null })
+      log(`${s.id}: no sheet configured, skipped`)
+      continue
+    }
     try {
-      const meta = await snapshotSource(s, { fetch: fetchFn, outRoot, now })
+      const meta = await snapshotSource(s, { fetch: fetchFn, outRoot, now, env })
       results.push({ id: s.id, ok: true, recordCount: meta.recordCount, expectedCount: meta.expectedCount, error: null })
       log(`${s.id}: ${meta.recordCount}/${meta.expectedCount} OK`)
     } catch (e) {

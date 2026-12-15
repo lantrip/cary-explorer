@@ -21,7 +21,7 @@ The same output comes from the same snapshots, so a re-run on unchanged snapshot
 
 `pipeline/sources.config.json` lists every source:
 
-`id`, `publisher`, `title`, `type` (`ods`, `arcgis` or `arcgis-hub`), `url`, `licence`, `licenceStatus` (`open`, `restricted` or `unclear`), `attribution`, `cadence` (`weekly` or `monthly`), `fields` (public field allowlist), `dir`, `enabled`.
+`id`, `publisher`, `title`, `type` (`ods`, `arcgis`, `arcgis-hub` or `sheet-csv`), `url`, `licence`, `licenceStatus` (`open`, `restricted` or `unclear`), `attribution`, `cadence` (`weekly` or `monthly`), `fields` (public field allowlist), `dir`, `enabled`.
 
 An `arcgis-hub` source also needs `hubItemId` (the 32-character item id) and may set `hubLayer` and `where`. An `arcgis` source may also set `bbox` (`[west, south, east, north]`, WGS84, features intersecting it are kept whole), `geometry: false` (attributes only) and `geometryPrecision` (decimal places). It downloads a fresh GeoJSON export from ArcGIS Hub for public items whose own REST host is unreachable (`pipeline/lib/fetch-hub.mjs`). The run fails unless the Hub dataset's `license` equals the registry `licence` and the export count equals the dataset's record count.
 
@@ -116,6 +116,36 @@ Every feature in `layers/greenways.<h>.geojson` has `{ placeId, status, outsideC
 - `cadence` and `cadenceDays` (from the registry; 7 weekly, 31 monthly), so staleness is worked out at view time from `lastSuccess`, never at publish. Older manifests without them still load and are never reported stale.
 
 The registry fields and the geometry repair log are explained in `docs/decisions.md` 34.
+
+## Team content sheet
+
+The team can add its own places in a Google Sheet (#132). Only the **curated places** tab is wired up so far; stories, the featured place and events come later. Until the link below is set, nothing changes: the snapshot step prints `team-curated-places: no sheet configured, skipped`, and the release is the same as before.
+
+**Columns** (the first row is the header; names are not case sensitive; any other column is ignored):
+
+| Column | Needed | What goes in it |
+|--------|--------|-----------------|
+| `id` | yes | Stable lowercase slug (a-z, 0-9, single hyphens, up to 60 characters), unique in the sheet. The place id is `team-` plus this (the prefix is not doubled). Never change it once published. |
+| `name` | yes | Place name. |
+| `category` | yes | A category id: `park`, `trail`, `history`, `wildlife`, `creek`, `watershed`, `art`, `community`, `fire-station`, `library`, `drop-off`. |
+| `lat`, `lon` | yes | Decimal degrees (WGS84), inside the study area. |
+| `description` | yes | One or two plain sentences in our own words, up to 280 characters. |
+| `website` | no | An `https://` link. |
+| `address` | no | Street address, shown as the place's known Address. |
+| `publish` | yes | `yes` to publish. Anything else is a draft: left out of the repo and the release, with no warning. |
+| `updated` | no | `YYYY-MM-DD`, shown as the date the address was verified. Defaults to the snapshot date. |
+
+**Publish the tab as CSV.** In Google Sheets choose File, Share, Publish to web, pick the curated places tab and the format "Comma-separated values (.csv)", then Publish and copy the link. It must start with `https://docs.google.com/spreadsheets/`; other links are refused.
+
+**Where the link goes.** Not in the repo. In GitHub, open Settings, Secrets and variables, Actions, Variables, and add a repository variable `CONTENT_SHEET_CURATED_CSV` with the link. The data refresh workflow passes it to the snapshot step. For a local run, set the same environment variable (`CONTENT_SHEET_CURATED_CSV=... npm run data:snapshot -- --only team-curated-places`). The link is never printed or stored.
+
+**What the snapshot keeps.** Up to 1 MB is downloaded. Only the columns in the table are kept (names, emails or notes in extra columns never reach the repo) and only rows with `publish` = `yes`. The result is `pipeline/sources/team/curated-places/{data.json,meta.json}`; each row keeps its sheet row number. If the link is unset, an existing snapshot is left alone.
+
+**What the build rejects.** Each published row is checked, and a row with any of these problems is skipped and never published: missing, invalid or duplicate `id`; an id already used by another place; empty `name`; unknown `category`; `lat` or `lon` not a number or outside the study area; empty or too long `description`; `website` not https; `updated` not a real date; any text cell that looks like an email address or a phone number. Bad rows never fail the release.
+
+**Where problems show up.** The build prints `team-curated-places: N curated rows skipped` with one line per problem (row number, column and reason, never the cell text) and adds `teamContent` (`published`, `skipped`, `problems`) to `pipeline/.last-run.json`. The refresh PR body quotes that file under "Refresh report", so the team sees the problems there.
+
+**How a row becomes a place.** The town comes from the point (Census place boundaries, as for every place); the source is `team-curated-places` (credited "Cary Explorer team"); `website` becomes the place link and the original `id` is kept as its source record. The licence wording is a placeholder to be agreed (#132).
 
 ## Weekly workflow
 

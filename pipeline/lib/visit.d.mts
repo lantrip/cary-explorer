@@ -27,6 +27,7 @@ export function buildVisitFields(ctx?: {
   fire?: { address?: string }
   library?: { address?: string; hours?: string }
   dropoff?: { address?: string; hours?: string }
+  team?: { address?: string; verifiedAt?: string }
   caryPoints?: Props[]
   entrances?: Props[]
   segments?: Props[]
