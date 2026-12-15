@@ -84,6 +84,9 @@ export const TAXONOMY = [
       { id: 'fire-station', label: 'Community services', placeLabel: 'Fire station', defaultOn: false },
       // On: libraries are places to visit and there are few of them (about two dozen county-wide).
       { id: 'library', label: 'Libraries', placeLabel: 'Library', defaultOn: true },
+      // Off: a utility (where to take recycling and hazardous waste), not a place to explore; a search for recycling switches it on.
+      // Sits here for now and moves to Civic when #129 lands.
+      { id: 'drop-off', label: 'Drop-off sites', placeLabel: 'Drop-off site', defaultOn: false },
     ],
   },
 ] as const satisfies readonly ThemeNode[]

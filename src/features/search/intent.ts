@@ -3,7 +3,7 @@
 //
 // Category words (singular or plural, case and punctuation ignored): park, trail (also greenway), history (also historic
 // site), wildlife, creek (also stream), watershed, water (both creeks and watersheds), art (also public art), community
-// (also community center), fire station (also firehouse), library.
+// (also community center), fire station (also firehouse), library, drop-off site (also recycling, recycling center, convenience center, landfill, dump).
 // "playground", "restroom" and other amenities are NOT categories and are not mapped here. Several categories may be joined
 // with "and"/"or" ("parks and trails in Cary"). A leading "show (me)", "find", "list" or "all" is ignored.
 // Towns: a town label or slug ("Holly Springs", "holly-springs"), optionally after "town of"/"city of"; "unincorporated" and
@@ -65,6 +65,19 @@ const CATEGORY_WORDS: Readonly<Record<string, readonly CategoryId[]>> = {
   libraries: ['library'],
   'public library': ['library'],
   'public libraries': ['library'],
+  // normalizeText turns "drop-off" into "drop off", so only the spaced forms can match.
+  'drop off': ['drop-off'],
+  'drop offs': ['drop-off'],
+  'drop off site': ['drop-off'],
+  'drop off sites': ['drop-off'],
+  recycling: ['drop-off'],
+  'recycling center': ['drop-off'],
+  'recycling centers': ['drop-off'],
+  'convenience center': ['drop-off'],
+  'convenience centers': ['drop-off'],
+  landfill: ['drop-off'],
+  landfills: ['drop-off'],
+  dump: ['drop-off'],
 }
 
 /** Words that may sit between "near this" and the place name ("near this park Bond Park"). */

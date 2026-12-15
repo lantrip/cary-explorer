@@ -6,7 +6,7 @@ import { ALL_THEME_IDS } from '../src/lib/urlState'
 import type { CategoryId, ThemeId } from '../src/types/place'
 
 const ALL = [...ALL_THEME_IDS]
-const DATA: CategoryId[] = ['park', 'trail', 'history', 'wildlife', 'creek', 'watershed', 'community', 'fire-station', 'library']
+const DATA: CategoryId[] = ['park', 'trail', 'history', 'wildlife', 'creek', 'watershed', 'community', 'fire-station', 'library', 'drop-off']
 const COUNTS = { park: 10, trail: 5, community: 8, 'fire-station': 89, library: 23, creek: 172, watershed: 57 }
 
 describe('filter text', () => {

@@ -101,7 +101,7 @@ describe('applying a theme', () => {
     })
   })
   it('showAll turns on every non-default layer of the active themes', () => {
-    expect(showAllOverrides(ALL)).toEqual({ 'proposed-trails': true, 'fire-station': true })
+    expect(showAllOverrides(ALL)).toEqual({ 'proposed-trails': true, 'fire-station': true, 'drop-off': true })
     expect(showAllOverrides(['water'])).toEqual({})
   })
   it('applyUrlState normalises layers against the themes', () => {
@@ -149,8 +149,8 @@ describe('the filter selector', () => {
   })
   it('lists switched-off layers for the active themes', () => {
     const sel = resolveLayers(ALL, { trail: false })
-    expect(switchedOffLayers(ALL, sel)).toEqual(['trail', 'proposed-trails', 'fire-station'])
-    expect(hiddenCategories(ALL, sel)).toEqual(['trail', 'fire-station'])
+    expect(switchedOffLayers(ALL, sel)).toEqual(['trail', 'proposed-trails', 'fire-station', 'drop-off'])
+    expect(hiddenCategories(ALL, sel)).toEqual(['trail', 'fire-station', 'drop-off'])
     expect(switchedOffLayers(['water'], resolveLayers(['water'], {}))).toEqual([])
   })
 })

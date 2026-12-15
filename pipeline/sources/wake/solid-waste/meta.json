@@ -1,0 +1,21 @@
+{
+  "sourceId": "wake-solid-waste",
+  "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/Solid_Waste_Facilities/FeatureServer/0",
+  "licence": "CC-BY-4.0",
+  "licenceStatus": "open",
+  "attribution": "Wake County GIS (CC BY 4.0)",
+  "retrievedAt": "2026-12-15T06:59:57.772Z",
+  "sourceModified": "2026-03-03T13:01:46.008Z",
+  "recordCount": 21,
+  "expectedCount": 21,
+  "fields": [
+    "OBJECTID",
+    "OPERATOR",
+    "TYPE",
+    "CATEGORY",
+    "ADDRESS",
+    "HOURS",
+    "OPENTO",
+    "MATERIALS"
+  ]
+}

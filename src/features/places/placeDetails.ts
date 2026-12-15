@@ -250,6 +250,7 @@ const CARD_FIELD_RULES: Partial<Record<CategoryId, CardFieldRule>> = {
   creek: { keys: 'all', notVerified: false },
   watershed: { keys: 'all', notVerified: false },
   library: { keys: ['address', 'hours'], notVerified: false },
+  'drop-off': { keys: ['address', 'hours'], notVerified: false },
 }
 
 const ruleFor = (category: CategoryId): CardFieldRule => CARD_FIELD_RULES[category] ?? PARK_RULE

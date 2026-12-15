@@ -14,6 +14,7 @@ export const COVERAGE = {
   'wake-park-entrances': 'Wake County',
   'wake-fire-stations': 'Wake County',
   'wake-libraries': 'Wake County',
+  'wake-solid-waste': 'Wake County',
   'wake-greenways': 'Wake County',
   'usgs-wbd-huc12': COUNTIES,
   'usgs-3dhp-streams': COUNTIES,

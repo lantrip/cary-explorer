@@ -347,6 +347,20 @@
     "enabled": true
   },
   {
+    "id": "wake-solid-waste",
+    "publisher": "Wake County GIS",
+    "title": "Wake solid waste facilities",
+    "type": "arcgis",
+    "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/Solid_Waste_Facilities/FeatureServer/0",
+    "licence": "CC-BY-4.0",
+    "licenceStatus": "open",
+    "attribution": "Wake County GIS (CC BY 4.0)",
+    "cadence": "monthly",
+    "fields": ["OBJECTID","OPERATOR","TYPE","CATEGORY","ADDRESS","HOURS","OPENTO","MATERIALS"],
+    "dir": "wake/solid-waste",
+    "enabled": true
+  },
+  {
     "id": "wake-fire-stations",
     "publisher": "Wake County GIS",
     "title": "Fire stations in Wake County",

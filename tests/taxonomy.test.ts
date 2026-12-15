@@ -12,7 +12,7 @@ describe('taxonomy', () => {
 
   it('lists layers in order', () => {
     expect(LAYER_IDS).toEqual([
-      'park', 'trail', 'park-outlines', 'proposed-trails', 'history', 'wildlife', 'creek', 'watershed', 'art', 'community', 'fire-station', 'library',
+      'park', 'trail', 'park-outlines', 'proposed-trails', 'history', 'wildlife', 'creek', 'watershed', 'art', 'community', 'fire-station', 'library', 'drop-off',
     ])
   })
 
@@ -33,6 +33,7 @@ describe('taxonomy', () => {
       community: 'art-community',
       'fire-station': 'art-community',
       library: 'art-community',
+      'drop-off': 'art-community',
     })
     expect(LAYER_THEME).toEqual({ ...CATEGORY_THEME, 'proposed-trails': 'parks-trails', 'park-outlines': 'parks-trails' })
   })
@@ -51,6 +52,7 @@ describe('taxonomy', () => {
       community: 'Community',
       'fire-station': 'Community services',
       library: 'Libraries',
+      'drop-off': 'Drop-off sites',
     })
   })
 
@@ -66,6 +68,7 @@ describe('taxonomy', () => {
       community: 'Community',
       'fire-station': 'Fire station',
       library: 'Library',
+      'drop-off': 'Drop-off site',
     })
   })
 
