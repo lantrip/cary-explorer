@@ -8,6 +8,8 @@ import { useRelease } from '../places/release'
 import { usePlaces } from '../places/usePlaces'
 import { BASEMAP_CREDIT, buildCreditsRows, formatCreditDate, showEbirdSection, type CreditsRow } from './credits'
 import { CREDITS_BUTTON_ID } from './CreditsButton'
+import { FormLinks } from './FormLinks'
+import { visibleForms } from './forms'
 import { PrivacyNotice } from './PrivacyNotice'
 
 const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link'
@@ -179,6 +181,15 @@ function OpenDialog() {
                 . Photos and audio from eBird and the Macaulay Library are not included here; they belong to their
                 contributors and need separate rights.
               </p>
+            </section>
+          )}
+
+          {visibleForms(['addSpot', 'sponsor']).length > 0 && (
+            <section aria-labelledby="about-help" className="space-y-2">
+              <h3 id="about-help" className={h3Class}>
+                Help build Cary Explorer
+              </h3>
+              <FormLinks ids={['addSpot', 'sponsor']} />
             </section>
           )}
 

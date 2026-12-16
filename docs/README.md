@@ -10,4 +10,4 @@ Spike results: [geographic scope](scope.md), [eBird rules](ebird.md), [sources a
 
 Per-town source coverage (which source supplies which theme in which town): [source-matrix.md](source-matrix.md).
 
-Turning on the "Ask us to feature this place" link: [feature-form.md](feature-form.md).
+Turning on the team form links (feature a place, add a spot, request a review, sponsor): [forms.md](forms.md).

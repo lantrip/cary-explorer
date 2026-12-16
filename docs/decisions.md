@@ -509,6 +509,16 @@ Rows are rejected and reported by row, column and reason. The cell text is never
 
 **Applies to:** `src/features/home/`, `src/lib/route.ts`, `src/lib/urlState.ts`, `src/store/useAppStore.ts`, `src/app/App.tsx`, `src/app/useUrlSync.ts`.
 
+## 49. Team-run forms
+
+**Context:** The team wants visitors to suggest missing places, and places and businesses to ask for a review or apply to sponsor, without the app collecting anything.
+
+**Decision:** Three new Google Forms (Add a spot, Request a review, Apply to be a sponsor) join the existing feature form. The lantrip team runs all of them. Each is a link constant in `src/features/about/forms.ts` that ships empty, and the link is hidden until the constant holds a valid https Google Forms or `forms.gle` link; the welcome page's "Help build Cary Explorer" area is hidden entirely when none of its three links is set. Links open in a new tab. The app stores and sends no personal data: what people type goes to Google and the team. The team reviews Add a spot entries and adds approved ones to the curated-places tab (decision 44). Any future sponsored item in the app must carry a clear "Sponsored" label. See [forms.md](forms.md).
+
+**Consequence:** Turning a form on is a one-line change. Only the two place forms (feature, review) can prefill the place name.
+
+**Applies to:** `src/features/about/`, `src/features/places/PlaceCard.tsx`, `src/features/home/HomePage.tsx`, `docs/forms.md`.
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.
