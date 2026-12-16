@@ -3,6 +3,7 @@ import { create } from 'zustand'
 import type { AmenityKey, ThemeId } from '../types/place'
 import { normalizeAmenities } from '../features/places/amenities'
 import { THEMES } from '../features/themes/themes'
+import { resolveRoute } from '../lib/route'
 import {
   normalizeOverrides,
   closeEmptyThemes,
@@ -39,13 +40,27 @@ export interface UrlApply {
   town?: string | null
   about?: boolean
   collectionId?: string | null
+  /** Whether the welcome page shows after this URL is applied (the route is `/`); absent means closed. */
+  home?: boolean
   selectedPlaceId: string | null
   missingPlaceId?: string | null
   origin: SelectionOrigin
 }
 export type SelectionOrigin = 'user' | 'url'
 
+/** The welcome page is the `/` route: no window (tests, SSR) means the map. */
+function initialHome(): boolean {
+  return typeof window !== 'undefined' && resolveRoute(window.location.pathname, window.location.search).route === 'home'
+}
+
 interface AppState {
+  // Welcome page open above the map: true exactly when the route is `/` (the map is `/map`). Real state or a place, collection, events list or point leaves it.
+  homeOpen: boolean
+  closeHome: () => void
+  // Back to the welcome page: clears the selected place, open collection and events list.
+  openHome: () => void
+  // Welcome-page theme card: only this theme on at its defaults, map view, and the map frames its places. One `set`, so Back undoes it in one step.
+  showOnlyTheme: (id: ThemeId) => void
   selectedPlaceId: string | null
   activeThemes: ThemeId[]
   // Layer switches that differ from the theme defaults (see features/themes/layerSelection.ts).
@@ -110,12 +125,28 @@ interface AppState {
 }
 
 export const useAppStore = create<AppState>()((set) => ({
+  homeOpen: initialHome(),
+  closeHome: () => set({ homeOpen: false }),
+  openHome: () => set({ homeOpen: true, selectedPlaceId: null, collectionId: null, eventsOpen: false, missingPlaceId: null }),
+  showOnlyTheme: (id) =>
+    set((s) => ({
+      homeOpen: false,
+      activeThemes: [id],
+      layerOverrides: {},
+      view: 'map' as ViewMode,
+      sheetState: s.sheetState === 'full' ? 'half' : s.sheetState,
+      selectedPlaceId: null,
+      collectionId: null,
+      eventsOpen: false,
+      fitRequest: { seq: (s.fitRequest?.seq ?? 0) + 1 },
+    })),
   selectedPlaceId: null,
   droppedPin: null,
   setDroppedPin: (droppedPin) => set({ droppedPin }),
   showPoint: (pin, recenter, zoom = 16) =>
     set((s) => ({
       droppedPin: pin,
+      homeOpen: false,
       ...(recenter ? { cameraRequest: { center: [pin.lon, pin.lat] as [number, number], zoom, seq: (s.cameraRequest?.seq ?? 0) + 1 } } : {}),
     })),
   activeThemes: THEMES.map((t) => t.id),
@@ -134,6 +165,7 @@ export const useAppStore = create<AppState>()((set) => ({
   setEventsOpen: (eventsOpen) =>
     set((s) => ({
       eventsOpen,
+      homeOpen: eventsOpen ? false : s.homeOpen,
       // The list replaces the card and the collection view; the map goes back to the whole catalog.
       selectedPlaceId: eventsOpen ? null : s.selectedPlaceId,
       collectionId: eventsOpen ? null : s.collectionId,
@@ -143,6 +175,7 @@ export const useAppStore = create<AppState>()((set) => ({
   setCollectionId: (collectionId) =>
     set((s) => ({
       collectionId,
+      homeOpen: collectionId !== null ? false : s.homeOpen,
       eventsOpen: collectionId !== null ? false : s.eventsOpen,
       // Opening shows the panel again; the list is the collection's own, so stay in the current view.
       panelCollapsed: collectionId !== null ? false : s.panelCollapsed,
@@ -155,7 +188,7 @@ export const useAppStore = create<AppState>()((set) => ({
   cameraRequest: null,
   fitRequest: null,
   boundsRequest: null,
-  requestBounds: (bbox) => set((s) => ({ boundsRequest: { bbox, seq: (s.boundsRequest?.seq ?? 0) + 1 } })),
+  requestBounds: (bbox) => set((s) => ({ homeOpen: false, boundsRequest: { bbox, seq: (s.boundsRequest?.seq ?? 0) + 1 } })),
   requestFit: () => set((s) => ({ fitRequest: { seq: (s.fitRequest?.seq ?? 0) + 1 } })),
   requestCamera: (center, zoom) =>
     set((s) => ({ cameraRequest: { center, zoom, seq: (s.cameraRequest?.seq ?? 0) + 1 } })),
@@ -174,6 +207,7 @@ export const useAppStore = create<AppState>()((set) => ({
         aboutOpen: a.about ?? false,
         collectionId: a.collectionId ?? null,
         eventsOpen: false,
+        homeOpen: a.home ?? false,
         view,
         selectedPlaceId: a.selectedPlaceId,
         missingPlaceId: a.missingPlaceId ?? null,
@@ -193,6 +227,7 @@ export const useAppStore = create<AppState>()((set) => ({
   setSelectedPlaceId: (id) =>
     set((s) => ({
       selectedPlaceId: id,
+      homeOpen: id !== null ? false : s.homeOpen,
       eventsOpen: id !== null ? false : s.eventsOpen,
       droppedPin: id !== null ? null : s.droppedPin,
       selectionOrigin: 'user' as SelectionOrigin,

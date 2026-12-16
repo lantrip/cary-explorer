@@ -1,6 +1,7 @@
 // Desktop (md+) left side panel: title, search, town and theme filters, view toggle and body. Collapsible to a floating "Places" button.
 import { useEffect, useRef } from 'react'
 import { CreditsButton } from '../about/CreditsButton'
+import { HomeButton } from '../home/HomeButton'
 import { CategoryIcon } from '../themes/CategoryIcon'
 import { SearchBox } from '../search/SearchBox'
 import { ThemeFilter } from '../themes/ThemeFilter'
@@ -101,7 +102,8 @@ export function DesktopPanel() {
         {/* Footer entry point; while the panel is collapsed (inert) a floating button below takes over.
             md+: 40px footer (taller for touch); px-2 plus the link's px-3 puts its text on the panel's 20px edge. */}
         {!collapsed && (
-          <div className="shrink-0 border-t border-line px-3 py-1 md:flex md:min-h-10 md:items-center md:px-2 md:py-0">
+          <div className="shrink-0 border-t border-line px-3 py-1 md:flex md:min-h-10 md:items-center md:gap-1 md:px-2 md:py-0">
+            <HomeButton variant="text" />
             <CreditsButton variant="text" />
           </div>
         )}
@@ -121,7 +123,8 @@ export function DesktopPanel() {
         </button>
       )}
       {collapsed && (
-        <div className="absolute bottom-12 left-4 z-20 rounded-control border border-line bg-white shadow-md">
+        <div className="absolute bottom-12 left-4 z-20 flex rounded-control border border-line bg-white shadow-md">
+          <HomeButton variant="text" />
           <CreditsButton variant="text" />
         </div>
       )}

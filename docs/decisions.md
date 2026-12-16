@@ -499,6 +499,16 @@ Rows are rejected and reported by row, column and reason. The cell text is never
 
 **Applies to:** `pipeline/lib/events.mjs`, `pipeline/lib/fetch-sheet.mjs`, `pipeline/scripts/build-catalog.mjs`, `pipeline/scripts/publish.mjs`, `pipeline/scripts/check-budgets.mjs`, `.github/workflows/data-refresh.yml`, #135.
 
+## 48. Welcome page
+
+**Context:** The app opened straight into the map with a small panel, so a first-time visitor could not see at a glance what it covers.
+
+**Decision:** The welcome page has its own address: `/` is the welcome page and `/map` is the map app. An old shared link that carries any app state on `/` (a place, search, map position, themes, layers, amenities, town, collection, view or credits param; see `shouldShowHome` in `src/lib/urlState.ts`) is forwarded to `/map` with the same query and hash, replacing the entry so Back does not bounce. `/map`, with or without a query, always shows the map. `/` with no app state shows the welcome page; unknown or invalid params such as `utm_source` do not count and are left in place. Any other path (for example `/foo`) is replaced by `/` and shows the welcome page; requests for files under `/data/`, `/assets/` and `/__local/` are not touched. The rules live in `resolveRoute` in `src/lib/route.ts`. The page offers search, "Open the map", "Browse the list", a card per theme, this week's featured place and events, the collections and a short "How it works". Leaving it (opening the map or list, a theme card, a search result, a featured place, event or collection) pushes one history entry at `/map?...` carrying what the action set. The "Home" button pushes `/`, clears the selected place, collection and events list, and drops the app params from the address. While on `/` the app writes no app params. Back and Forward re-read the route and the query. Every link the app shares ("Copy link") points at `/map?...`. It uses no new storage, no new requests and no outside fonts or images; everything on it comes from data the app already loads.
+
+**Consequence:** A reload keeps you where you are: `/` shows the welcome page and `/map?...` the map. The production server must answer `/map` with `index.html`; the container's nginx already falls back to it for any unknown path, and the container smoke test checks `/map` and `/map?...`.
+
+**Applies to:** `src/features/home/`, `src/lib/route.ts`, `src/lib/urlState.ts`, `src/store/useAppStore.ts`, `src/app/App.tsx`, `src/app/useUrlSync.ts`.
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.

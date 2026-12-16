@@ -5,6 +5,7 @@ import { catalogStore } from '../features/places/catalogStore'
 import { getCollections } from '../features/collections/collections'
 import { onCameraChange } from '../lib/cameraBus'
 import { parseUrlState, serializeUrlState, type ParsedUrlState, type UrlCamera, type UrlState } from '../lib/urlState'
+import { pathFor, resolveRoute, type Route } from '../lib/route'
 
 const SEARCH_DEBOUNCE_MS = 400
 const CAMERA_DEBOUNCE_MS = 300
@@ -35,10 +36,12 @@ export function useUrlSync() {
         collection: s.collectionId,
       }
     }
-    const write = (mode: 'push' | 'replace', state: UrlState) => {
-      const search = serializeUrlState(state)
-      if (search === window.location.search) return
-      const url = window.location.pathname + search + window.location.hash
+    // The map writes `/map?...`; the welcome page writes plain `/` and never carries app params.
+    const write = (mode: 'push' | 'replace', state: UrlState | null, route: Route = 'map') => {
+      const search = state ? serializeUrlState(state) : ''
+      const path = pathFor(route)
+      if (search === window.location.search && path === window.location.pathname) return
+      const url = path + search + window.location.hash
       try {
         if (mode === 'push') window.history.pushState(null, '', url)
         else window.history.replaceState(null, '', url)
@@ -78,12 +81,27 @@ export function useUrlSync() {
       town: st.town,
       about: st.aboutOpen,
       collectionId: st.collectionId,
+      home: st.homeOpen,
       selectedPlaceId: selected,
       missingPlaceId: missing,
       origin: pendingOrigin,
     })
 
-    const applyUrl = (parsed: ParsedUrlState) => {
+    // Settles the route for the current address (tidying it with replaceState when needed) and returns it with the parsed query.
+    const readLocation = (): { route: Route; parsed: ParsedUrlState } => {
+      const { pathname, search, hash } = window.location
+      const { route, replaceWith } = resolveRoute(pathname, search, hash)
+      if (replaceWith !== undefined) {
+        try {
+          window.history.replaceState(null, '', replaceWith)
+        } catch {
+          // History can be blocked (sandboxed frames); the app works without it.
+        }
+      }
+      return { route, parsed: parseUrlState(window.location.search) }
+    }
+
+    const applyUrl = (parsed: ParsedUrlState, route: Route) => {
       clearTimers()
       applying = true
       try {
@@ -114,6 +132,7 @@ export function useUrlSync() {
           town: parsed.town ?? null,
           about: parsed.about === true,
           collectionId: parsed.collection ?? null,
+          home: route === 'home',
           selectedPlaceId: selected,
           missingPlaceId: missing,
           origin: parsed.map ? 'url' : 'user',
@@ -139,7 +158,7 @@ export function useUrlSync() {
             applying = false
           }
           prev = useAppStore.getState()
-          write('replace', current())
+          if (!prev.homeOpen) write('replace', current())
         },
         () => {
           // No collections available: leave the id alone; the panel shows nothing for it.
@@ -147,7 +166,8 @@ export function useUrlSync() {
       )
     }
 
-    applyUrl(parseUrlState(window.location.search))
+    const first = readLocation()
+    applyUrl(first.parsed, first.route)
     const unsubCatalog = catalogStore.subscribe(resolvePending)
     catalogStore.ensureLoaded()
     resolvePending()
@@ -158,14 +178,17 @@ export function useUrlSync() {
       const before = prev
       prev = s
       if (applying) return
+      // On the welcome page nothing is written; what the user set there is written when they leave.
+      if (s.homeOpen && before.homeOpen) return
       // A user action cancels a place still waiting for the catalog.
       if (s.selectedPlaceId !== before.selectedPlaceId) pendingPlace = null
       const placeChanged = s.selectedPlaceId !== before.selectedPlaceId || s.missingPlaceId !== before.missingPlaceId
-      const structural = placeChanged || s.view !== before.view || s.activeThemes !== before.activeThemes || s.layerOverrides !== before.layerOverrides || s.amenityFilters !== before.amenityFilters || s.town !== before.town || s.aboutOpen !== before.aboutOpen || s.collectionId !== before.collectionId
+      const homeChanged = s.homeOpen !== before.homeOpen
+      const structural = homeChanged || placeChanged || s.view !== before.view || s.activeThemes !== before.activeThemes || s.layerOverrides !== before.layerOverrides || s.amenityFilters !== before.amenityFilters || s.town !== before.town || s.aboutOpen !== before.aboutOpen || s.collectionId !== before.collectionId
       if (structural) {
         const dismissed = before.missingPlaceId !== null && s.missingPlaceId === null && s.selectedPlaceId === before.selectedPlaceId
         // Flush a pending pan into the entry being left, so Back returns to where the user was.
-        if (cameraTimer !== undefined && !dismissed) {
+        if (cameraTimer !== undefined && !dismissed && !before.homeOpen) {
           clearTimeout(cameraTimer)
           cameraTimer = undefined
           write('replace', {
@@ -183,10 +206,14 @@ export function useUrlSync() {
         }
         clearTimeout(searchTimer)
         searchTimer = undefined
-        write(dismissed ? 'replace' : 'push', current())
+        // Going home pushes plain `/`; leaving it pushes `/map?...` with whatever the action set. One entry either way.
+        if (s.homeOpen) write('push', null, 'home')
+        else write(dismissed ? 'replace' : 'push', current())
       } else if (s.searchQuery !== before.searchQuery) {
         clearTimeout(searchTimer)
-        searchTimer = setTimeout(() => write('replace', current()), SEARCH_DEBOUNCE_MS)
+        searchTimer = setTimeout(() => {
+          if (!useAppStore.getState().homeOpen) write('replace', current())
+        }, SEARCH_DEBOUNCE_MS)
       }
     })
 
@@ -195,12 +222,13 @@ export function useUrlSync() {
       clearTimeout(cameraTimer)
       cameraTimer = setTimeout(() => {
         cameraTimer = undefined
-        write('replace', current())
+        if (!useAppStore.getState().homeOpen) write('replace', current())
       }, CAMERA_DEBOUNCE_MS)
     })
 
     const onPopState = () => {
-      applyUrl(parseUrlState(window.location.search))
+      const next = readLocation()
+      applyUrl(next.parsed, next.route)
       resolvePending()
       prev = useAppStore.getState()
       checkCollection()
