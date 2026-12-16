@@ -178,7 +178,7 @@ The seven test files (76 tests) pass on these versions.
 
 **Applies to:** `pipeline/scripts/build-catalog.mjs`, `pipeline/ids.json`, `pipeline/aliases.json`, `public/data/catalog.json`, `public/data/layers/`.
 
-## 15. Shareable links with a small History API layer
+## 15. Shareable links with a small History API layer (updated by 48)
 
 **Context:** A selected place, view, filters, search text and map camera should survive a reload and be shareable. Sheet state and panel collapse are layout only.
 
@@ -186,7 +186,7 @@ The seven test files (76 tests) pass on these versions.
 
 **Reference's position:** The brief's stack names TanStack Router and says shareable state belongs in the URL. `frontend.md` says to keep state small.
 
-**Consequence:** The URL carries only a few fields, so no router is needed. Adding routes or many more URL fields later is the point to revisit TanStack Router. Query strings need no static-host fallback, so the deploy team needs no rewrite rules.
+**Consequence:** The URL carries only a few fields, so no router is needed. Adding routes or many more URL fields later is the point to revisit TanStack Router. Since decision 48 the map lives at `/map`, so the query sits on `/map?…` and old `/?…` links forward there. That path needs the server to answer with `index.html`; the app's own `nginx.conf` already does this for every path (`try_files … /index.html`), so the deploy team needs no extra rule as long as all paths reach the container.
 
 **Applies to:** `src/lib/urlState.ts`, `src/app/useUrlSync.ts`, `src/store/useAppStore.ts`, `src/features/map/MapView.tsx`, `src/features/places/PlaceCard.tsx`.
 
