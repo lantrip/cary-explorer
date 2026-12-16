@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import type { AmenityKey, ThemeId } from '../types/place'
 import { normalizeAmenities } from '../features/places/amenities'
 import { THEMES } from '../features/themes/themes'
-import { parseUrlState, shouldShowHome } from '../lib/urlState'
+import { resolveRoute } from '../lib/route'
 import {
   normalizeOverrides,
   closeEmptyThemes,
@@ -40,7 +40,7 @@ export interface UrlApply {
   town?: string | null
   about?: boolean
   collectionId?: string | null
-  /** Whether the welcome page shows after this URL is applied (`shouldShowHome` of the parsed URL); absent means closed. */
+  /** Whether the welcome page shows after this URL is applied (the route is `/`); absent means closed. */
   home?: boolean
   selectedPlaceId: string | null
   missingPlaceId?: string | null
@@ -48,13 +48,13 @@ export interface UrlApply {
 }
 export type SelectionOrigin = 'user' | 'url'
 
-/** The welcome page opens only on a plain visit: no window (tests, SSR) or a URL carrying any app state skips it. */
+/** The welcome page is the `/` route: no window (tests, SSR) means the map. */
 function initialHome(): boolean {
-  return typeof window !== 'undefined' && shouldShowHome(parseUrlState(window.location.search))
+  return typeof window !== 'undefined' && resolveRoute(window.location.pathname, window.location.search).route === 'home'
 }
 
 interface AppState {
-  // Welcome page open above the map. Transient UI state, not in the URL; real state or a place, collection, events list or point closes it.
+  // Welcome page open above the map: true exactly when the route is `/` (the map is `/map`). Real state or a place, collection, events list or point leaves it.
   homeOpen: boolean
   closeHome: () => void
   // Back to the welcome page: clears the selected place, open collection and events list.
