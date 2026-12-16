@@ -2,6 +2,8 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { ACTION_BUTTON, FOCUS_RING, PANEL_META, SECTION_LABEL, TEXT_LINK } from '../../lib/styles'
 import { useAppStore } from '../../store/useAppStore'
+import { FormLinks } from '../about/FormLinks'
+import { HOME_FORMS, showHelpArea } from '../about/forms'
 import { CollectionsEntry } from '../collections/CollectionsPanel'
 import { formatEventDate, formatEventTimes, useUpcomingEvents } from '../events/events'
 import { FeaturedBlock } from '../featured/FeaturedBlock'
@@ -262,12 +264,22 @@ export function HomePage() {
               </li>
             ))}
           </ul>
-          <p className="mt-4">
-            <button type="button" aria-haspopup="dialog" onClick={openAbout} className={`min-h-11 text-sm font-semibold text-link underline underline-offset-2 ${FOCUS_RING}`}>
-              Credits and privacy
-            </button>
-          </p>
         </Section>
+
+        {showHelpArea() && (
+          <Section id="home-help" title="Help build Cary Explorer">
+            <p className="mb-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
+              Know a place we are missing, or run one? Each link opens a short form run by the team. This app does not store what you send.
+            </p>
+            <FormLinks ids={HOME_FORMS} />
+          </Section>
+        )}
+
+        <p className="mt-8">
+          <button type="button" aria-haspopup="dialog" onClick={openAbout} className={`min-h-11 text-sm font-semibold text-link underline underline-offset-2 ${FOCUS_RING}`}>
+            Credits and privacy
+          </button>
+        </p>
       </main>
     </div>
   )
