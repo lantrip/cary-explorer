@@ -29,7 +29,7 @@ export function CreditsButton({ variant, className = '' }: { variant: 'text' | '
       type="button"
       aria-haspopup="dialog"
       onClick={open}
-      className={`inline-flex h-11 items-center rounded-control px-3 text-[13px] font-semibold text-forest underline underline-offset-2 hover:bg-subtle md:h-8 md:text-xs md:pointer-coarse:h-11 ${focusRing} ${className}`}
+      className={`inline-flex h-11 items-center rounded-control px-3 text-[13px] font-semibold text-forest underline underline-offset-2 hover:bg-subtle desk:h-8 desk:text-xs desk:pointer-coarse:h-11 ${focusRing} ${className}`}
     >
       Credits &amp; privacy
     </button>

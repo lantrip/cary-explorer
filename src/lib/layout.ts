@@ -14,15 +14,28 @@ export const PHONE_BAR_BOTTOM_PX = 118
 
 // Mobile bottom sheet heights. Shared by the sheet (drag snapping) and the map (padding and control offsets).
 export type SheetSnap = 'peek' | 'half' | 'full'
-export const PEEK_SHEET_PX = 112
+// Below this width the sheet header is two rows (title, then toggle and buttons) so the title is never squeezed;
+// from this width up it is one row. MobilePanel's classes use the same number as min-[480px]; tests keep them in step.
+export const COMPACT_HEADER_MAX_WIDTH = 480
+export const PEEK_SHEET_COMPACT_PX = 168
+export const PEEK_SHEET_WIDE_PX = 112
 export const HALF_SHEET_RATIO = 0.5
 export const FULL_SHEET_RATIO = 0.9
 
-// Sheet height in px for a snap state (peek 112px, half ~50%, full ~90% of the window).
-export function sheetHeightPx(state: SheetSnap, windowHeight: number = window.innerHeight): number {
+// Collapsed (peek) sheet height for a viewport width: taller while the header takes two rows.
+export function peekSheetPx(windowWidth: number): number {
+  return windowWidth < COMPACT_HEADER_MAX_WIDTH ? PEEK_SHEET_COMPACT_PX : PEEK_SHEET_WIDE_PX
+}
+
+// Sheet height in px for a snap state (peek per peekSheetPx, half ~50%, full ~90% of the window).
+export function sheetHeightPx(
+  state: SheetSnap,
+  windowHeight: number = window.innerHeight,
+  windowWidth: number = window.innerWidth,
+): number {
   switch (state) {
     case 'peek':
-      return PEEK_SHEET_PX
+      return peekSheetPx(windowWidth)
     case 'half':
       return windowHeight * HALF_SHEET_RATIO
     case 'full':

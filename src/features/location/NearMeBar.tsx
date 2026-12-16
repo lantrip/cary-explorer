@@ -13,12 +13,12 @@ export function NearMeBar() {
   const failed = status === 'denied' || status === 'unavailable' || status === 'error'
 
   return (
-    <div className="space-y-2 border-b border-line px-6 py-3 md:px-0 md:pt-0 md:pb-2.5">
+    <div className="space-y-2 border-b border-line px-6 py-3 desk:px-0 desk:pt-0 desk:pb-2.5">
       <button
         type="button"
         aria-pressed={on}
         onClick={() => (on || requesting ? stop() : request())}
-        className={`inline-flex ${COMPACT_CONTROL} items-center gap-2 rounded-control border border-forest px-4 text-sm font-semibold text-forest md:rounded-lg md:px-2.5 md:text-[13px] hover:bg-forest-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link ${
+        className={`inline-flex ${COMPACT_CONTROL} items-center gap-2 rounded-control border border-forest px-4 text-sm font-semibold text-forest desk:rounded-lg desk:px-2.5 desk:text-[13px] hover:bg-forest-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link ${
           on ? 'bg-forest-tint' : 'bg-white'
         }`}
       >
@@ -33,7 +33,7 @@ export function NearMeBar() {
           strokeWidth={2}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="shrink-0 md:h-3.5 md:w-3.5"
+          className="shrink-0 desk:h-3.5 desk:w-3.5"
         >
           <circle cx="12" cy="12" r="3" />
           <circle cx="12" cy="12" r="8" />

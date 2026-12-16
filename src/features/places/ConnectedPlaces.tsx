@@ -23,7 +23,7 @@ export function ConnectedPlaces({ place }: { place: Place }) {
   const { discoveries, fireStation, notes } = result
   const headingId = `place-${place.id}-discover`
   return (
-    <section aria-labelledby={headingId} className="space-y-2 md:space-y-1.5">
+    <section aria-labelledby={headingId} className="space-y-2 desk:space-y-1.5">
       <h3 id={headingId} className={SECTION_LABEL}>
         Discover
       </h3>
@@ -35,14 +35,14 @@ export function ConnectedPlaces({ place }: { place: Place }) {
                 type="button"
                 onClick={() => setSelectedPlaceId(d.place.id)}
                 aria-label={`${d.heading}: ${d.place.name}. ${d.reason} ${d.kindLabel}.`}
-                className="flex min-h-11 w-full items-center gap-3 py-2 text-left md:min-h-0 md:gap-2.5 md:pointer-coarse:min-h-11 hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
+                className="flex min-h-11 w-full items-center gap-3 py-2 text-left desk:min-h-0 desk:gap-2.5 desk:pointer-coarse:min-h-11 hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
               >
                 <CategoryBadge category={d.place.category} color={getTheme(d.place.theme).color} size="sm" />
                 <span className="min-w-0 flex-1">
                   <span className={`block ${SECTION_LABEL}`}>{d.heading}</span>
-                  <span className="block text-[14px] font-medium text-ink md:text-[13px] md:leading-[18px]">{d.place.name}</span>
+                  <span className="block text-[14px] font-medium text-ink desk:text-[13px] desk:leading-[18px]">{d.place.name}</span>
                   <span className={`block text-ink-muted ${PANEL_META}`}>{d.reason}</span>
-                  <span className="block text-[12px] text-ink-muted md:text-[11px] md:leading-[15px]">
+                  <span className="block text-[12px] text-ink-muted desk:text-[11px] desk:leading-[15px]">
                     {d.kindLabel}
                     {d.vintage ? ` · ${d.vintage}` : ''}
                   </span>
@@ -58,7 +58,7 @@ export function ConnectedPlaces({ place }: { place: Place }) {
                   strokeWidth={2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="shrink-0 text-ink-muted md:h-[13px] md:w-[13px]"
+                  className="shrink-0 text-ink-muted desk:h-[13px] desk:w-[13px]"
                 >
                   <path d="M9 6l6 6-6 6" />
                 </svg>
@@ -73,12 +73,12 @@ export function ConnectedPlaces({ place }: { place: Place }) {
         </p>
       ))}
       {fireStation ? (
-        <p className="text-[13px] text-ink-muted md:text-xs md:leading-[17px]">
+        <p className="text-[13px] text-ink-muted desk:text-xs desk:leading-[17px]">
           Nearest fire station:{' '}
           <button
             type="button"
             onClick={() => setSelectedPlaceId(fireStation.place.id)}
-            className="inline-flex min-h-11 items-center text-left font-medium md:inline md:min-h-0 md:pointer-coarse:inline-flex md:pointer-coarse:min-h-11 text-link underline underline-offset-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
+            className="inline-flex min-h-11 items-center text-left font-medium desk:inline desk:min-h-0 desk:pointer-coarse:inline-flex desk:pointer-coarse:min-h-11 text-link underline underline-offset-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
           >
             {fireStation.text}
           </button>

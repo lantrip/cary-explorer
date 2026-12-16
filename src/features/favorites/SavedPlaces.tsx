@@ -15,7 +15,7 @@ export function SavedPlaces({ compact = false }: { compact?: boolean }) {
   return (
     <section
       aria-labelledby="saved-heading"
-      className={`${compact ? 'mb-3 md:mb-0' : 'mt-4 md:mt-0'} rounded-card border border-line bg-white p-4 md:px-3.5 ${open ? 'md:py-3' : 'md:py-0'}`}
+      className={`${compact ? 'mb-3 desk:mb-0' : 'mt-4 desk:mt-0'} rounded-card border border-line bg-white p-4 desk:px-3.5 ${open ? 'desk:py-3' : 'desk:py-0'}`}
     >
       <h2 id="saved-heading" className={`text-lg ${PANEL_TITLE}`}>
         <button
@@ -23,7 +23,7 @@ export function SavedPlaces({ compact = false }: { compact?: boolean }) {
           aria-expanded={open}
           aria-controls="saved-list"
           onClick={() => setOpen((o) => !o)}
-          className="flex min-h-11 w-full items-center justify-between gap-2 text-left md:min-h-[38px] md:pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
+          className="flex min-h-11 w-full items-center justify-between gap-2 text-left desk:min-h-[38px] desk:pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link"
         >
           <span>Saved places{saved.length > 0 ? ` (${saved.length})` : ''}</span>
           <span aria-hidden="true">{open ? '−' : '+'}</span>
@@ -37,9 +37,9 @@ export function SavedPlaces({ compact = false }: { compact?: boolean }) {
           </p>
         )}
         {saved.length === 0 ? (
-          <p className="text-sm text-ink-muted md:text-[13px] md:leading-[19px]">No saved places yet. Use “Save place” on a place card.</p>
+          <p className="text-sm text-ink-muted desk:text-[13px] desk:leading-[19px]">No saved places yet. Use “Save place” on a place card.</p>
         ) : (
-          <ul aria-label="Saved places" className="-mx-4 md:-mx-3.5">
+          <ul aria-label="Saved places" className="-mx-4 desk:-mx-3.5">
             {saved.map((p) => (
               <PlaceRow key={p.id} place={p} />
             ))}

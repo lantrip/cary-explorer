@@ -11,10 +11,10 @@ import { useFilterChanged } from './useFilterChanged'
 import type { ThemeId } from '../../types/place'
 
 // The pointer-coarse variant comes last so a touch screen at desktop width gets 44px back.
-const THEME_ROW = 'h-11 md:h-8 md:pointer-coarse:h-11'
-const CATEGORY_ROW = 'h-11 md:h-7 md:pointer-coarse:h-11'
-const TEXT = 'text-sm md:text-[13px]'
-const COUNT = 'text-[13px] text-ink-muted tabular-nums md:text-xs'
+const THEME_ROW = 'h-11 desk:h-8 desk:pointer-coarse:h-11'
+const CATEGORY_ROW = 'h-11 desk:h-7 desk:pointer-coarse:h-11'
+const TEXT = 'text-sm desk:text-[13px]'
+const COUNT = 'text-[13px] text-ink-muted tabular-nums desk:text-xs'
 // Rows touch their neighbours and the card edge, so the ring sits inside the row and is never clipped.
 const RING_INSET = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-link'
 
@@ -48,8 +48,8 @@ export function ThemeList() {
 
   return (
     <div className="flex flex-col gap-1">
-      <div className="flex h-11 items-center justify-between md:h-6 md:pointer-coarse:h-11">
-        <span className="text-sm font-medium text-ink-muted md:text-xs">Show on the map</span>
+      <div className="flex h-11 items-center justify-between desk:h-6 desk:pointer-coarse:h-11">
+        <span className="text-sm font-medium text-ink-muted desk:text-xs">Show on the map</span>
         {changed && (
           <button
             type="button"
@@ -58,7 +58,7 @@ export function ThemeList() {
               firstSwitch.current?.focus({ preventScroll: true })
               resetFilters()
             }}
-            className={`-mr-1 h-11 rounded-md px-2 text-sm font-semibold text-link md:h-6 md:px-1 md:text-xs md:pointer-coarse:h-11 md:pointer-coarse:px-2 md:pointer-coarse:text-sm ${FOCUS_RING}`}
+            className={`-mr-1 h-11 rounded-md px-2 text-sm font-semibold text-link desk:h-6 desk:px-1 desk:text-xs desk:pointer-coarse:h-11 desk:pointer-coarse:px-2 desk:pointer-coarse:text-sm ${FOCUS_RING}`}
           >
             Reset
           </button>
@@ -119,7 +119,7 @@ export function ThemeList() {
                   aria-checked={on}
                   aria-label={showCounts ? themeSwitchName(theme.label, shown, total) : theme.label}
                   onClick={() => toggleTheme(theme.id)}
-                  className={`-mr-2 flex h-full min-w-11 items-center justify-center rounded-md md:-mr-1 md:min-w-9 md:pointer-coarse:-mr-2 md:pointer-coarse:min-w-11 ${RING_INSET}`}
+                  className={`-mr-2 flex h-full min-w-11 items-center justify-center rounded-md desk:-mr-1 desk:min-w-9 desk:pointer-coarse:-mr-2 desk:pointer-coarse:min-w-11 ${RING_INSET}`}
                 >
                   <Track on={on} color={theme.color} />
                 </button>
@@ -143,7 +143,7 @@ export function ThemeList() {
                         <span className="min-w-0 flex-1">{LAYER_LABEL[id]}</span>
                         {/* The margin matches the padding around a theme row's switch, so both count columns line up. */}
                         {count !== null && (
-                          <span aria-hidden="true" className={`mr-2 md:mr-1 md:pointer-coarse:mr-2 ${COUNT}`}>
+                          <span aria-hidden="true" className={`mr-2 desk:mr-1 desk:pointer-coarse:mr-2 ${COUNT}`}>
                             {formatCount(count)}
                           </span>
                         )}

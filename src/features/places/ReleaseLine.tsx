@@ -5,7 +5,7 @@ export function ReleaseLine({ release }: { release: Release | null }) {
   if (!release) return null
   const { shortId, date } = releaseSummary(release)
   return (
-    <p className="text-xs text-ink-muted md:text-[11px] md:leading-4">
+    <p className="text-xs text-ink-muted desk:text-[11px] desk:leading-4">
       Data release {shortId}
       {date && (
         <>

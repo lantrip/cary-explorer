@@ -15,16 +15,16 @@ export function EventsEntry() {
   const setEventsOpen = useAppStore((s) => s.setEventsOpen)
   if (!upcoming.length) return null
   return (
-    <section aria-labelledby="events-heading" className="mt-4 rounded-card border border-line bg-white p-4 md:mt-0 md:px-3.5 md:py-3">
+    <section aria-labelledby="events-heading" className="mt-4 rounded-card border border-line bg-white p-4 desk:mt-0 desk:px-3.5 desk:py-3">
       <h2 id="events-heading" className={`text-lg ${PANEL_TITLE}`}>
         Upcoming events
       </h2>
       <button
         type="button"
         onClick={() => setEventsOpen(true)}
-        className="mt-2 w-full rounded-control border border-line px-3 py-2 text-left hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link md:min-h-11 md:rounded-none md:border-x-0 md:border-b-0 md:px-0 md:py-2"
+        className="mt-2 w-full rounded-control border border-line px-3 py-2 text-left hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link desk:min-h-11 desk:rounded-none desk:border-x-0 desk:border-b-0 desk:px-0 desk:py-2"
       >
-        <span className="block text-[15px] font-semibold text-ink md:text-[13px] md:font-medium md:leading-[18px]">
+        <span className="block text-[15px] font-semibold text-ink desk:text-[13px] desk:font-medium desk:leading-[18px]">
           Upcoming events · {upcoming.length}
         </span>
         <span className={`block text-ink-muted ${PANEL_META}`}>From the Cary Explorer team</span>
@@ -64,7 +64,7 @@ export function EventsView() {
   const nameOf = (id: string) => places.find((p) => p.id === id)?.name
   return (
     <section aria-labelledby="events-view-title" className="rounded-card border border-line bg-white">
-      <div className="space-y-2 p-4 md:px-3.5 md:py-3">
+      <div className="space-y-2 p-4 desk:px-3.5 desk:py-3">
         <h2 id="events-view-title" className={`text-xl ${PANEL_TITLE}`}>
           Upcoming events
         </h2>
@@ -82,10 +82,10 @@ export function EventsView() {
         ) : null}
       </div>
       {groups.length === 0 ? (
-        <p className="border-t border-line p-4 text-sm text-ink-muted md:px-3.5 md:py-3 md:text-xs">No upcoming events right now.</p>
+        <p className="border-t border-line p-4 text-sm text-ink-muted desk:px-3.5 desk:py-3 desk:text-xs">No upcoming events right now.</p>
       ) : (
         groups.map((g) => (
-          <div key={g.date} className="border-t border-line px-4 py-3 md:px-3.5 md:py-2.5">
+          <div key={g.date} className="border-t border-line px-4 py-3 desk:px-3.5 desk:py-2.5">
             <h3 className={SECTION_LABEL}>{formatEventDate(g.date)}</h3>
             <ul>
               {g.events.map((e) => {
@@ -98,13 +98,13 @@ export function EventsView() {
                       href={e.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`flex min-h-11 flex-col justify-center text-[14px] md:min-h-0 md:text-[13px] md:pointer-coarse:min-h-11 ${TEXT_LINK}`}
+                      className={`flex min-h-11 flex-col justify-center text-[14px] desk:min-h-0 desk:text-[13px] desk:pointer-coarse:min-h-11 ${TEXT_LINK}`}
                     >
                       <span>
                         {e.title}
                         <span className="sr-only"> (opens {host || 'the link'} in a new tab)</span>
                       </span>
-                      {times ? <span className="text-[13px] font-normal text-ink-muted no-underline md:text-xs">{times}</span> : null}
+                      {times ? <span className="text-[13px] font-normal text-ink-muted no-underline desk:text-xs">{times}</span> : null}
                     </a>
                     {name ? (
                       <button
@@ -116,7 +116,7 @@ export function EventsView() {
                           setView('map')
                           setSheetState('half')
                         }}
-                        className="flex min-h-11 w-full items-center text-left text-[15px] font-medium text-link hover:bg-ground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link md:min-h-8 md:pointer-coarse:min-h-11 md:text-[13px] md:leading-[17px]"
+                        className="flex min-h-11 w-full items-center text-left text-[15px] font-medium text-link hover:bg-ground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-link desk:min-h-8 desk:pointer-coarse:min-h-11 desk:text-[13px] desk:leading-[17px]"
                       >
                         {name}
                         <span aria-hidden="true" className="ml-1">›</span>

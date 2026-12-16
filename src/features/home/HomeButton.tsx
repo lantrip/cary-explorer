@@ -30,7 +30,7 @@ export function HomeButton({ variant, className = '' }: { variant: 'text' | 'ico
     <button
       type="button"
       onClick={openHome}
-      className={`inline-flex h-11 items-center gap-1.5 rounded-control px-3 text-[13px] font-semibold text-forest hover:bg-subtle md:h-8 md:text-xs md:pointer-coarse:h-11 ${focusRing} ${className}`}
+      className={`inline-flex h-11 items-center gap-1.5 rounded-control px-3 text-[13px] font-semibold text-forest hover:bg-subtle desk:h-8 desk:text-xs desk:pointer-coarse:h-11 ${focusRing} ${className}`}
     >
       <HouseIcon size={14} />
       Home

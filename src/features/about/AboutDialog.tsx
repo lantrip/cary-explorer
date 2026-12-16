@@ -14,6 +14,7 @@ import { PrivacyNotice } from './PrivacyNotice'
 
 const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link'
 const linkClass = `font-medium text-link underline underline-offset-2 hover:text-ink ${focusRing}`
+const blockLinkClass = `flex min-h-11 items-center text-[15px] ${linkClass}`
 const h3Class = 'font-display text-lg font-semibold text-ink'
 
 function SourceRow({ row }: { row: CreditsRow }) {
@@ -21,7 +22,7 @@ function SourceRow({ row }: { row: CreditsRow }) {
     <li className="space-y-1 rounded-control border border-line bg-white p-3 text-[13px] text-ink-muted">
       <p className="flex flex-wrap items-baseline gap-x-2">
         {row.url && publicUrl(row.url) ? (
-          <a href={row.url} target="_blank" rel="noopener noreferrer" className={`text-[15px] ${linkClass}`}>
+          <a href={row.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center text-[15px] ${linkClass}`}>
             {row.title}
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
@@ -153,18 +154,24 @@ function OpenDialog() {
               Map
             </h3>
             <p className="text-[14px] leading-relaxed text-ink-soft">
-              The basemap is {BASEMAP_CREDIT.provider} map data,{' '}
-              <a href={BASEMAP_CREDIT.copyrightUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                {BASEMAP_CREDIT.text}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              , under the Open Database Licence. The credit stays visible in the corner of the map. The map is drawn with{' '}
-              <a href={BASEMAP_CREDIT.libraryUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                {BASEMAP_CREDIT.library}
-                <span className="sr-only"> (opens in a new tab)</span>
-              </a>
-              , an open-source library (BSD 2-Clause licence).
+              The basemap is {BASEMAP_CREDIT.provider} map data under the Open Database Licence. The credit stays visible in
+              the corner of the map. The map is drawn with {BASEMAP_CREDIT.library}, an open-source library (BSD 2-Clause
+              licence).
             </p>
+            <ul>
+              <li>
+                <a href={BASEMAP_CREDIT.copyrightUrl} target="_blank" rel="noopener noreferrer" className={blockLinkClass}>
+                  {BASEMAP_CREDIT.text}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+              <li>
+                <a href={BASEMAP_CREDIT.libraryUrl} target="_blank" rel="noopener noreferrer" className={blockLinkClass}>
+                  {BASEMAP_CREDIT.library}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            </ul>
           </section>
 
           {showEbirdSection(catalogSources) && (
@@ -173,14 +180,13 @@ function OpenDialog() {
                 eBird
               </h3>
               <p className="text-[14px] leading-relaxed text-ink-soft">
-                Bird hotspot data is © Cornell Lab of Ornithology / eBird, used under{' '}
-                <a href="https://www.birds.cornell.edu/home/ebird-api-terms-of-use/" target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  eBird&apos;s terms
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-                . Photos and audio from eBird and the Macaulay Library are not included here; they belong to their
-                contributors and need separate rights.
+                Bird hotspot data is © Cornell Lab of Ornithology / eBird. Photos and audio from eBird and the Macaulay
+                Library are not included here; they belong to their contributors and need separate rights.
               </p>
+              <a href="https://www.birds.cornell.edu/home/ebird-api-terms-of-use/" target="_blank" rel="noopener noreferrer" className={blockLinkClass}>
+                eBird&apos;s terms of use
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </section>
           )}
 

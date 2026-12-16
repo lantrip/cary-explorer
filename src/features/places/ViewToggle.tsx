@@ -13,7 +13,7 @@ export function ViewToggle() {
   const { places } = useFilteredPlaces()
 
   return (
-    <div role="group" aria-label="View" className="grid grid-cols-2 gap-1 rounded-control bg-subtle p-1 md:gap-0.5 md:rounded-[9px] md:p-0.5">
+    <div role="group" aria-label="View" className="grid grid-cols-2 gap-1 rounded-control bg-subtle p-1 desk:gap-0.5 desk:rounded-[9px] desk:p-0.5">
       {OPTIONS.map((o) => {
         const selected = view === o.id
         return (
@@ -22,7 +22,7 @@ export function ViewToggle() {
             type="button"
             aria-pressed={selected}
             onClick={() => setView(o.id)}
-            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold md:min-h-8 md:rounded-[7px] md:text-[13px] md:pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-link ${
+            className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold desk:min-h-8 desk:rounded-[7px] desk:text-[13px] desk:pointer-coarse:min-h-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-link ${
               selected
                 ? 'bg-white text-ink shadow-sm'
                 : 'bg-transparent text-ink-muted hover:text-ink'

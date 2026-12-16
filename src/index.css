@@ -1,6 +1,9 @@
 /* Global styles: Tailwind CSS v4 entry point. */
 @import "tailwindcss";
 
+/* The desktop sidebar layout: at least 768px wide and 500px tall (landscape phones keep the phone layout). Matches useIsDesktop. */
+@custom-variant desk (@media (min-width: 768px) and (min-height: 500px));
+
 /* Field-guide design tokens. Exposed as Tailwind utilities (bg-forest, text-ink, font-display, rounded-card, ...). */
 @theme {
   --color-ink: #1C2420;
