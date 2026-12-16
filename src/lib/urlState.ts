@@ -162,3 +162,8 @@ export function serializeUrlState(state: UrlState): string {
   if (state.about) parts.push('about=1')
   return parts.length ? `?${parts.join('&')}` : ''
 }
+
+/** True only on a plain visit: the URL carries no state the app understands (junk or invalid params are already dropped by the parser). */
+export function shouldShowHome(parsed: ParsedUrlState): boolean {
+  return Object.values(parsed).every((v) => v === undefined)
+}

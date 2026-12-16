@@ -499,6 +499,16 @@ Rows are rejected and reported by row, column and reason. The cell text is never
 
 **Applies to:** `pipeline/lib/events.mjs`, `pipeline/lib/fetch-sheet.mjs`, `pipeline/scripts/build-catalog.mjs`, `pipeline/scripts/publish.mjs`, `pipeline/scripts/check-budgets.mjs`, `.github/workflows/data-refresh.yml`, #135.
 
+## 48. Welcome page
+
+**Context:** The app opened straight into the map with a small panel, so a first-time visitor could not see at a glance what it covers.
+
+**Decision:** A welcome page covers the map on a plain visit. It shows only when the URL carries no app state (`shouldShowHome` in `src/lib/urlState.ts`: no place, search, map position, themes, layers, amenities, town, collection, view or credits param; unknown or invalid params do not count). Any deep link opens the map directly, as before. The page offers search, "Open the map", "Browse the list", a card per theme, this week's featured place and events, the collections and a short "How it works". A "Home" button in the panel brings it back and clears the selected place, collection and events list. Home is not written to the URL and adds no history entry; browser Back to a plain `/` shows it again. It uses no new storage, no new requests and no outside fonts or images; everything on it comes from data the app already loads.
+
+**Consequence:** Opening or closing the page never changes the address. A reload after leaving home while the address is still `/` shows home again; once the map position or any filter is in the address, a reload opens the map.
+
+**Applies to:** `src/features/home/`, `src/lib/urlState.ts`, `src/store/useAppStore.ts`, `src/app/App.tsx`, `src/app/useUrlSync.ts`.
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.

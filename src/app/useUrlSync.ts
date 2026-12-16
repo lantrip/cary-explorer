@@ -4,7 +4,7 @@ import { useAppStore } from '../store/useAppStore'
 import { catalogStore } from '../features/places/catalogStore'
 import { getCollections } from '../features/collections/collections'
 import { onCameraChange } from '../lib/cameraBus'
-import { parseUrlState, serializeUrlState, type ParsedUrlState, type UrlCamera, type UrlState } from '../lib/urlState'
+import { parseUrlState, serializeUrlState, shouldShowHome, type ParsedUrlState, type UrlCamera, type UrlState } from '../lib/urlState'
 
 const SEARCH_DEBOUNCE_MS = 400
 const CAMERA_DEBOUNCE_MS = 300
@@ -78,6 +78,7 @@ export function useUrlSync() {
       town: st.town,
       about: st.aboutOpen,
       collectionId: st.collectionId,
+      home: false,
       selectedPlaceId: selected,
       missingPlaceId: missing,
       origin: pendingOrigin,
@@ -114,6 +115,7 @@ export function useUrlSync() {
           town: parsed.town ?? null,
           about: parsed.about === true,
           collectionId: parsed.collection ?? null,
+          home: shouldShowHome(parsed),
           selectedPlaceId: selected,
           missingPlaceId: missing,
           origin: parsed.map ? 'url' : 'user',

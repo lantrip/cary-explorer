@@ -1,6 +1,7 @@
 // Mobile (below md) layout: search, town picker and a Filters button floating over the map, plus a three-state bottom sheet.
 import { useRef, type PointerEvent as ReactPointerEvent } from 'react'
 import { CreditsButton } from '../about/CreditsButton'
+import { HomeButton } from '../home/HomeButton'
 import { useAppStore, type SheetState } from '../../store/useAppStore'
 import { CategoryBadge } from '../themes/CategoryIcon'
 import { categoryLabel } from '../themes/themes'
@@ -144,11 +145,11 @@ export function MobilePanel() {
 
         {/* No badge column without a selection, so the title lines up with the px-5 content below. */}
         <div
-          className={`relative grid shrink-0 items-center gap-3 px-5 pt-0 ${selected ? 'grid-cols-[36px_minmax(0,1fr)_auto_auto]' : 'grid-cols-[minmax(0,1fr)_auto_auto]'}`}
+          className={`relative grid shrink-0 items-center gap-2 px-5 pt-0 min-[400px]:gap-3 ${selected ? 'grid-cols-[36px_minmax(0,1fr)_auto_auto]' : 'grid-cols-[minmax(0,1fr)_auto_auto]'}`}
         >
           {selected && <CategoryBadge category={selected.category} size="md" />}
           <div className="min-w-0">
-            <p className="truncate font-display text-[20px] leading-tight font-semibold text-ink">
+            <p className={`font-display text-[20px] leading-tight font-semibold text-ink ${selected ? 'truncate' : ''}`}>
               {selected?.name ?? 'Explore Cary'}
             </p>
             <p className="truncate text-[13px] text-ink-muted">
@@ -156,10 +157,13 @@ export function MobilePanel() {
             </p>
           </div>
           {/* Compact override of ViewToggle's default sizing, applied from this wrapper only. */}
-          <div className="shrink-0 [&_button]:min-h-11 [&_button]:min-w-16 [&_button]:px-3">
+          <div className="shrink-0 [&_button]:min-h-11 [&_button]:min-w-0 [&_button]:px-2.5 max-[400px]:[&_button>span]:hidden">
             <ViewToggle />
           </div>
-          <CreditsButton variant="icon" className="-mr-2" />
+          <div className="-mr-2 flex">
+            <HomeButton variant="icon" />
+            <CreditsButton variant="icon" />
+          </div>
         </div>
 
         <div

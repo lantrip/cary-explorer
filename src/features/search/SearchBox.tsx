@@ -30,7 +30,8 @@ interface AppliedTown {
   prevLayers: LayerId[]
 }
 
-export function SearchBox() {
+/** `onDone`: called after a suggestion that shows something on the map was chosen (the welcome page closes itself then). */
+export function SearchBox({ onDone }: { onDone?: () => void } = {}) {
   const activeThemes = useAppStore((s) => s.activeThemes)
   const query = useAppStore((s) => s.searchQuery)
   const setSearchQuery = useAppStore((s) => s.setSearchQuery)
@@ -115,6 +116,7 @@ export function SearchBox() {
     if (plan.town !== null) state.setTown(plan.town)
     if (plan.themesChanged) state.setActiveThemes(plan.themes)
     for (const c of plan.layerChanges) state.setLayer(c.id, c.on)
+    onDone?.()
   }
 
   function undoTown() {
@@ -136,6 +138,7 @@ export function SearchBox() {
     setNear(null)
     setView('map')
     setAsksWatershed(false)
+    onDone?.()
   }
 
   function goToPoint(p: { lat: number; lon: number }) {
@@ -147,6 +150,7 @@ export function SearchBox() {
     setAsksWatershed(false)
     state.showPoint(p, true, COORDINATE_ZOOM)
     setView('map')
+    onDone?.()
   }
 
   function pickHood(h: Neighborhood) {
@@ -158,6 +162,7 @@ export function SearchBox() {
     setHoodStatus(`Showing the ${h.name} area. Boundaries are approximate.`)
     useAppStore.getState().requestBounds(h.bbox)
     setView('map')
+    onDone?.()
   }
 
   function select(i: number) {
