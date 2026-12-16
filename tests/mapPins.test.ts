@@ -1,6 +1,8 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import {
   CLUSTER_SIZE,
+  clusterHasEvent,
+  EVENT_MARK_COLOR,
   PIN_SIZE,
   buildPinSvg,
   getClusterStyle,
@@ -10,6 +12,7 @@ import {
   pinKey,
 } from '../src/features/map/pinStyles'
 import { CATEGORY_ICON } from '../src/features/themes/icons'
+import { THEMES } from '../src/features/themes/themes'
 
 describe('pin styles', () => {
   // OpenLayers' Icon creates an Image; Node has none, so give it an inert stand-in.
@@ -94,5 +97,45 @@ describe('pin styles', () => {
     expect(styles.map((s) => s.getText()?.getText())).toContain('12')
     expect(getClusterStyle(13)).not.toBe(styles)
     expect(CLUSTER_SIZE).toBe(36)
+  })
+})
+
+describe('event mark', () => {
+  beforeAll(() => {
+    vi.stubGlobal('Image', class {
+      addEventListener() {}
+      removeEventListener() {}
+      decode() {
+        return new Promise(() => {})
+      }
+    })
+  })
+  it('adds one dot in the mark colour only when asked, and caches it apart', () => {
+    expect(buildPinSvg('park', '#2F7A4A', 'default')).not.toContain(EVENT_MARK_COLOR)
+    const svg = buildPinSvg('park', '#2F7A4A', 'default', true)
+    expect(svg.split(EVENT_MARK_COLOR).length - 1).toBe(1)
+    expect(getPinStyle('park', 'parks-trails', 'default', '', true)).toBe(getPinStyle('park', 'parks-trails', 'default', '', true))
+    expect(getPinStyle('park', 'parks-trails', 'default', '', true)).not.toBe(getPinStyle('park', 'parks-trails', 'default'))
+    expect(pinKey('park', 'parks-trails', 'default')).toBe('park|parks-trails|default')
+  })
+  it('is not any theme colour', () => {
+    expect(THEMES.map((t) => t.color.toLowerCase())).not.toContain(EVENT_MARK_COLOR.toLowerCase())
+  })
+})
+
+describe('clusterHasEvent', () => {
+  const m = (id?: string) => ({ getId: () => id })
+  it('is true when any member has an event this week', () => {
+    expect(clusterHasEvent([m('a'), m('b')], new Set(['b']))).toBe(true)
+    expect(clusterHasEvent([m('a'), m(undefined)], new Set(['b']))).toBe(false)
+    expect(clusterHasEvent([m('a')], new Set())).toBe(false)
+    expect(clusterHasEvent([], new Set(['a']))).toBe(false)
+  })
+  it('caches marked cluster styles apart from plain ones', () => {
+    vi.stubGlobal('Image', class { addEventListener() {} removeEventListener() {} decode() { return new Promise(() => {}) } })
+    expect(getClusterStyle(5, true)).toBe(getClusterStyle(5, true))
+    expect(getClusterStyle(5, true)).not.toBe(getClusterStyle(5))
+    expect(getClusterStyle(5, true)).toHaveLength(3)
+    expect(getClusterStyle(5)).toHaveLength(2)
   })
 })

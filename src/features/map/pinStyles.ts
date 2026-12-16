@@ -11,6 +11,9 @@ export type PinState = 'default' | 'hover' | 'selected'
 const INK = '#1C2420'
 const PINE = '#1F6F5C'
 const LINE = '#E6E3DC'
+/** "Event this week" mark: a magenta dot with a white ring. No theme, category, "you are here" or dropped-pin colour is magenta. */
+export const EVENT_MARK_COLOR = '#D6246E'
+const EVENT_DOT_R = 6
 const FONT = '600 13px "Inter Variable", Inter, system-ui, sans-serif'
 const LABEL_FONT = '600 12px "Inter Variable", Inter, system-ui, sans-serif'
 
@@ -62,7 +65,7 @@ export function pinGeometry(state: PinState): PinGeometry {
 }
 
 /** SVG markup for one pin. Exported for tests; the icon path comes from CATEGORY_ICON. */
-export function buildPinSvg(category: CategoryId, color: string, state: PinState): string {
+export function buildPinSvg(category: CategoryId, color: string, state: PinState, event = false): string {
   const g = pinGeometry(state)
   const t = `translate(${PAD} ${PAD}) scale(${g.scale})`
   // Strokes are authored in screen px, so divide by the shape scale.
@@ -83,6 +86,11 @@ export function buildPinSvg(category: CategoryId, color: string, state: PinState
   const body =
     `<path transform="${t}" d="${PIN_PATH}" fill="${color}" stroke="#ffffff" ` +
     `stroke-width="${px(STROKE)}" stroke-linejoin="round"/>`
+  // Badge on the head's upper right, drawn last so the shadow and icon never cover it.
+  const dot = event
+    ? `<circle cx="${+(g.head.cx + g.head.r * 0.72).toFixed(2)}" cy="${+(g.head.cy - g.head.r * 0.72).toFixed(2)}" r="${EVENT_DOT_R}" ` +
+      `fill="${EVENT_MARK_COLOR}" stroke="#ffffff" stroke-width="2"/>`
+    : ''
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="${g.box.w}" height="${g.box.h}" viewBox="0 0 ${g.box.w} ${g.box.h}">` +
     `<defs><filter id="s" x="-40%" y="-30%" width="180%" height="170%">` +
@@ -92,22 +100,25 @@ export function buildPinSvg(category: CategoryId, color: string, state: PinState
     `<g transform="translate(${iconX} ${iconY}) scale(${iconScale})" fill="none" stroke="#ffffff" ` +
     `stroke-width="${+(1.5 / iconScale).toFixed(3)}" stroke-linecap="round" stroke-linejoin="round">` +
     `<path d="${CATEGORY_ICON[category]}"/></g>` +
+    dot +
     `</svg>`
   )
 }
 
-export function pinDataUrl(category: CategoryId, color: string, state: PinState): string {
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(buildPinSvg(category, color, state))}`
+export function pinDataUrl(category: CategoryId, color: string, state: PinState, event = false): string {
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(buildPinSvg(category, color, state, event))}`
 }
 
 /** Cache key. The name only matters for the selected pin, whose label shows it. */
-export function pinKey(category: CategoryId, theme: ThemeId, state: PinState, name = ''): string {
-  return state === 'selected' ? `${category}|${theme}|${state}|${name}` : `${category}|${theme}|${state}`
+export function pinKey(category: CategoryId, theme: ThemeId, state: PinState, name = '', event = false): string {
+  const base = state === 'selected' ? `${category}|${theme}|${state}|${name}` : `${category}|${theme}|${state}`
+  return event ? `${base}|event` : base
 }
 
 const pinCache = new Map<string, Style>()
 const borderCache = new Map<string, Style>()
 const clusterCache = new Map<number, Style[]>()
+const markedClusterCache = new Map<number, Style[]>()
 
 /** Label centre, relative to the anchor (the tip): pill bottom sits LABEL_GAP above the pin's top edge. */
 const labelOffsetY = () => -(pinGeometry('selected').heightAboveTip + LABEL_GAP + LABEL_HEIGHT / 2)
@@ -128,8 +139,8 @@ function labelText(name: string, bgFill: string, bgStroke: string, strokeWidth: 
 }
 
 /** Style for one pin. Same arguments return the same Style object. */
-export function getPinStyle(category: CategoryId, theme: ThemeId, state: PinState, name = ''): Style {
-  const key = pinKey(category, theme, state, name)
+export function getPinStyle(category: CategoryId, theme: ThemeId, state: PinState, name = '', event = false): Style {
+  const key = pinKey(category, theme, state, name, event)
   const hit = pinCache.get(key)
   if (hit) return hit
 
@@ -141,7 +152,7 @@ export function getPinStyle(category: CategoryId, theme: ThemeId, state: PinStat
   const { tip } = pinGeometry(state)
   const style = new Style({
     image: new Icon({
-      src: pinDataUrl(category, getTheme(theme).color, state),
+      src: pinDataUrl(category, getTheme(theme).color, state, event),
       // The tip of the teardrop sits exactly on the coordinate.
       anchor: [tip.x, tip.y],
       anchorXUnits: 'pixels',
@@ -169,8 +180,9 @@ export function getLabelBorderStyle(name: string): Style {
 }
 
 /** Styles for a cluster of `count` places (count > 1): pine halo, white-ringed disc and the count. */
-export function getClusterStyle(count: number): Style[] {
-  const hit = clusterCache.get(count)
+export function getClusterStyle(count: number, marked = false): Style[] {
+  const cache = marked ? markedClusterCache : clusterCache
+  const hit = cache.get(count)
   if (hit) return hit
   const styles = [
     new Style({
@@ -193,6 +205,31 @@ export function getClusterStyle(count: number): Style[] {
       zIndex: 4,
     }),
   ]
-  clusterCache.set(count, styles)
+  if (marked) {
+    // Same dot as the pin mark, on the disc's upper right (displacement y is up).
+    const off = Math.round((CLUSTER_SIZE / 2) * 0.72)
+    styles.push(
+      new Style({
+        image: new CircleStyle({
+          radius: EVENT_DOT_R,
+          fill: new Fill({ color: EVENT_MARK_COLOR }),
+          stroke: new Stroke({ color: '#ffffff', width: 2 }),
+          displacement: [off, off],
+        }),
+        zIndex: 5,
+      }),
+    )
+  }
+  cache.set(count, styles)
   return styles
+}
+
+/** True when any member of a cluster is a place with an event this week. Members are features whose id is the place id. */
+export function clusterHasEvent(members: readonly { getId(): string | number | undefined }[], eventIds: ReadonlySet<string>): boolean {
+  if (!eventIds.size) return false
+  for (const m of members) {
+    const id = m.getId()
+    if (id !== undefined && eventIds.has(String(id))) return true
+  }
+  return false
 }

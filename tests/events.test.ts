@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest'
 import {
   eventsForPlace,
   formatEventWhen,
+  addDays,
   isUpcoming,
+  placesWithEventsThisWeek,
   parseEvents,
   upcomingEvents,
   type TeamEvent,
@@ -111,5 +113,37 @@ describe('formatEventWhen', () => {
   })
   it('handles midnight and noon', () => {
     expect(formatEventWhen(ev({ startTime: '00:05', endTime: '12:00' }))).toBe('Saturday, January 9, 2027 · 12:05 AM – 12:00 PM')
+  })
+})
+
+describe('placesWithEventsThisWeek', () => {
+  const now = { date: '2026-12-16', time: '12:00' }
+  const ids = (events: TeamEvent[]) => [...placesWithEventsThisWeek(events, now)].sort()
+
+  it('includes today, day 6, and an all-day event today; excludes day 7', () => {
+    expect(ids([ev({ placeId: 'today', date: '2026-12-16', startTime: '18:00' })])).toEqual(['today'])
+    expect(ids([ev({ placeId: 'six', date: '2026-12-22' })])).toEqual(['six'])
+    expect(ids([ev({ placeId: 'seven', date: '2026-12-23' })])).toEqual([])
+    expect(ids([ev({ placeId: 'allday', date: '2026-12-16' })])).toEqual(['allday'])
+  })
+  it('excludes an event that already ended today and past days', () => {
+    expect(ids([ev({ placeId: 'done', date: '2026-12-16', startTime: '09:00', endTime: '11:00' })])).toEqual([])
+    expect(ids([ev({ placeId: 'old', date: '2026-12-15' })])).toEqual([])
+  })
+  it('counts a place once and ignores far-out events at the same place', () => {
+    expect(ids([ev({ placeId: 'a', date: '2026-12-17' }), ev({ placeId: 'a', date: '2026-12-18', row: 3 }), ev({ placeId: 'b', date: '2027-01-30', row: 4 })])).toEqual(['a'])
+  })
+  it('handles empty input and month/year rollover', () => {
+    expect(placesWithEventsThisWeek([], now).size).toBe(0)
+    const ny = { date: '2026-12-28', time: '08:00' }
+    expect([...placesWithEventsThisWeek([ev({ placeId: 'jan', date: '2027-01-03' }), ev({ placeId: 'late', date: '2027-01-04', row: 3 })], ny)]).toEqual(['jan'])
+  })
+})
+
+describe('addDays', () => {
+  it('rolls over months, years and leap days', () => {
+    expect(addDays('2026-12-31', 1)).toBe('2027-01-01')
+    expect(addDays('2028-02-28', 1)).toBe('2028-02-29')
+    expect(addDays('2026-03-08', 6)).toBe('2026-03-14')
   })
 })

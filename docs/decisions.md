@@ -519,6 +519,16 @@ Rows are rejected and reported by row, column and reason. The cell text is never
 
 **Applies to:** `src/features/about/`, `src/features/places/PlaceCard.tsx`, `src/features/home/HomePage.tsx`, `docs/forms.md`.
 
+## 50. Event this week on the map
+
+**Context:** Visitors could only find out about team events by opening the events list or a place card, so nothing on the map showed where something was happening soon.
+
+**Decision:** A place with at least one upcoming event from today through today + 6 (seven calendar days, New York time) gets a small magenta dot with a white ring on the top right of its map pin, and the map shows a one-line key, "Event this week", under the zoom buttons while at least one pin on the map has it. Seven days is "this week" for someone planning a visit; events further out are not marked, and an event that has already ended today is not marked either (the same rule that hides it from the events list). The colour is `#D6246E` (`EVENT_MARK_COLOR` in `src/features/map/pinStyles.ts`); no theme, category, "you are here" dot or dropped pin uses magenta, and it stands out on the basemap's greens, blues and greys. The dot is only a pointer: the details stay in text on the place card's Events section and in the events list, so meaning never depends on colour alone. The mark reads only the existing events tab (`artifacts.events`), through the same single lazy load the events list already uses: it starts after the first render, adds no request when the release has no events artifact, and any failure just means no marks. The events list also gets a "Show on map" button that closes the list and fits the map to the places with an event this week (or to every listed place when none is this week). Pin styles stay cached; the marked variant is one extra cached style per pin. Clusters carry no mark; zoom in to see it on a pin.
+
+**Consequence:** Pin clicks and keyboard behaviour are unchanged. The number 50 was chosen because PR #20 (team-run forms) took 49; renumber if needed when both land.
+
+**Applies to:** `src/features/events/`, `src/features/map/pinStyles.ts`, `src/features/map/MapKey.tsx`, `src/features/map/MapView.tsx`.
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.

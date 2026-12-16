@@ -30,9 +30,11 @@ import type { CategoryId, ThemeId } from '../../types/place'
 import { createBasemapLayer } from './basemap'
 import { MapNotes } from './MapNotes'
 import { ICON_SIZE } from '../themes/icons'
-import { getClusterStyle, getLabelBorderStyle, getPinStyle } from './pinStyles'
+import { clusterHasEvent, getClusterStyle, getLabelBorderStyle, getPinStyle } from './pinStyles'
 import { LAYER_Z, AREA_LAYER_MIN_ZOOM, geometryStyleFor, townLimitsStyle } from './geometryStyles'
 import { useTownLimits } from './townLimits'
+import { MapKey } from './MapKey'
+import { usePlacesWithEventsThisWeek } from '../events/events'
 import { useGeometryLayers } from './layers'
 import { isGeometryShown } from '../themes/layerSelection'
 import type { GeometryKind, GeometryStatus } from './layers'
@@ -167,6 +169,8 @@ export function MapView() {
   // Inputs seen by the last framing pass, to tell what changed.
   const prevFrameRef = useRef<{ sheetState: SheetState; panelCollapsed: boolean; isDesktop: boolean; index: unknown } | null>(null)
   const hoveredIdRef = useRef<string | null>(null)
+  // Place ids with an event this week, read by the pin styles (which are created once).
+  const eventIdsRef = useRef<ReadonlySet<string>>(new Set())
   // Category by place id, for map handlers created once (to tell watershed areas from places when picking a spot).
   const categoryByIdRef = useRef(new Map<string, string>())
   // Latest framing inputs for map event handlers created once in the init effect.
@@ -183,6 +187,8 @@ export function MapView() {
   const geometry = useGeometryLayers()
   const townLimitsOn = layerSelection.includes('town-limits')
   const townLimits = useTownLimits(townLimitsOn)
+  const eventPlaceIds = usePlacesWithEventsThisWeek()
+  const homeOpen = useAppStore((s) => s.homeOpen)
   useWindowHeightTick()
 
   useEffect(() => {
@@ -259,7 +265,7 @@ export function MapView() {
     const pinStyleFor = (f: Feature) => {
       const id = f.getId()
       const state = id !== undefined && id === hoveredIdRef.current ? 'hover' : 'default'
-      return getPinStyle(f.get('category') as CategoryId, f.get('theme') as ThemeId, state)
+      return getPinStyle(f.get('category') as CategoryId, f.get('theme') as ThemeId, state, '', id !== undefined && eventIdsRef.current.has(String(id)))
     }
 
     const clusterLayer = new VectorLayer({
@@ -267,7 +273,7 @@ export function MapView() {
       zIndex: LAYER_Z.clusters,
       style: (feature: FeatureLike) => {
         const members = (feature.get('features') as Feature[] | undefined) ?? []
-        return members.length === 1 ? pinStyleFor(members[0]) : getClusterStyle(members.length)
+        return members.length === 1 ? pinStyleFor(members[0]) : getClusterStyle(members.length, clusterHasEvent(members, eventIdsRef.current))
       },
     })
 
@@ -278,7 +284,13 @@ export function MapView() {
       style: (feature: FeatureLike) => {
         const name = feature.get('name') as string
         return [
-          getPinStyle(feature.get('category') as CategoryId, feature.get('theme') as ThemeId, 'selected', name),
+          getPinStyle(
+            feature.get('category') as CategoryId,
+            feature.get('theme') as ThemeId,
+            'selected',
+            name,
+            eventIdsRef.current.has(String(feature.getId())),
+          ),
           getLabelBorderStyle(name),
         ]
       },
@@ -542,6 +554,13 @@ export function MapView() {
     if (selected) selectedSource.addFeature(toFeature(selected))
   }, [visiblePlaces, allPlaces, selectedPlaceId])
 
+  // Repaint the pins when the set of places with an event this week changes (styles are cached, so this only swaps which one is used).
+  useEffect(() => {
+    eventIdsRef.current = eventPlaceIds
+    clusterLayerRef.current?.changed()
+    selectedLayerRef.current?.changed()
+  }, [eventPlaceIds])
+
   // The town limits outline follows its own switch only (it holds no places).
   useEffect(() => {
     const source = townLimitsSourceRef.current
@@ -704,6 +723,7 @@ export function MapView() {
           <ZoomButtons onZoom={zoomBy} />
         </div>
       )}
+      {!hideZoom && !homeOpen && <MapKey isDesktop={isDesktop} bottomInset={inset} places={visiblePlaces} eventPlaceIds={eventPlaceIds} />}
       <MapNotes />
     </div>
   )
