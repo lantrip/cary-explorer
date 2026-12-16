@@ -7,7 +7,7 @@ export function CoverageLabel({ coverage, className = '' }: { coverage: Place['c
   if (!text) return null
   return (
     <span
-      className={`inline-flex items-center rounded-full border border-line bg-subtle px-2 text-xs font-medium md:text-[11px] whitespace-nowrap text-ink-muted ${className}`}
+      className={`inline-flex items-center rounded-full border border-line bg-subtle px-2 text-xs font-medium desk:text-[11px] whitespace-nowrap text-ink-muted ${className}`}
     >
       {text}
     </span>

@@ -1,7 +1,7 @@
 // Phone filters: one line under the search box with the town picker and a Filters button. The button opens a card
 // over the map with the theme list and Amenities. The card stays above the bottom sheet's peek height.
-import { useEffect, useRef, useState } from 'react'
-import { PEEK_SHEET_PX, PHONE_BAR_BOTTOM_PX } from '../../lib/layout'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { COMPACT_HEADER_MAX_WIDTH, PHONE_BAR_BOTTOM_PX, peekSheetPx } from '../../lib/layout'
 import { FOCUS_RING } from '../../lib/styles'
 import { useAppStore } from '../../store/useAppStore'
 import { ThemeList } from '../themes/ThemeList'
@@ -12,9 +12,21 @@ import { AmenityFilters } from './AmenityFilters'
 const CARD_ID = 'phone-filters'
 const SHADOW = 'shadow-[0_2px_8px_rgba(31,42,36,0.12)]'
 // Card top = line bottom + 8px gap; card bottom stays 8px clear of the peeking sheet (and the home-bar inset).
-const CARD_MAX_HEIGHT = `calc(100dvh - ${PHONE_BAR_BOTTOM_PX + 8}px - ${PEEK_SHEET_PX}px - env(safe-area-inset-bottom) - 8px)`
+const cardMaxHeight = (peekPx: number) => `calc(100dvh - ${PHONE_BAR_BOTTOM_PX + 8}px - ${peekPx}px - env(safe-area-inset-bottom) - 8px)`
+
+const WIDE_QUERY = `(min-width: ${COMPACT_HEADER_MAX_WIDTH}px)`
+function subscribeWidth(onChange: () => void) {
+  const mql = window.matchMedia(WIDE_QUERY)
+  mql.addEventListener('change', onChange)
+  return () => mql.removeEventListener('change', onChange)
+}
+// The sheet's peek height for the current width, kept live across rotation.
+function usePeekPx(): number {
+  return useSyncExternalStore(subscribeWidth, () => peekSheetPx(window.innerWidth))
+}
 
 export function PhoneFilters() {
+  const peekPx = usePeekPx()
   const [open, setOpen] = useState(false)
   const sheetState = useAppStore((s) => s.sheetState)
   const setSheetState = useAppStore((s) => s.setSheetState)
@@ -93,7 +105,7 @@ export function PhoneFilters() {
           id={CARD_ID}
           role="group"
           aria-label="Filters"
-          style={{ maxHeight: CARD_MAX_HEIGHT }}
+          style={{ maxHeight: cardMaxHeight(peekPx) }}
           className="absolute inset-x-0 top-full mt-2 overflow-y-auto overscroll-contain rounded-card border border-line bg-white p-3 text-ink shadow-[0_8px_24px_rgba(28,36,32,0.18)]"
         >
           <ThemeList />

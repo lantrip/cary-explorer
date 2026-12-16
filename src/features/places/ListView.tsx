@@ -116,7 +116,7 @@ export function ListView() {
               }}
               data-place-id={place.id}
               aria-current={selected ? 'true' : undefined}
-              className={`grid min-h-16 w-full grid-cols-[28px_1fr_16px] items-center gap-3 border-b border-line px-6 text-left md:min-h-[46px] md:gap-2.5 md:px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-link ${
+              className={`grid min-h-16 w-full grid-cols-[28px_1fr_16px] items-center gap-3 border-b border-line px-6 text-left desk:min-h-[46px] desk:gap-2.5 desk:px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-link ${
                 selected
                   ? 'bg-forest-tint shadow-[inset_3px_0_0_0_var(--color-forest)]'
                   : 'bg-white hover:bg-ground'
@@ -129,11 +129,11 @@ export function ListView() {
               />
               <span className="min-w-0">
                 <span className={`block truncate ${ROW_NAME}`}>{place.name}</span>
-                <span className="block truncate text-[13px] text-ink-muted md:text-xs md:leading-[15px]">
+                <span className="block truncate text-[13px] text-ink-muted desk:text-xs desk:leading-[15px]">
                   {categoryLabel[place.category]} · {place.municipality}
                 </span>
                 {coords && meters !== null && (
-                  <span className="block truncate text-[13px] text-ink-muted md:text-xs md:leading-[15px]">{formatStraightLine(meters)}</span>
+                  <span className="block truncate text-[13px] text-ink-muted desk:text-xs desk:leading-[15px]">{formatStraightLine(meters)}</span>
                 )}
                 <CoverageLabel coverage={place.coverage} className="mt-0.5" />
               </span>
@@ -146,7 +146,7 @@ export function ListView() {
                 strokeWidth={2}
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className={`h-4 w-4 shrink-0 md:h-3.5 md:w-3.5 ${selected ? 'text-forest' : 'text-ink-muted'}`}
+                className={`h-4 w-4 shrink-0 desk:h-3.5 desk:w-3.5 ${selected ? 'text-forest' : 'text-ink-muted'}`}
               >
                 <path d="M9 6l6 6-6 6" />
               </svg>

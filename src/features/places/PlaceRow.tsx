@@ -19,12 +19,12 @@ export function PlaceRow({ place }: { place: Place }) {
           setView('map')
           setSheetState('half')
         }}
-        className="grid min-h-16 w-full grid-cols-[28px_1fr_16px] items-center gap-3 border-b border-line bg-white px-4 text-left md:min-h-[46px] md:gap-2.5 md:px-3.5 hover:bg-ground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-link"
+        className="grid min-h-16 w-full grid-cols-[28px_1fr_16px] items-center gap-3 border-b border-line bg-white px-4 text-left desk:min-h-[46px] desk:gap-2.5 desk:px-3.5 hover:bg-ground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-link"
       >
         <CategoryBadge category={place.category} color={getTheme(place.theme).color} size="sm" />
         <span className="min-w-0">
           <span className={`block truncate ${ROW_NAME}`}>{place.name}</span>
-          <span className="block truncate text-[13px] text-ink-muted md:text-xs md:leading-[15px]">
+          <span className="block truncate text-[13px] text-ink-muted desk:text-xs desk:leading-[15px]">
             {categoryLabel[place.category]} · {place.municipality}
           </span>
         </span>
@@ -37,7 +37,7 @@ export function PlaceRow({ place }: { place: Place }) {
           strokeWidth={2}
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="h-4 w-4 shrink-0 text-ink-muted md:h-3.5 md:w-3.5"
+          className="h-4 w-4 shrink-0 text-ink-muted desk:h-3.5 desk:w-3.5"
         >
           <path d="M9 6l6 6-6 6" />
         </svg>

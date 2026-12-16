@@ -19,11 +19,12 @@ export interface PickSnapInput {
   // Positive = the sheet was moving up (growing) at release.
   velocityPxPerMs: number
   windowHeight: number
+  windowWidth: number
 }
 
 // The state to snap to after a drag, or null when the movement was a tap (let the button click handle it).
 export function pickSnap(input: PickSnapInput): SheetState | null {
-  const { startState, startHeight, currentHeight, velocityPxPerMs, windowHeight } = input
+  const { startState, startHeight, currentHeight, velocityPxPerMs, windowHeight, windowWidth } = input
   if (Math.abs(currentHeight - startHeight) < TAP_THRESHOLD_PX) return null
   const index = ORDER.indexOf(startState)
   if (Math.abs(velocityPxPerMs) > FLICK_VELOCITY_PX_PER_MS) {
@@ -33,7 +34,7 @@ export function pickSnap(input: PickSnapInput): SheetState | null {
   let best = ORDER[0]
   let bestDistance = Infinity
   for (const state of ORDER) {
-    const distance = Math.abs(sheetHeightPx(state, windowHeight) - currentHeight)
+    const distance = Math.abs(sheetHeightPx(state, windowHeight, windowWidth) - currentHeight)
     if (distance < bestDistance) {
       best = state
       bestDistance = distance
@@ -43,8 +44,8 @@ export function pickSnap(input: PickSnapInput): SheetState | null {
 }
 
 // Keep the dragged height between the peek and full heights (insetPx is the bottom safe-area inset added to peek).
-export function clampSheetHeight(height: number, windowHeight: number, insetPx = 0): number {
-  return Math.min(sheetHeightPx('full', windowHeight), Math.max(sheetHeightPx('peek', windowHeight) + insetPx, height))
+export function clampSheetHeight(height: number, windowHeight: number, windowWidth: number, insetPx = 0): number {
+  return Math.min(sheetHeightPx('full', windowHeight, windowWidth), Math.max(sheetHeightPx('peek', windowHeight, windowWidth) + insetPx, height))
 }
 
 export interface PointerSample {

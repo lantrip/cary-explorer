@@ -35,7 +35,7 @@ function focusAfterClose(target: 'map' | 'list') {
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="mt-10 md:mt-12">
+    <section aria-labelledby={id} className="mt-10 desk:mt-12">
       <h2 id={id} className={`mb-4 ${H2}`}>
         {title}
       </h2>
@@ -57,10 +57,10 @@ function Facts() {
   if (date) facts.push({ value: date, label: 'data updated' })
   if (facts.length === 0) return null
   return (
-    <dl className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+    <dl className="mt-8 grid grid-cols-2 gap-3 desk:grid-cols-4">
       {facts.map((f) => (
         <div key={f.label} className="rounded-card border border-line bg-white p-4">
-          <dd className="font-display text-2xl leading-tight font-semibold text-ink md:text-3xl">{f.value}</dd>
+          <dd className="font-display text-2xl leading-tight font-semibold text-ink desk:text-3xl">{f.value}</dd>
           <dt className={`mt-1 text-ink-muted ${PANEL_META}`}>{f.label}</dt>
         </div>
       ))}
@@ -123,7 +123,7 @@ function EventsTeaser() {
   if (upcoming.length === 0) return null
   const next = upcoming.slice(0, 3)
   return (
-    <section aria-labelledby="home-events-heading" className="mt-4 rounded-card border border-line bg-white md:mt-0">
+    <section aria-labelledby="home-events-heading" className="mt-4 rounded-card border border-line bg-white desk:mt-0">
       <h3 id="home-events-heading" className={`px-4 pt-3 ${SECTION_LABEL}`}>
         Upcoming events
       </h3>
@@ -212,7 +212,7 @@ export function HomePage() {
 
   return (
     <div className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-ground">
-      <main className="mx-auto w-full max-w-[1040px] px-5 pt-8 pb-[max(2.5rem,env(safe-area-inset-bottom))] md:px-8 md:pt-14 md:pb-16">
+      <main className="mx-auto w-full max-w-[1040px] px-5 pt-8 pb-[max(2.5rem,env(safe-area-inset-bottom))] desk:px-8 desk:pt-14 desk:pb-16">
         <header>
           <p className="flex items-center gap-2 text-sm font-semibold text-forest">
             <span aria-hidden="true" className="inline-flex size-7 items-center justify-center rounded-[8px] bg-forest">
@@ -223,7 +223,7 @@ export function HomePage() {
           <h1
             ref={heading}
             tabIndex={-1}
-            className="mt-4 font-display text-4xl leading-tight font-semibold text-ink focus:outline-none md:text-6xl"
+            className="mt-4 font-display text-4xl leading-tight font-semibold text-ink focus:outline-none desk:text-6xl"
           >
             Explore Cary
           </h1>
@@ -237,7 +237,7 @@ export function HomePage() {
             <button type="button" onClick={() => leave('map')} className={PRIMARY}>
               Open the map
             </button>
-            <button type="button" onClick={() => leave('list')} className={`inline-flex items-center justify-center ${ACTION_BUTTON} md:min-h-11 md:px-5 md:text-sm`}>
+            <button type="button" onClick={() => leave('list')} className={`inline-flex items-center justify-center ${ACTION_BUTTON} desk:min-h-11 desk:px-5 desk:text-sm`}>
               Browse the list
             </button>
           </div>
@@ -256,7 +256,7 @@ export function HomePage() {
         </Section>
 
         <Section id="home-how" title="How it works">
-          <ul className="grid gap-3 md:grid-cols-3">
+          <ul className="grid gap-3 desk:grid-cols-3">
             {POINTS.map((p) => (
               <li key={p.title} className="rounded-card border border-line bg-white p-4">
                 <p className="font-display text-lg font-semibold text-ink">{p.title}</p>
@@ -294,7 +294,7 @@ function ThisWeek() {
   if (!featuredShown && events.length === 0) return null
   return (
     <Section id="home-week" title="Coming up">
-      <div className="grid gap-3 md:grid-cols-2 md:items-start">
+      <div className="grid gap-3 desk:grid-cols-2 desk:items-start">
         <FeaturedBlock />
         <EventsTeaser />
       </div>

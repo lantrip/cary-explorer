@@ -95,14 +95,14 @@ export function DesktopPanel() {
             <ThemeFilter />
             <ViewToggle />
           </div>
-          <div className="px-5 pt-4 pb-6 md:pb-4">
+          <div className="px-5 pt-4 pb-6 desk:pb-4">
             <PanelBody />
           </div>
         </div>
         {/* Footer entry point; while the panel is collapsed (inert) a floating button below takes over.
             md+: 40px footer (taller for touch); px-2 plus the link's px-3 puts its text on the panel's 20px edge. */}
         {!collapsed && (
-          <div className="shrink-0 border-t border-line px-3 py-1 md:flex md:min-h-10 md:items-center md:gap-1 md:px-2 md:py-0">
+          <div className="shrink-0 border-t border-line px-3 py-1 desk:flex desk:min-h-10 desk:items-center desk:gap-1 desk:px-2 desk:py-0">
             <HomeButton variant="text" />
             <CreditsButton variant="text" />
           </div>

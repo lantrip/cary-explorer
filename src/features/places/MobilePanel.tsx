@@ -17,9 +17,9 @@ import { useSelectedPlace } from './useSelectedPlace'
 // The content wrapper is always in the DOM (hidden at peek) so aria-controls always points at a real element.
 const CONTENT_ID = 'place-sheet-content'
 const NEXT_STATE: Record<SheetState, SheetState> = { peek: 'half', half: 'full', full: 'peek' }
-// The peek height adds the bottom safe-area inset so the 112 px content area is not squeezed on notched phones.
+// The peek height adds the bottom safe-area inset so the content area is not squeezed on notched phones.
 const HEIGHT: Record<SheetState, string> = {
-  peek: 'h-[calc(112px+env(safe-area-inset-bottom))]',
+  peek: 'h-[calc(168px+env(safe-area-inset-bottom))] min-[480px]:h-[calc(112px+env(safe-area-inset-bottom))]',
   half: 'h-[50dvh]',
   full: 'h-[90dvh]',
 }
@@ -74,7 +74,7 @@ export function MobilePanel() {
     if (d.samples.length > 8) d.samples.shift()
     // Written straight to the DOM so a drag causes no React re-renders.
     el.style.transition = 'none'
-    el.style.height = `${clampSheetHeight(d.startHeight + delta, window.innerHeight, d.inset)}px`
+    el.style.height = `${clampSheetHeight(d.startHeight + delta, window.innerHeight, window.innerWidth, d.inset)}px`
   }
 
   const onPointerUp = (e: ReactPointerEvent<HTMLButtonElement>) => {
@@ -91,6 +91,7 @@ export function MobilePanel() {
       currentHeight: el.getBoundingClientRect().height,
       velocityPxPerMs: velocityFromSamples(d.samples),
       windowHeight: window.innerHeight,
+      windowWidth: window.innerWidth,
     })
     const next = target ?? d.startState
     release(next, d.inset)
@@ -143,26 +144,28 @@ export function MobilePanel() {
           <span aria-hidden="true" className="h-1 w-9 rounded-full bg-[#C9C5BC]" />
         </button>
 
-        {/* No badge column without a selection, so the title lines up with the px-5 content below. */}
+        {/* Below 480px the title gets its own row (up to 2 lines) and the toggle and buttons sit under it; from 480px up all share one row. */}
         <div
-          className={`relative grid shrink-0 items-center gap-2 px-5 pt-0 min-[400px]:gap-3 ${selected ? 'grid-cols-[36px_minmax(0,1fr)_auto_auto]' : 'grid-cols-[minmax(0,1fr)_auto_auto]'}`}
+          className={`grid shrink-0 items-start gap-x-3 px-5 min-[480px]:items-center ${selected ? 'grid-cols-[36px_minmax(0,1fr)] min-[480px]:grid-cols-[36px_minmax(0,1fr)_auto]' : 'grid-cols-[minmax(0,1fr)] min-[480px]:grid-cols-[minmax(0,1fr)_auto]'}`}
         >
           {selected && <CategoryBadge category={selected.category} size="md" />}
           <div className="min-w-0">
-            <p className={`font-display text-[20px] leading-tight font-semibold text-ink ${selected ? 'truncate' : ''}`}>
+            <p className={`font-display text-[20px] leading-tight font-semibold text-ink ${selected ? 'line-clamp-2 min-[480px]:line-clamp-1' : 'truncate'}`}>
               {selected?.name ?? 'Explore Cary'}
             </p>
             <p className="truncate text-[13px] text-ink-muted">
               {selected ? categoryLabel[selected.category] : (note ?? 'Parks, trails, birds, water and history')}
             </p>
           </div>
-          {/* Compact override of ViewToggle's default sizing, applied from this wrapper only. */}
-          <div className="shrink-0 [&_button]:min-h-11 [&_button]:min-w-0 [&_button]:px-2.5 max-[400px]:[&_button>span]:hidden">
-            <ViewToggle />
-          </div>
-          <div className="-mr-2 flex">
-            <HomeButton variant="icon" />
-            <CreditsButton variant="icon" />
+          <div className="col-span-full mt-1 flex items-center justify-between gap-2 min-[480px]:col-span-1 min-[480px]:mt-0 min-[480px]:justify-start min-[480px]:gap-3">
+            {/* Compact override of ViewToggle's default sizing, applied from this wrapper only. */}
+            <div className="shrink-0 [&_button]:min-h-11 [&_button]:min-w-0 [&_button]:px-3">
+              <ViewToggle />
+            </div>
+            <div className="-mr-2 flex">
+              <HomeButton variant="icon" />
+              <CreditsButton variant="icon" />
+            </div>
           </div>
         </div>
 

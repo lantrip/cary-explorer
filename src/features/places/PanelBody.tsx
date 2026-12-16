@@ -18,7 +18,7 @@ function MissingPlaceNote() {
   const dismiss = useAppStore((s) => s.dismissMissingPlace)
   if (!missing) return null
   return (
-    <div role="status" className="mb-3 flex items-center justify-between gap-3 rounded-card border border-line bg-subtle p-3 text-sm text-ink md:mb-0 md:text-xs">
+    <div role="status" className="mb-3 flex items-center justify-between gap-3 rounded-card border border-line bg-subtle p-3 text-sm text-ink desk:mb-0 desk:text-xs">
       <p>That place isn&apos;t in the current data.</p>
       <button
         type="button"
@@ -42,7 +42,7 @@ function TownGapNotes() {
   const gaps = emptyThemes(places, activeThemes, town)
   if (gaps.length === 0) return null
   return (
-    <div className={`mb-3 space-y-1 text-ink-muted md:mb-0 ${PANEL_META}`}>
+    <div className={`mb-3 space-y-1 text-ink-muted desk:mb-0 ${PANEL_META}`}>
       {gaps.map((theme) => (
         <p key={theme}>{emptyThemeText(getTheme(theme).label, label)}</p>
       ))}
@@ -62,7 +62,7 @@ export function PanelBody() {
   // md+: the cards stack in one flex column with a 10px gap, so card margins are zeroed there (no overlap or doubling).
   if (view === 'list') {
     return (
-      <div className="md:flex md:flex-col md:gap-2.5">
+      <div className="desk:flex desk:flex-col desk:gap-2.5">
         <MissingPlaceNote />
         {eventsOpen ? (
           <EventsView />
@@ -75,7 +75,7 @@ export function PanelBody() {
             <ListView />
           </>
         )}
-        <div className="mt-3 md:mt-0 md:empty:hidden">
+        <div className="mt-3 desk:mt-0 desk:empty:hidden">
           <TownGapNotes />
         </div>
       </div>
@@ -84,7 +84,7 @@ export function PanelBody() {
   if (selected) return <PlaceCard key={selected.id} place={selected} onClose={() => setSelectedPlaceId(null)} />
   if (eventsOpen) {
     return (
-      <div className="md:flex md:flex-col md:gap-2.5">
+      <div className="desk:flex desk:flex-col desk:gap-2.5">
         <MissingPlaceNote />
         <EventsView />
       </div>
@@ -92,14 +92,14 @@ export function PanelBody() {
   }
   if (openCollection) {
     return (
-      <div className="md:flex md:flex-col md:gap-2.5">
+      <div className="desk:flex desk:flex-col desk:gap-2.5">
         <MissingPlaceNote />
         <CollectionView />
       </div>
     )
   }
   return (
-    <div className="md:flex md:flex-col md:gap-2.5">
+    <div className="desk:flex desk:flex-col desk:gap-2.5">
       <MissingPlaceNote />
       <TownGapNotes />
       <div className={`${EMPTY_CARD} bg-white`}>

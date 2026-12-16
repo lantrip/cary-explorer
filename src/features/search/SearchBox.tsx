@@ -212,7 +212,7 @@ export function SearchBox({ onDone }: { onDone?: () => void } = {}) {
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-ink-muted md:left-3"
+        className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-ink-muted desk:left-3"
       >
         <circle cx="11" cy="11" r="7" />
         <path d="M20 20l-3.5-3.5" />
@@ -238,7 +238,7 @@ export function SearchBox({ onDone }: { onDone?: () => void } = {}) {
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
         onKeyDown={onKeyDown}
-        className="h-12 w-full rounded-control border border-edge bg-ground pr-4 pl-11 text-base text-ink md:h-[38px] md:rounded-[10px] md:pl-10 md:text-sm md:pointer-coarse:h-12 placeholder:text-ink-muted focus:border-forest focus:bg-white focus:shadow-[0_0_0_4px_var(--color-pine-glow)] focus:outline-none"
+        className="h-12 w-full rounded-control border border-edge bg-ground pr-4 pl-11 text-base text-ink desk:h-[38px] desk:rounded-[10px] desk:pl-10 desk:text-sm desk:pointer-coarse:h-12 placeholder:text-ink-muted focus:border-forest focus:bg-white focus:shadow-[0_0_0_4px_var(--color-pine-glow)] focus:outline-none"
       />
       <ul
         id={listId}

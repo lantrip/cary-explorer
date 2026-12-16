@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { clampSheetHeight, pickSnap, snapAnimationMs, velocityFromSamples } from '../src/features/places/sheetDrag'
 
-const W = 800 // peek 112, half 400, full 720
-const base = { startState: 'half' as const, startHeight: 400, velocityPxPerMs: 0, windowHeight: W }
+const W = 800 // wide window: peek 112, half 400, full 720
+const base = { startState: 'half' as const, startHeight: 400, velocityPxPerMs: 0, windowHeight: W, windowWidth: 800 }
 
 describe('pickSnap', () => {
   it('snaps to the nearest state', () => {
@@ -30,10 +30,11 @@ describe('pickSnap', () => {
 
 describe('helpers', () => {
   it('clamps height', () => {
-    expect(clampSheetHeight(50, W)).toBe(112)
-    expect(clampSheetHeight(50, W, 34)).toBe(146)
-    expect(clampSheetHeight(900, W)).toBe(720)
-    expect(clampSheetHeight(300, W)).toBe(300)
+    expect(clampSheetHeight(50, W, 800)).toBe(112)
+    expect(clampSheetHeight(50, W, 800, 34)).toBe(146)
+    expect(clampSheetHeight(50, W, 375)).toBe(168)
+    expect(clampSheetHeight(900, W, 800)).toBe(720)
+    expect(clampSheetHeight(300, W, 800)).toBe(300)
   })
   it('computes upward velocity from recent samples', () => {
     expect(velocityFromSamples([])).toBe(0)
