@@ -80,6 +80,25 @@ export function isUpcoming(event: TeamEvent, now: EasternNow): boolean {
   return event.endTime ? event.endTime > now.time : true
 }
 
+/** Days ahead (after today) that still count as "this week": today through today + 6. */
+export const WEEK_LAST_OFFSET = 6
+
+/** YYYY-MM-DD plus `days`, calendar arithmetic in UTC so daylight saving never shifts the day. */
+export function addDays(date: string, days: number): string {
+  const d = new Date(`${date}T00:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + days)
+  return d.toISOString().slice(0, 10)
+}
+
+/** Ids of places with an upcoming event from today through today + 6 (Eastern). Events that already ended today do not count. */
+export function placesWithEventsThisWeek(events: readonly TeamEvent[], now: EasternNow): Set<string> {
+  const out = new Set<string>()
+  if (!events.length) return out
+  const last = addDays(now.date, WEEK_LAST_OFFSET)
+  for (const e of events) if (e.date <= last && isUpcoming(e, now)) out.add(e.placeId)
+  return out
+}
+
 function compare(a: TeamEvent, b: TeamEvent): number {
   if (a.date !== b.date) return a.date < b.date ? -1 : 1
   const as = a.startTime ?? ''
@@ -153,9 +172,10 @@ export function resetEvents() {
 }
 
 const NONE: TeamEvent[] = []
+const NO_PLACES: ReadonlySet<string> = new Set()
 
-/** Upcoming events (Eastern time, re-checked every minute while mounted); empty while loading, when there are none, and on any failure. */
-export function useUpcomingEvents(): TeamEvent[] {
+/** Every event plus the Eastern "now" (re-checked every minute while mounted). Loads once, after the first render. */
+function useEventsClock() {
   const [all, setAll] = useState<TeamEvent[]>(NONE)
   const [now, setNow] = useState(() => easternNow())
   useEffect(() => {
@@ -167,6 +187,18 @@ export function useUpcomingEvents(): TeamEvent[] {
       clearInterval(timer)
     }
   }, [])
+  return { all, date: now.date, time: now.time }
+}
+
+/** Upcoming events (Eastern time, re-checked every minute while mounted); empty while loading, when there are none, and on any failure. */
+export function useUpcomingEvents(): TeamEvent[] {
+  const { all, date, time } = useEventsClock()
   // Depend on the minute, not the object, so a tick within the same minute does no work.
-  return useMemo(() => (all.length ? upcomingEvents(all, { date: now.date, time: now.time }) : NONE), [all, now.date, now.time])
+  return useMemo(() => (all.length ? upcomingEvents(all, { date, time }) : NONE), [all, date, time])
+}
+
+/** Place ids with an event in the next 7 days; empty while loading, when there are none, and on any failure. Never blocks rendering. */
+export function usePlacesWithEventsThisWeek(): ReadonlySet<string> {
+  const { all, date, time } = useEventsClock()
+  return useMemo(() => (all.length ? placesWithEventsThisWeek(all, { date, time }) : NO_PLACES), [all, date, time])
 }

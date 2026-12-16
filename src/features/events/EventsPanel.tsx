@@ -4,7 +4,8 @@ import { PANEL_META, PANEL_TITLE, SECTION_LABEL, TEXT_LINK, ACTION_BUTTON } from
 import { useAppStore } from '../../store/useAppStore'
 import { usePlaces } from '../places/usePlaces'
 import { storyHost } from '../stories/stories'
-import { formatEventDate, formatEventTimes, useUpcomingEvents, type TeamEvent } from './events'
+import { easternNow, formatEventDate, formatEventTimes, placesWithEventsThisWeek, useUpcomingEvents, type TeamEvent } from './events'
+import { placesBounds } from './eventsBounds'
 
 const MAX_LISTED = 50
 
@@ -39,6 +40,7 @@ export function EventsView() {
   const setSelectedPlaceId = useAppStore((s) => s.setSelectedPlaceId)
   const setSheetState = useAppStore((s) => s.setSheetState)
   const setView = useAppStore((s) => s.setView)
+  const requestBounds = useAppStore((s) => s.requestBounds)
   const { places } = usePlaces()
   const groups = useMemo(() => {
     const out: { date: string; events: TeamEvent[] }[] = []
@@ -49,6 +51,16 @@ export function EventsView() {
     }
     return out
   }, [upcoming])
+  const showOnMap = () => {
+    // Re-read the Eastern time at the click, so a list left open overnight still picks today's week.
+    const week = placesWithEventsThisWeek(upcoming, easternNow())
+    const ids = week.size ? week : new Set(upcoming.slice(0, MAX_LISTED).map((e) => e.placeId))
+    const bbox = placesBounds(places.filter((p) => ids.has(p.id)))
+    if (!bbox) return
+    setEventsOpen(false)
+    setView('map')
+    requestBounds(bbox)
+  }
   const nameOf = (id: string) => places.find((p) => p.id === id)?.name
   return (
     <section aria-labelledby="events-view-title" className="rounded-card border border-line bg-white">
@@ -63,6 +75,11 @@ export function EventsView() {
         >
           Back
         </button>
+        {groups.length > 0 ? (
+          <button type="button" onClick={showOnMap} className={`ml-2 inline-flex items-center justify-center ${ACTION_BUTTON}`}>
+            Show on map
+          </button>
+        ) : null}
       </div>
       {groups.length === 0 ? (
         <p className="border-t border-line p-4 text-sm text-ink-muted md:px-3.5 md:py-3 md:text-xs">No upcoming events right now.</p>
