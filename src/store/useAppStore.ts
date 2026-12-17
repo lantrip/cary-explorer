@@ -107,6 +107,8 @@ interface AppState {
   showPoint: (pin: { lat: number; lon: number }, recenter: boolean, zoom?: number) => void
   setActiveThemes: (themes: ThemeId[]) => void
   toggleTheme: (id: ThemeId) => void
+  // Every theme on or off in one `set` ("Show all" / "Hide all"), so Back undoes it in one step; layers return to defaults.
+  setAllThemes: (visible: boolean) => void
   setLayer: (id: LayerId, on: boolean) => void
   // Turns on every layer of the active themes.
   showAllLayers: () => void
@@ -239,6 +241,11 @@ export const useAppStore = create<AppState>()((set) => ({
   // Changing a theme switch resets that theme's layers to its defaults.
   setActiveThemes: (themes) =>
     set((s) => ({ activeThemes: themes, layerOverrides: reconcileOverrides(s.activeThemes, themes, s.layerOverrides) })),
+  setAllThemes: (visible) =>
+    set((s) => {
+      const next = visible ? THEMES.map((t) => t.id) : []
+      return { activeThemes: next, layerOverrides: reconcileOverrides(s.activeThemes, next, s.layerOverrides) }
+    }),
   toggleTheme: (id) =>
     set((s) => {
       const next = s.activeThemes.includes(id) ? s.activeThemes.filter((t) => t !== id) : [...s.activeThemes, id]

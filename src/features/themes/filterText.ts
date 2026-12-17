@@ -47,3 +47,18 @@ export function themeSwitchName(label: string, shown: number, total: number): st
   const partial = shown > 0 && shown < total
   return partial ? `${label}, ${formatCount(shown)} of ${placesText(total)}` : switchName(label, total)
 }
+
+export type ThemesState = 'all-on' | 'some' | 'all-off'
+
+/** Whether every theme, some, or none are switched on. */
+export function allThemesState(active: readonly ThemeId[], all: readonly ThemeId[]): ThemesState {
+  const on = all.filter((id) => active.includes(id)).length
+  return on === 0 ? 'all-off' : on === all.length ? 'all-on' : 'some'
+}
+
+/** The one control above the theme switches: "Hide all" while any theme is on, "Show all" once all are off. */
+export function allThemesAction(state: ThemesState): { label: string; ariaLabel: string; visible: boolean } {
+  return state === 'all-off'
+    ? { label: 'Show all', ariaLabel: 'Show all themes', visible: true }
+    : { label: 'Hide all', ariaLabel: 'Hide all themes', visible: false }
+}

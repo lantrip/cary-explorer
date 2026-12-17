@@ -1,8 +1,9 @@
 // Wording and numbers for the theme list (pure functions, no DOM).
 import { describe, expect, it } from 'vitest'
-import { formatCount, placesText, sumCounts, switchName, themeCountText, themePlaces, themeSwitchName } from '../src/features/themes/filterText'
+import { allThemesAction, allThemesState, formatCount, placesText, sumCounts, switchName, themeCountText, themePlaces, themeSwitchName } from '../src/features/themes/filterText'
 import { resolveLayers } from '../src/features/themes/layerSelection'
-import { ALL_THEME_IDS } from '../src/lib/urlState'
+import { ALL_THEME_IDS, parseUrlState, serializeUrlState } from '../src/lib/urlState'
+import { useAppStore } from '../src/store/useAppStore'
 import type { CategoryId, ThemeId } from '../src/types/place'
 
 const ALL = [...ALL_THEME_IDS]
@@ -65,5 +66,29 @@ describe('theme places and text', () => {
   it('says "1 place" for a single place', () => {
     expect(themeSwitchName('History', 1, 1)).toBe('History, 1 place')
     expect(themeSwitchName('Art & community', 1, 2)).toBe('Art & community, 1 of 2 places')
+  })
+})
+
+describe('show all / hide all', () => {
+  it('reads the state of the theme switches', () => {
+    expect(allThemesState(ALL, ALL)).toBe('all-on')
+    expect(allThemesState([], ALL)).toBe('all-off')
+    expect(allThemesState([ALL[0]], ALL)).toBe('some')
+  })
+  it('offers "Hide all" while any theme is on and "Show all" once all are off', () => {
+    expect(allThemesAction('all-on')).toMatchObject({ label: 'Hide all', ariaLabel: 'Hide all themes', visible: false })
+    expect(allThemesAction('some')).toMatchObject({ label: 'Hide all', visible: false })
+    expect(allThemesAction('all-off')).toMatchObject({ label: 'Show all', ariaLabel: 'Show all themes', visible: true })
+  })
+  it('the store sets every theme in one update and all-off round-trips through the URL', () => {
+    const { setAllThemes } = useAppStore.getState()
+    setAllThemes(false)
+    expect(useAppStore.getState().activeThemes).toEqual([])
+    const search = serializeUrlState({ place: null, view: 'map', q: '', town: null, map: null, themes: useAppStore.getState().activeThemes })
+    expect(search).toBe('?themes=none')
+    expect(parseUrlState(search).themes).toEqual([])
+    setAllThemes(true)
+    expect(allThemesState(useAppStore.getState().activeThemes, ALL)).toBe('all-on')
+    expect(useAppStore.getState().layerOverrides).toEqual({})
   })
 })
