@@ -87,7 +87,7 @@ No Chatham or Durham park was found (no county field), so the county-edge sample
 - Trail datasets: segment geometries only. A few segment names hint at access (Hemlock Bluffs "connects parking to trails", Bond "pavilion to Paw Paw Trail") but no point features. Trail ends could be derived as candidate access points but are not entrances.
 - Points dataset (36): one representative point per park (a centroid-like point, not a gate). Amenity flags only.
 - Other Cary catalog datasets found: Eco-Counter sites (counter locations on trails, not entrances), CASSI Bond Park stops (shuttle stops), EV charging stations. No dedicated trailhead or parking-lot dataset found by catalog search for trailhead/park/parking/greenway/facility. Not exhaustive; the catalog could also be searched for "amenit" and the upstream ArcGIS server (maps-apis.carync.gov/server/rest/services/ParksRecreation) listed for more layers.
-- Completeness for Cary: none for entrances. Fallback: OpenStreetMap (entrance/parking/trailhead nodes, ODbL, needs attribution and share-alike review) and the official park pages (Annie Jones mentions trailhead parking). Until then `centroid` is a representative point, as the `Place` type already states.
+- Completeness for Cary: none for entrances. Fallback: OpenStreetMap (entrance/parking/trailhead nodes, ODbL, needs attribution and share-alike review; proposed conditions in decision 51 in [decisions.md](decisions.md)) and the official park pages (Annie Jones mentions trailhead parking). Until then `centroid` is a representative point, as the `Place` type already states.
 
 ## Schema fit
 
