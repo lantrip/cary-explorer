@@ -94,6 +94,10 @@ Every feature in `layers/greenways.<h>.geojson` has `{ placeId, status, outsideC
 
 `wake/libraries` (Wake County GIS, CC BY 4.0) feeds one `library` place per branch in the core or nearby area (id `wake-library-<CODE>`, decision 36). Any feature with a non-empty `STATUS` is skipped and counted in the build log. The card shows address and posted hours only; no relationships are built.
 
+## NC highway historical markers
+
+`nc-highway-markers` (NC DNCR Highway Historical Marker Program, Wake County only) feeds one `history` place per marker in the core or nearby area (id `nc-marker-<MarkerId>`, decision 52), used with the program's permission. Only `MarkerId`, `MarkerTitle` (shown in title case), `Location`, `YearCast` and the point are requested; the plaque text is never fetched. The description is our own sentence, and the card links to the program's search page. The layer has no `objectIdField`, so the fetcher uses the field typed OID.
+
 ## Size budgets
 
 `pipeline/budgets.json` holds gzipped byte limits (manifest, catalog, relationships, each layer, each place file, initial data, largest JS bundle). `npm run check:budgets` prints a table and fails when anything is over; CI runs it after the build. See `docs/performance.md`.

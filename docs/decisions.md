@@ -529,6 +529,16 @@ Rows are rejected and reported by row, column and reason. The cell text is never
 
 **Applies to:** `src/features/events/`, `src/features/map/pinStyles.ts`, `src/features/map/MapKey.tsx`, `src/features/map/MapView.tsx`.
 
+## 52. NC Highway Historical Markers as history places
+
+**Context:** The NC Highway Historical Marker Program publishes a public map layer of every marker. The service states no licence, but the lantrip team has the program's permission to use it (confirmed 18 December 2026; the team holds the written record).
+
+**Decision:** The source `nc-highway-markers` is on (`licenceStatus: "open"`, with the permission recorded in its `licence` text); the licence gate is unchanged. Wake County markers inside the study area become `history` places (id `nc-marker-<MarkerId>`) with a readable title, our own one-line description (marker number, year cast, location) and a link to the program's search page. The plaque text, sketch, requestor and notes fields are never requested, stored or shown; showing plaque text would need a new decision. Credit wording: "NC Department of Natural and Cultural Resources, Highway Historical Marker Program".
+
+**Consequence:** The snapshot is committed under `pipeline/sources/nc-markers/` and refreshed monthly. Dropping the permission means setting the source back to `unclear` and `enabled: false`.
+
+**Applies to:** `pipeline/sources.config.json`, `pipeline/lib/markers.mjs`, `pipeline/scripts/build-catalog.mjs`, `docs/sources.md`.
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.

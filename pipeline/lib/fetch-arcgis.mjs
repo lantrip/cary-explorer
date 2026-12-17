@@ -19,7 +19,8 @@ export async function fetchArcgis(source, { fetch: fetchFn = globalThis.fetch } 
     ? { geometry: source.bbox.join(','), geometryType: 'esriGeometryEnvelope', inSR: '4326', spatialRel: 'esriSpatialRelIntersects' }
     : {}
   const info = await getJson(fetchFn, `${base}?f=json`)
-  const idField = info.objectIdField || 'OBJECTID'
+  // Joined layers can omit objectIdField; then use the field typed OID (its name may carry a table prefix).
+  const idField = info.objectIdField || info.fields?.find((f) => f.type === 'esriFieldTypeOID')?.name || 'OBJECTID'
   const pageSize = Math.max(1, Math.min(Number(info.maxRecordCount) || 1000, 2000))
   const edited = info.editingInfo?.dataLastEditDate ?? info.editingInfo?.lastEditDate
   const sourceModified = isoFromEpoch(edited)

@@ -1,0 +1,17 @@
+{
+  "sourceId": "nc-highway-markers",
+  "url": "https://gis2.ncdcr.gov/dncrgis/rest/services/NCHHM_Public/NC_Highway_Historical_Markers/MapServer/0",
+  "licence": "Used with permission of the NC Highway Historical Marker Program (NC DNCR), confirmed by the lantrip team on 18 December 2026",
+  "licenceStatus": "open",
+  "attribution": "NC Department of Natural and Cultural Resources, Highway Historical Marker Program",
+  "retrievedAt": "2026-12-17T18:51:57.072Z",
+  "sourceModified": null,
+  "recordCount": 84,
+  "expectedCount": 84,
+  "fields": [
+    "HPOPUB.DBO.NCHHM_Markers.MarkerId",
+    "HPOPUB.DBO.NCHHM_Markers.MarkerTitle",
+    "HPOPUB.DBO.NCHHM_Markers.Location",
+    "HPOPUB.DBO.NCHHM_Markers.YearCast"
+  ]
+}
