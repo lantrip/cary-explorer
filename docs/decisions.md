@@ -529,6 +529,25 @@ Rows are rejected and reported by row, column and reason. The cell text is never
 
 **Applies to:** `src/features/events/`, `src/features/map/pinStyles.ts`, `src/features/map/MapKey.tsx`, `src/features/map/MapView.tsx`.
 
+## 51. OpenStreetMap places (proposed)
+
+**Status:** Proposed. Waiting for the lantrip team to confirm; merging this change does not confirm it. The team confirms by saying so on SAMEERSMR/cary-explorer#142 or on the pull request. This is a working decision, not legal advice.
+
+**Context:** Food and drink and shops (#143) need places from OpenStreetMap (OSM). OSM data is under the Open Database Licence (ODbL), which asks for credit and for sharing any adapted OSM database under the same licence. The risk is mixing: if OSM places and our own places of the same type are combined, our own data of that type may also have to be shared under the ODbL. The reasoning is in [osm-licence-review.md](osm-licence-review.md).
+
+**Decision:** Yes, with conditions:
+1. OSM places live in their own files (`osm-places.json`, `osm-cameras.json`), each with a licence header or readme, and are offered under the ODbL. The rest of the release stays CC0 or CC BY, and the release notes and credits page say so.
+2. OSM fields are never copied into Cary, Wake or team-sheet records, or the reverse, and records do not refer to each other by id. Where one of our own records exists for a place, we keep it and hide the OSM one; we do not enrich or correct our data from OSM.
+3. A feature type is not split between OSM and our own sources in the same area. For restaurants, use OSM only, or leave OSM out where we have our own.
+4. "© OpenStreetMap contributors", linked to openstreetmap.org/copyright, is visible on the map without a click wherever OSM places show, and again on the credits page.
+5. We keep only the fields we need,, and no personal names.
+6. Bulk data comes from a downloaded extract, with its date recorded and the processing script kept open. The public Overpass and Nominatim services are for a few manual queries only: no hammering, results cached, and a refresh no more often than weekly.
+7. A lawyer is asked about #141 and #143 before shipping if types are mixed.
+
+**Consequence:** Nothing from OSM ships until the team confirms this. Once confirmed it unblocks #143. It would change if the team prefers no OSM at all (then #143 and #141 use other sources), if a lawyer advises differently, or if the OSM guidance changes.
+
+**Applies to:** #142, #143, #141, [osm-licence-review.md](osm-licence-review.md).
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.
