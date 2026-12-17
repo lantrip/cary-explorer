@@ -42,3 +42,22 @@ export function sheetHeightPx(
       return windowHeight * FULL_SHEET_RATIO
   }
 }
+
+// Below this window height (the `desk` variant needs 500px) a phone on its side has too little room above the sheet
+// for the Filters card, so the open card is allowed to overlay the sheet instead.
+export const SHORT_VIEWPORT_MAX_HEIGHT = 499
+const FILTERS_CARD_GAP_PX = 8
+
+export function filtersCardOverlaysSheet(windowHeight: number): boolean {
+  return windowHeight <= SHORT_VIEWPORT_MAX_HEIGHT
+}
+
+// Space kept clear under the Filters card: 8px, plus the peeking sheet unless the card overlays it.
+export function filtersCardBottomReservePx(windowHeight: number, windowWidth: number): number {
+  return FILTERS_CARD_GAP_PX + (filtersCardOverlaysSheet(windowHeight) ? 0 : peekSheetPx(windowWidth))
+}
+
+// Max height of the Filters card: from 8px under the town/Filters line down to the reserve and the bottom safe-area inset.
+export function filtersCardMaxPx(windowHeight: number, windowWidth: number, safeInsetBottom = 0): number {
+  return windowHeight - (PHONE_BAR_BOTTOM_PX + FILTERS_CARD_GAP_PX) - filtersCardBottomReservePx(windowHeight, windowWidth) - safeInsetBottom
+}
