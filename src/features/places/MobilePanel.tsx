@@ -1,5 +1,5 @@
 // Mobile (below md) layout: search, town picker and a Filters button floating over the map, plus a three-state bottom sheet.
-import { useRef, type PointerEvent as ReactPointerEvent } from 'react'
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { CreditsButton } from '../about/CreditsButton'
 import { HomeButton } from '../home/HomeButton'
 import { useAppStore, type SheetState } from '../../store/useAppStore'
@@ -31,6 +31,7 @@ const HANDLE_LABEL: Record<SheetState, string> = {
 
 export function MobilePanel() {
   const sheetState = useAppStore((s) => s.sheetState)
+  const [filtersOverlay, setFiltersOverlay] = useState(false)
   const setSheetState = useAppStore((s) => s.setSheetState)
   const selected = useSelectedPlace()
   const note = useTownNote()
@@ -111,13 +112,13 @@ export function MobilePanel() {
 
       {/* The sheet covers this bar when full, so hide it from sight and the tab order. */}
       <div
-        className={`absolute inset-x-0 top-0 z-20 flex flex-col gap-2.5 px-4 pt-4 ${sheetState === 'full' ? 'invisible' : ''}`}
+        className={`absolute inset-x-0 top-0 ${filtersOverlay ? 'z-40' : 'z-20'} flex flex-col gap-2.5 px-4 pt-4 ${sheetState === 'full' ? 'invisible' : ''}`}
       >
         <div className="rounded-control shadow-[0_2px_8px_rgba(31,42,36,0.12)]">
           <SearchBox />
         </div>
         {/* Town picker and Filters button on one line; the Filters card opens just below it. Keep the height in step with PHONE_BAR_BOTTOM_PX. */}
-        <PhoneFilters />
+        <PhoneFilters onOverlayChange={setFiltersOverlay} />
       </div>
 
       <section
