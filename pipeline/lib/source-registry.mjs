@@ -19,6 +19,7 @@ export const COVERAGE = {
   'wake-solid-waste': 'Wake County',
   'wake-greenways': 'Wake County',
   'nc-highway-markers': 'Wake County',
+  'cary-landmarks': 'Town of Cary',
   'team-curated-places': 'Cary area (chosen by the Cary Explorer team)',
   'team-featured': 'Cary area (chosen by the Cary Explorer team)',
   'team-stories': 'Cary area (chosen by the Cary Explorer team)',

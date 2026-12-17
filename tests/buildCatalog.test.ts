@@ -175,7 +175,7 @@ describe('generated catalog', () => {
       expect(ids.has(f.properties.placeId)).toBe(true)
       seen.set(f.properties.placeId, (seen.get(f.properties.placeId) ?? 0) + 1)
     }
-    for (const p of places.filter((x) => x.sourceIds.some((s) => s.startsWith('cary-')))) {
+    for (const p of places.filter((x) => x.sourceIds.some((s) => s.startsWith('cary-') && s !== 'cary-landmarks'))) {
       expect(seen.get(p.id), p.id).toBeGreaterThanOrEqual(1)
       expect(seen.get(p.id), p.id).toBeLessThanOrEqual(layers.trail.some((f: any) => f.properties.placeId === p.id) ? 4 : 2)
     }

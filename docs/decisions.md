@@ -539,6 +539,16 @@ Rows are rejected and reported by row, column and reason. The cell text is never
 
 **Applies to:** `pipeline/sources.config.json`, `pipeline/lib/markers.mjs`, `pipeline/scripts/build-catalog.mjs`, `docs/sources.md`.
 
+## 53. Town of Cary historic landmarks as history places
+
+**Context:** The Town of Cary publishes a public layer of its 13 designated historic landmarks. The item states no licence, but the lantrip team has the Town's permission to use it (confirmed on 18 December 2026; the team holds the record).
+
+**Decision:** The source `cary-landmarks` is on (`licenceStatus: "open"`, with the permission recorded in its `licence` text); the licence gate is unchanged. Landmarks inside the study area become `history` places (id `cary-landmark-<name slug>`), with our own one-line description (designation year, build date), the street address and a link to the Town's page for the landmark, or its historic preservation page when there is none. Photos, notes and SSN fields are never requested and no photos are copied. A landmark that already exists as a place from another source (within 50 m, and one name's significant words contain the other's) is not added twice. Wake County landmarks have no data layer yet: ask Wake GIS and Capital Area Preservation. The Wake County Historical Society is linked from the welcome page, not imported.
+
+**Consequence:** The snapshot is committed under `pipeline/sources/cary-landmarks/` and refreshed monthly. Four landmarks (Cary Arts Center, Hillcrest Cemetery, Page-Walker Hotel, White Plains Cemetery) already exist as park or arts places and are skipped; their ids stay reserved in `pipeline/ids.json`. Dropping the permission means setting the source back to `unclear` and `enabled: false`.
+
+**Applies to:** `pipeline/sources.config.json`, `pipeline/lib/landmarks.mjs`, `pipeline/scripts/build-catalog.mjs`, `src/features/home/HomePage.tsx`, `docs/sources.md`.
+
 ## Spike outcomes
 
 Each spike issue adds its outcome here when it closes.

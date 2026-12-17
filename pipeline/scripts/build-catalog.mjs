@@ -30,6 +30,7 @@ import { CARY_BASIN_REFERENCES, caryLineWatershedIds, cityBasinLine, cityBasins,
 import { groupLibraries } from '../lib/libraries.mjs'
 import { groupDropoffs } from '../lib/dropoffs.mjs'
 import { groupMarkers, MARKERS_URL } from '../lib/markers.mjs'
+import { duplicatesExisting, groupLandmarks, LANDMARKS_URL } from '../lib/landmarks.mjs'
 import { SOURCE_ID as TEAM_SOURCE, validateTeamRows } from '../lib/team-content.mjs'
 import { easternDate, validateFeaturedRows } from '../lib/featured.mjs'
 import { validateStoryRows } from '../lib/stories.mjs'
@@ -581,6 +582,9 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED, teamD
   // NC highway historical markers: optional (the source is off until the programme confirms permission); no snapshot means no markers.
   const markersData = readOptional(join(SRC, 'nc-markers', 'data.geojson'), { features: [] })
   const markersMeta = readOptional(join(SRC, 'nc-markers', 'meta.json'), null)
+  // Town of Cary historic landmarks: optional; no snapshot means no landmarks.
+  const landmarksData = readOptional(join(SRC, 'cary-landmarks', 'data.geojson'), { features: [] })
+  const landmarksMeta = readOptional(join(SRC, 'cary-landmarks', 'meta.json'), null)
   const entrancesData = readJson(join(SRC, 'wake', 'park-entrances', 'data.geojson'))
   const hoodsData = readJson(join(cary('residential-boundaries'), 'data.geojson'))
   const hoodsMeta = readJson(join(cary('residential-boundaries'), 'meta.json'))
@@ -904,6 +908,34 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED, teamD
   }
   if (markersMeta) console.log(`highway markers: ${markers.length} published, ${markerGroup.skipped} skipped, ${markerGroup.markers.length - markers.length} outside coverage`)
 
+  // Town of Cary historic landmarks: each landmark inside the core or nearby area becomes a `history` place. Photos, notes and
+  // SSN fields are never read. Skipped entirely when there is no snapshot.
+  const landmarkGroup = landmarksMeta ? groupLandmarks(landmarksData.features) : { landmarks: [], skipped: 0 }
+  const inScope = landmarkGroup.landmarks.filter((m) => classify(m.pt, scope) !== 'outside')
+  // A landmark that already exists as a place from another source (same spot, shared name word) is not added twice.
+  const landmarks = inScope.filter((m) => !duplicatesExisting(m, places))
+  allIds = assignIds(allIds, landmarks.map((m) => ({ key: `cary-landmarks:${m.id}`, prefix: 'cary-landmark', name: m.name })))
+  for (const m of landmarks) {
+    const pt = roundPos(m.pt, COORD_DECIMALS)
+    const county = countyOf(pt, counties) ?? 'Wake'
+    places.push({
+      id: allIds[`cary-landmarks:${m.id}`],
+      name: m.name,
+      aliases: [],
+      category: 'history',
+      municipality: municipalityOf(pt, towns, county),
+      county,
+      coverage: classify(m.pt, scope),
+      centroid: pt,
+      description: m.description,
+      ...(m.address && { address: m.address }),
+      url: m.url,
+      sourceIds: ['cary-landmarks'],
+    })
+    addRecord(allIds[`cary-landmarks:${m.id}`], 'cary-landmarks', m.id)
+  }
+  if (landmarksMeta) console.log(`cary landmarks: ${landmarks.length} published, ${landmarkGroup.skipped} skipped, ${landmarkGroup.landmarks.length - inScope.length} outside coverage, ${inScope.length - landmarks.length} already exist as places from other sources`)
+
   // Team curated places (#132): rows from the team's Google Sheet snapshot. No snapshot means no team places and no change.
   // Bad rows never fail the build: they are skipped and returned as `teamContent.problems` for the refresh report.
   const teamMeta = readOptional(join(teamDir, 'meta.json'), null)
@@ -1209,6 +1241,17 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED, teamD
     })
   }
 
+  if (landmarks.length) {
+    sources.push({
+      id: 'cary-landmarks',
+      title: title('cary-landmarks'),
+      name: 'Town of Cary',
+      url: LANDMARKS_URL,
+      license: landmarksMeta.licence,
+      retrievedAt: landmarksMeta.retrievedAt,
+    })
+  }
+
   if (teamContent?.published) {
     sources.push({
       id: TEAM_SOURCE,
@@ -1309,7 +1352,7 @@ export function build({ write = true, outDir = OUT, curatedPath = CURATED, teamD
   // Registry fields for the release manifest (decision 19): credit string, publisher modified date, coverage.
   const metaBySource = {
     'cary-parks': parksMeta, 'cary-greenways': greenMeta, 'cary-town-limits': limitsMeta, 'cary-park-features': featuresMeta, 'wake-parks': wakeMeta,
-    'wake-park-entrances': entrancesMeta, 'wake-fire-stations': fireMeta, 'wake-libraries': libMeta, 'wake-solid-waste': wasteMeta, 'nc-highway-markers': markersMeta, 'wake-greenways': wakeGreenMeta,
+    'wake-park-entrances': entrancesMeta, 'wake-fire-stations': fireMeta, 'wake-libraries': libMeta, 'wake-solid-waste': wasteMeta, 'nc-highway-markers': markersMeta, 'cary-landmarks': landmarksMeta, 'wake-greenways': wakeGreenMeta,
     'usgs-wbd-huc12': wbdMeta, 'usgs-3dhp-streams': streamsMeta, 'cary-residential-boundaries': hoodsMeta, [TEAM_SOURCE]: teamMeta,
   }
   for (const s of sources) Object.assign(s, sourceRegistryFields(s.id, metaBySource[s.id]), { licenceStatus: registryLicenceStatus(registry, s.id) })
