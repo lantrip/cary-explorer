@@ -415,6 +415,27 @@
     "enabled": false
   },
   {
+    "id": "nc-highway-markers",
+    "publisher": "NC Dept of Natural and Cultural Resources, Highway Historical Marker Program",
+    "title": "NC Highway Historical Markers (Wake County)",
+    "type": "arcgis",
+    "url": "https://gis2.ncdcr.gov/dncrgis/rest/services/NCHHM_Public/NC_Highway_Historical_Markers/MapServer/0",
+    "where": "HPOPUB.DBO.NCHHM_Markers.CountyId = 92",
+    "licence": "Used with permission of the NC Highway Historical Marker Program (NC DNCR), confirmed by the lantrip team on 18 December 2026",
+    "licenceStatus": "open",
+    "attribution": "NC Department of Natural and Cultural Resources, Highway Historical Marker Program",
+    "cadence": "monthly",
+    "fields": [
+      "HPOPUB.DBO.NCHHM_Markers.MarkerId",
+      "HPOPUB.DBO.NCHHM_Markers.MarkerTitle",
+      "HPOPUB.DBO.NCHHM_Markers.Location",
+      "HPOPUB.DBO.NCHHM_Markers.YearCast"
+    ],
+    "dir": "nc-markers",
+    "enabled": true,
+    "note": "Used with the program's permission (held by the lantrip team). Plaque text, sketch, requestor and notes fields are deliberately not requested."
+  },
+  {
     "id": "usgs-nhd-flowlines",
     "publisher": "US Geological Survey",
     "title": "USGS NHD flowlines",

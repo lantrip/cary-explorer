@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"HPOPUB.DBO.NCHHM_Markers.MarkerId":"Z-999","HPOPUB.DBO.NCHHM_Markers.MarkerTitle":"DEMO MARKER FOR TESTS (1900)","HPOPUB.DBO.NCHHM_Markers.Location":"Fake Street at Imaginary Road in Nowhere","HPOPUB.DBO.NCHHM_Markers.YearCast":"1987-P","HPOPUB.DBO.NCHHM_Markers.MarkerText":"FAKE PLAQUE TEXT SHOULD NEVER APPEAR","HPOPUB.DBO.NCHHM_Markers.MarkerTextWithBreaks":"FAKE<br>PLAQUE","HPOPUB.DBO.NCHHM_Markers.Sketch":"FAKE SKETCH"},"geometry":{"type":"Point","coordinates":[-78.78,35.79]}},
+{"type":"Feature","properties":{"HPOPUB.DBO.NCHHM_Markers.MarkerId":"z-999","HPOPUB.DBO.NCHHM_Markers.MarkerTitle":"DUPLICATE DEMO","HPOPUB.DBO.NCHHM_Markers.Location":"Anywhere","HPOPUB.DBO.NCHHM_Markers.YearCast":"1990-PN"},"geometry":{"type":"Point","coordinates":[-78.7,35.7]}},
+{"type":"Feature","properties":{"HPOPUB.DBO.NCHHM_Markers.MarkerId":"Z-998","HPOPUB.DBO.NCHHM_Markers.MarkerTitle":"NO POINT DEMO","HPOPUB.DBO.NCHHM_Markers.Location":"Anywhere","HPOPUB.DBO.NCHHM_Markers.YearCast":""},"geometry":null}
+]}

@@ -73,6 +73,17 @@
    "licenceStatus": "open"
   },
   {
+   "id": "nc-highway-markers",
+   "title": "NC Highway Historical Markers (Wake County)",
+   "name": "NC Department of Natural and Cultural Resources",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "license": "Used with permission of the NC Highway Historical Marker Program (NC DNCR), confirmed by the lantrip team on 18 December 2026",
+   "retrievedAt": "2026-12-17T18:51:57.072Z",
+   "attribution": "NC Department of Natural and Cultural Resources, Highway Historical Marker Program",
+   "coverage": "Wake County",
+   "licenceStatus": "open"
+  },
+  {
    "id": "wake-greenways",
    "title": "Greenways in Wake County, NC",
    "name": "Wake County",
@@ -7233,6 +7244,1518 @@
    "description": "Stream, about 1.7 miles in this area (USGS hydrography). In the Lake Wheeler-Swift Creek watershed, part of the Neuse River Basin.",
    "sourceIds": [
     "usgs-3dhp-streams"
+   ]
+  },
+  {
+   "id": "nc-marker-h-100",
+   "name": "First Presbyterian Church",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.640233,
+    35.779247
+   ],
+   "description": "North Carolina highway historical marker H-100, cast in 1990. Salisbury Street at Morgan Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-101",
+   "name": "Clarence Poe 1881-1964",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.592363,
+    35.783037
+   ],
+   "description": "North Carolina highway historical marker H-101, cast in 1990. New Bern Avenue at Peartree Lane in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-103",
+   "name": "Charles N. Hunter 1852-1931",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.624413,
+    35.779907
+   ],
+   "description": "North Carolina highway historical marker H-103, cast in 1991. New Bern Avenue in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-104",
+   "name": "William Polk 1758-1834",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.636103,
+    35.784747
+   ],
+   "description": "North Carolina highway historical marker H-104, cast in 1992. Blount Street at North Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-105",
+   "name": "C. C. Crittenden 1902-1969",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Wake Forest",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.509173,
+    35.983537
+   ],
+   "description": "North Carolina highway historical marker H-105, cast in 1995. US 1A (Main Street) in Wake Forest.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-106",
+   "name": "North Carolina Bar Association",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.639813,
+    35.781277
+   ],
+   "description": "North Carolina highway historical marker H-106, cast in 1998. Edenton Street at Salisbury Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-107",
+   "name": "Student Nonviolent Coordinating Committee",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.638603,
+    35.769777
+   ],
+   "description": "North Carolina highway historical marker H-107, cast in 1998. Wilmington Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-109",
+   "name": "Freedmen's Convention",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.645453,
+    35.780737
+   ],
+   "description": "North Carolina highway historical marker H-109, cast in 2003. Hillsborough Street at Harrington Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-11",
+   "name": "Andrew Johnson 1808-1875",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.632403,
+    35.792807
+   ],
+   "description": "North Carolina highway historical marker H-11, cast in 1938. Wake Forest Road in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-110",
+   "name": "Fannie E. S. Heck 1862-1915",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.636303,
+    35.784307
+   ],
+   "description": "North Carolina highway historical marker H-110, cast in 2004. Blount Street at North Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-111",
+   "name": "Leonard Medical School",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.638786,
+    35.770272
+   ],
+   "description": "North Carolina highway historical marker H-111, cast in 2004. Wilmington Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-112",
+   "name": "Artificial Limbs",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.64169,
+    35.783784
+   ],
+   "description": "North Carolina highway historical marker H-112, cast in 2004. McDowell Street at Lane Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-115",
+   "name": "Methodist Orphanage",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.646942,
+    35.792935
+   ],
+   "description": "North Carolina highway historical marker H-115, cast in 2008. Glenwood Avenue at Washington Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-116",
+   "name": "Eugenics Board",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.641711,
+    35.782485
+   ],
+   "description": "North Carolina highway historical marker H-116, cast in 2008. US 401 (McDowell Street) in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-117",
+   "name": "Executive Mansion",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.636234,
+    35.783414
+   ],
+   "description": "North Carolina highway historical marker H-117, cast in 2009. North Blount Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-119",
+   "name": "Anna J. Cooper 1858-1964",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.632372,
+    35.780881
+   ],
+   "description": "North Carolina highway historical marker H-119, cast in 2010. Edenton Street at East Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-120",
+   "name": "Fairgrounds Speedway",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Unincorporated Wake County",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.707849,
+    35.798082
+   ],
+   "description": "North Carolina highway historical marker H-120, cast in 2010. Blue Ridge Road at Trinity Road in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-121",
+   "name": "St. Agnes",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.621943,
+    35.780627
+   ],
+   "description": "North Carolina highway historical marker H-121, cast in 2012. Edenton Street at Tarboro Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-124",
+   "name": "N.C. Colored State Fair",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.670237,
+    35.788146
+   ],
+   "description": "North Carolina highway historical marker H-124, cast in 2017. 2600 block of Hillsborough Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-125",
+   "name": "Lunsford Lane 1803-1879",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.637695,
+    35.781246
+   ],
+   "description": "North Carolina highway historical marker H-125, cast in 2018. 150 East Edenton Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-13",
+   "name": "John Chavis Ca. 1762-1838",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.632703,
+    35.770637
+   ],
+   "description": "North Carolina highway historical marker H-13, cast in 1938. East Street at Worth Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-2",
+   "name": "Joel Lane House",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.650733,
+    35.781017
+   ],
+   "description": "North Carolina highway historical marker H-2, cast in 1935. Hillsborough Street at St. Mary's Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-20",
+   "name": "Walter Hines Page 1855-1918",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Cary",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.779754,
+    35.787356
+   ],
+   "description": "North Carolina highway historical marker H-20, cast in 1939. East Chatham Street in Cary.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-22",
+   "name": "Experimental Railroad",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.638163,
+    35.780787
+   ],
+   "description": "North Carolina highway historical marker H-22, cast in 1939. Wilmington Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-23",
+   "name": "Raleigh and Gaston Railroad",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.637763,
+    35.784527
+   ],
+   "description": "North Carolina highway historical marker H-23, cast in 1939. Wilmington Street at North Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-25",
+   "name": "North Carolina State University at Raleigh",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.663883,
+    35.786527
+   ],
+   "description": "North Carolina highway historical marker H-25, cast in 1939. Hillsborough Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-26",
+   "name": "Camp Bryan Grimes",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.658763,
+    35.784687
+   ],
+   "description": "North Carolina highway historical marker H-26, cast in 1939. Hillsborough Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-27",
+   "name": "Leonidas L. Polk 1837-1892",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.636163,
+    35.787067
+   ],
+   "description": "North Carolina highway historical marker H-27, cast in 1939. North Person Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-29",
+   "name": "Fall of Raleigh",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.638493,
+    35.758967
+   ],
+   "description": "North Carolina highway historical marker H-29, cast in 1940. Blount Street at City Farm Road in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-3",
+   "name": "Isaac Hunter's Tavern",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.618903,
+    35.829907
+   ],
+   "description": "North Carolina highway historical marker H-3, cast in 1935. Wake Forest Road in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-30",
+   "name": "Old Breastworks",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.631543,
+    35.793907
+   ],
+   "description": "North Carolina highway historical marker H-30, cast in 1940. Wake Forest Road at Poplar Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-31",
+   "name": "General Grant",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.638833,
+    35.771907
+   ],
+   "description": "North Carolina highway historical marker H-31, cast in 1940. South Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-32",
+   "name": "Shaw University",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.637763,
+    35.771877
+   ],
+   "description": "North Carolina highway historical marker H-32, cast in 1940. South Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-33",
+   "name": "Pettigrew Hospital",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.622613,
+    35.779787
+   ],
+   "description": "North Carolina highway historical marker H-33, cast in 1940. New Bern Avenue in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-34",
+   "name": "N.C. State Fair, 1873-1925 / State Exposition of 1884 / Camp Polk, 1918",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.668913,
+    35.787877
+   ],
+   "description": "North Carolina highway historical marker H-34, cast in 1940. Hillsborough Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-35",
+   "name": "N.C. State Museum of Natural Sciences",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.639763,
+    35.782527
+   ],
+   "description": "North Carolina highway historical marker H-35, cast in 1941. Jones Street at Salisbury Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-36",
+   "name": "Saint Mary's",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.653213,
+    35.781717
+   ],
+   "description": "North Carolina highway historical marker H-36, cast in 1941. Hillsborough Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-37",
+   "name": "Haywood Hall",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.635833,
+    35.780397
+   ],
+   "description": "North Carolina highway historical marker H-37, cast in 1942. New Bern Avenue in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-38",
+   "name": "Meredith College",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.688603,
+    35.794427
+   ],
+   "description": "North Carolina highway historical marker H-38, cast in 1942. Hillsborough Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-39",
+   "name": "Josephus Daniels 1862-1948",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.646333,
+    35.799717
+   ],
+   "description": "North Carolina highway historical marker H-39, cast in 1948. Glenwood Avenue in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-4",
+   "name": "State Capitol",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.639413,
+    35.779697
+   ],
+   "description": "North Carolina highway historical marker H-4, cast in 1936. Morgan Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-45",
+   "name": "First N.C. State Fair",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.622983,
+    35.779807
+   ],
+   "description": "North Carolina highway historical marker H-45, cast in 1948. New Bern Avenue in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-46",
+   "name": "The Governor Morehead School",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.663861,
+    35.778731
+   ],
+   "description": "North Carolina highway historical marker H-46, cast in 1949. Western Boulevard at Ashe Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-47",
+   "name": "The Governor Morehead School",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.655813,
+    35.783267
+   ],
+   "description": "North Carolina highway historical marker H-47, cast in 1949. Hillsborough Street at Ashe Avenue in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-48",
+   "name": "North Carolina Museum of History",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.637703,
+    35.782197
+   ],
+   "description": "North Carolina highway historical marker H-48, cast in 1949. Jones Street at Wilmington Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-5",
+   "name": "State Bank Building",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.636878,
+    35.780454
+   ],
+   "description": "North Carolina highway historical marker H-5, cast in 1936. Blount Street at New Bern Avenue Place in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-52",
+   "name": "L. O'B. Branch",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.643593,
+    35.780527
+   ],
+   "description": "North Carolina highway historical marker H-52, cast in 1949. Hillsborough Street at Dawson Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-53",
+   "name": "J. Melville Broughton 1888-1949",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.646173,
+    35.801007
+   ],
+   "description": "North Carolina highway historical marker H-53, cast in 1950. Glenwood Avenue in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-54",
+   "name": "'Elmwood'",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.648964,
+    35.78092
+   ],
+   "description": "North Carolina highway historical marker H-54, cast in 1950. Hillsborough Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-55",
+   "name": "John L. Taylor 1769-1829",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.634523,
+    35.784767
+   ],
+   "description": "North Carolina highway historical marker H-55, cast in 1950. North Person Street at Oakwood Avenue in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-56",
+   "name": "The Governor Morehead School",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.627973,
+    35.733637
+   ],
+   "description": "North Carolina highway historical marker H-56, cast in 1950. Old Garner Road in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-58",
+   "name": "Mangum Terrace",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Unincorporated Wake County",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.548083,
+    35.976477
+   ],
+   "description": "North Carolina highway historical marker H-58, cast in 1950. NC 98 at Wake Union Church Rd., w. of Wake Forest.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-59",
+   "name": "Josiah W. Bailey",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.636173,
+    35.786707
+   ],
+   "description": "North Carolina highway historical marker H-59, cast in 1951. North Blount Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-6",
+   "name": "Andrew Johnson 1808-1875",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.638313,
+    35.779517
+   ],
+   "description": "North Carolina highway historical marker H-6, cast in 1936. Morgan Street at Wilmington Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-64",
+   "name": "Willis Smith",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.651103,
+    35.812467
+   ],
+   "description": "North Carolina highway historical marker H-64, cast in 1955. Glenwood Avenue at St. Mary's Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-65",
+   "name": "North Carolina Dental Society",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.639453,
+    35.781277
+   ],
+   "description": "North Carolina highway historical marker H-65, cast in 1956. Edenton Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-66",
+   "name": "Central Prison",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.656063,
+    35.774647
+   ],
+   "description": "North Carolina highway historical marker H-66, cast in 1959. Western Boulevard in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-67",
+   "name": "Oakwood Cemetery",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.634503,
+    35.784667
+   ],
+   "description": "North Carolina highway historical marker H-67, cast in 1959. North Person Street at Oakwood Avenue in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-68",
+   "name": "Wake Forest University",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Wake Forest",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.510063,
+    35.979777
+   ],
+   "description": "North Carolina highway historical marker H-68, cast in 1959. US 1A (South Main Street) in Wake Forest.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-69",
+   "name": "William Boylan",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.649743,
+    35.780777
+   ],
+   "description": "North Carolina highway historical marker H-69, cast in 1959. Hillsborough Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-7",
+   "name": "Dorothea Dix Hospital",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.653443,
+    35.771637
+   ],
+   "description": "North Carolina highway historical marker H-7, cast in 1936. South Boylan Avenue in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-70",
+   "name": "Medical Society of North Carolina",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.638583,
+    35.781127
+   ],
+   "description": "North Carolina highway historical marker H-70, cast in 1959. Edenton Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-71",
+   "name": "John S. Ravenscroft",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.637673,
+    35.781127
+   ],
+   "description": "North Carolina highway historical marker H-71, cast in 1959. Edenton Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-75",
+   "name": "Wake Forest College Birthplace",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Wake Forest",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.508163,
+    35.984717
+   ],
+   "description": "North Carolina highway historical marker H-75, cast in 1963. US 1A (North Main Street) in Wake Forest.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-76",
+   "name": "North Carolina Museum of Art",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.705573,
+    35.810887
+   ],
+   "description": "North Carolina highway historical marker H-76, cast in 1965. Blue Ridge Road in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-77",
+   "name": "Berry O'Kelly School",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.693793,
+    35.792507
+   ],
+   "description": "North Carolina highway historical marker H-77, cast in 1968. Method Road in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-79",
+   "name": "Thomas R. Jernigan 1847-1920",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.641943,
+    35.774257
+   ],
+   "description": "North Carolina highway historical marker H-79, cast in 1968. US 70/401 (McDowell Street) at Cabarrus Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-8",
+   "name": "Governor's Palace",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.638723,
+    35.771897
+   ],
+   "description": "North Carolina highway historical marker H-8, cast in 1936. South Street at Wilmington Street, Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-80",
+   "name": "Alexander B. Andrews 1841-1915",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.636303,
+    35.784857
+   ],
+   "description": "North Carolina highway historical marker H-80, cast in 1971. North Blount Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-81",
+   "name": "W. N. H. Smith",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.637743,
+    35.786267
+   ],
+   "description": "North Carolina highway historical marker H-81, cast in 1972. Wilmington Street at Polk Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-82",
+   "name": "N.C. Office of Archives and History",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.637033,
+    35.782257
+   ],
+   "description": "North Carolina highway historical marker H-82, cast in 1973. East Jones Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-85",
+   "name": "North Carolina State Library",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.637353,
+    35.782267
+   ],
+   "description": "North Carolina highway historical marker H-85, cast in 1975. East Jones Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-86",
+   "name": "James H. Harris 1832-1891",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.635033,
+    35.775097
+   ],
+   "description": "North Carolina highway historical marker H-86, cast in 1975. Person Street at Davie Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-87",
+   "name": "James H. Young 1860-1921",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.635343,
+    35.772677
+   ],
+   "description": "North Carolina highway historical marker H-87, cast in 1975. Person Street at Lenoir Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-89",
+   "name": "N.C. Pharmaceutical Association",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.638223,
+    35.779967
+   ],
+   "description": "North Carolina highway historical marker H-89, cast in 1979. Wilmington Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-9",
+   "name": "Peace College",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.638243,
+    35.788127
+   ],
+   "description": "North Carolina highway historical marker H-9, cast in 1936. Peace Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-90",
+   "name": "Edward A. Johnson 1860-1944",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.646253,
+    35.773367
+   ],
+   "description": "North Carolina highway historical marker H-90, cast in 1982. West Street at Lenoir Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-91",
+   "name": "R. Stanhope Pullen 1822-1895",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.6001,
+    35.908455
+   ],
+   "description": "North Carolina highway historical marker H-91, cast in 1985. Durant Road in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-92",
+   "name": "William W. Holden 1818-1892",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.641723,
+    35.777967
+   ],
+   "description": "North Carolina highway historical marker H-92, cast in 1986. US 70/401 (McDowell Street) at Hargett Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-93",
+   "name": "North Carolina State Fair",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Unincorporated Wake County",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.706633,
+    35.794507
+   ],
+   "description": "North Carolina highway historical marker H-93, cast in 1987. Hillsborough Street at Blue Ridge Road in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-94",
+   "name": "Lamar Stringfield 1897-1959",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.634625,
+    35.783048
+   ],
+   "description": "North Carolina highway historical marker H-94, cast in 1988. North Person Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-95",
+   "name": "Jane McKimmon 1867-1957",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.636003,
+    35.786267
+   ],
+   "description": "North Carolina highway historical marker H-95, cast in 1988. North Blount Street at Polk Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-96",
+   "name": "St. Augustine's College",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.622403,
+    35.780647
+   ],
+   "description": "North Carolina highway historical marker H-96, cast in 1988. Edenton Street at Tarboro Road in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
+   ]
+  },
+  {
+   "id": "nc-marker-h-99",
+   "name": "Gales Family",
+   "aliases": [],
+   "category": "history",
+   "municipality": "Raleigh",
+   "county": "Wake",
+   "coverage": "core",
+   "centroid": [
+    -78.642063,
+    35.775777
+   ],
+   "description": "North Carolina highway historical marker H-99, cast in 1990. McDowell Street at Davie Street in Raleigh.",
+   "url": "https://www.dncr.nc.gov/historicalmarkers",
+   "sourceIds": [
+    "nc-highway-markers"
    ]
   },
   {
