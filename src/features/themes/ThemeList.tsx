@@ -5,7 +5,7 @@ import { FOCUS_RING } from '../../lib/styles'
 import { useAppStore } from '../../store/useAppStore'
 import { useCategoryCounts, useLayerSelection } from '../places/useFilteredPlaces'
 import { LAYER_LABEL, canOpenTheme, isGeometryLayer, shownLayers } from './layerSelection'
-import { formatCount, switchName, themeCountText, themePlaces, themeSwitchName } from './filterText'
+import { allThemesAction, allThemesState, formatCount, switchName, themeCountText, themePlaces, themeSwitchName } from './filterText'
 import { THEMES } from './themes'
 import { useFilterChanged } from './useFilterChanged'
 import type { ThemeId } from '../../types/place'
@@ -35,6 +35,7 @@ export function ThemeList() {
   const activeThemes = useAppStore((s) => s.activeThemes)
   const toggleTheme = useAppStore((s) => s.toggleTheme)
   const switchThemeLayer = useAppStore((s) => s.switchThemeLayer)
+  const setAllThemes = useAppStore((s) => s.setAllThemes)
   const resetFilters = useAppStore((s) => s.resetFilters)
   const changed = useFilterChanged()
   const selection = useLayerSelection()
@@ -43,6 +44,7 @@ export function ThemeList() {
   const [opened, setOpened] = useState<ThemeId | null>(null)
   const firstSwitch = useRef<HTMLButtonElement>(null)
   const showCounts = withData !== null
+  const allAction = allThemesAction(allThemesState(activeThemes, THEMES.map((t) => t.id)))
   // Once data has loaded, a theme with nothing to choose between cannot stay open.
   const open = opened !== null && canOpenTheme(opened, withData) ? opened : null
 
@@ -50,19 +52,29 @@ export function ThemeList() {
     <div className="flex flex-col gap-1">
       <div className="flex h-11 items-center justify-between desk:h-6 desk:pointer-coarse:h-11">
         <span className="text-sm font-medium text-ink-muted desk:text-xs">Show on the map</span>
-        {changed && (
+        <div className="flex items-center">
           <button
             type="button"
-            onClick={() => {
-              // Reset disappears once it has run, so hand focus to a control that stays.
-              firstSwitch.current?.focus({ preventScroll: true })
-              resetFilters()
-            }}
-            className={`-mr-1 h-11 rounded-md px-2 text-sm font-semibold text-link desk:h-6 desk:px-1 desk:text-xs desk:pointer-coarse:h-11 desk:pointer-coarse:px-2 desk:pointer-coarse:text-sm ${FOCUS_RING}`}
+            aria-label={allAction.ariaLabel}
+            onClick={() => setAllThemes(allAction.visible)}
+            className={`h-11 rounded-md px-2 text-sm font-semibold text-link desk:h-6 desk:px-1 desk:text-xs desk:pointer-coarse:h-11 desk:pointer-coarse:px-2 desk:pointer-coarse:text-sm ${FOCUS_RING}`}
           >
-            Reset
+            {allAction.label}
           </button>
-        )}
+          {changed && (
+            <button
+              type="button"
+              onClick={() => {
+                // Reset disappears once it has run, so hand focus to a control that stays.
+                firstSwitch.current?.focus({ preventScroll: true })
+                resetFilters()
+              }}
+              className={`-mr-1 h-11 rounded-md px-2 text-sm font-semibold text-link desk:h-6 desk:px-1 desk:text-xs desk:pointer-coarse:h-11 desk:pointer-coarse:px-2 desk:pointer-coarse:text-sm ${FOCUS_RING}`}
+            >
+              Reset
+            </button>
+          )}
+        </div>
       </div>
       <div className="flex flex-col rounded-xl border border-line px-3 py-1">
         {THEMES.map((theme, index) => {
