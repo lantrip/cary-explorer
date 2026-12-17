@@ -1,0 +1,6 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"OBJECTID":9999,"PropertyNa":"DEMO LANDMARK FOR TESTS<br>(fake)","FullAddres":"1  Fake Street","BuiltDate":"c. 1900","Designated":"2001","url":"https://example.com/not-the-town","Picture":"FAKE PICTURE","Notes":"FAKE NOTES SHOULD NEVER APPEAR","SSN":"FAKE SSN"},"geometry":{"type":"Point","coordinates":[-78.78,35.79]}},
+{"type":"Feature","properties":{"OBJECTID":9999,"PropertyNa":"DUPLICATE DEMO"},"geometry":{"type":"Point","coordinates":[-78.7,35.7]}},
+{"type":"Feature","properties":{"OBJECTID":9998,"PropertyNa":"NO POINT DEMO"},"geometry":null},
+{"type":"Feature","properties":{"OBJECTID":9997,"PropertyNa":"OWN PAGE DEMO","FullAddres":"0  Nowhere Ct.","url":"https://www.carync.gov/fake/own-page#ad-image-0"},"geometry":{"type":"Point","coordinates":[-78.79,35.78]}}
+]}

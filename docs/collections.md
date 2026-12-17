@@ -10,7 +10,7 @@ Shipped collections are built by `pipeline/lib/collections.mjs` from data alread
 ## Pending (not shipped, no data yet)
 
 - Public art and a park: no art places in the catalog.
-- History near a greenway: no history places.
+- History near a greenway: history places exist (NC highway markers, decision 52; Town of Cary landmarks, decision 53) but none are matched to greenways yet.
 - Meet your creek: no creek or water data.
 - Places to watch for birds this month: no public birding data. Never build a collection around sensitive wildlife locations.
 

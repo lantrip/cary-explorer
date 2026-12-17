@@ -1,0 +1,19 @@
+{
+  "sourceId": "cary-landmarks",
+  "url": "https://services2.arcgis.com/l4TwMwwoiuEVRPw9/arcgis/rest/services/Landmarks/FeatureServer/0",
+  "licence": "Used with permission of the Town of Cary, confirmed by the lantrip team on 18 December 2026",
+  "licenceStatus": "open",
+  "attribution": "Town of Cary, Historic Preservation",
+  "retrievedAt": "2026-12-17T19:13:38.184Z",
+  "sourceModified": "2025-09-04T19:12:48.329Z",
+  "recordCount": 13,
+  "expectedCount": 13,
+  "fields": [
+    "OBJECTID",
+    "PropertyNa",
+    "FullAddres",
+    "BuiltDate",
+    "Designated",
+    "url"
+  ]
+}

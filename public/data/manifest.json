@@ -1,8 +1,8 @@
 {
- "version": "2747c61d22d49d5a",
- "generatedFrom": "2026-12-17T18:51:57.072Z",
+ "version": "5cbaf7978a3a9681",
+ "generatedFrom": "2026-12-17T19:13:38.184Z",
  "artifacts": {
-  "catalog": "catalog.1852ed708622.json",
+  "catalog": "catalog.ef3527b9d237.json",
   "relationships": "relationships.dda84234074c.json",
   "layers": {
    "greenways": "layers/greenways.2b0764aa38f1.geojson",
@@ -10,7 +10,7 @@
    "town-limits": "layers/town-limits.8e7e34aa592c.geojson",
    "water": "layers/water.acb6378cc0b1.geojson"
   },
-  "places": "places/f83d9ea373a8/",
+  "places": "places/2285ea30a49f/",
   "collections": "collections.29bdbc829600.json",
   "neighborhoods": "neighborhoods.4e44952ea2c7.json"
  },
@@ -29,6 +29,21 @@
    "ok": true,
    "cadence": "weekly",
    "cadenceDays": 7
+  },
+  {
+   "id": "cary-landmarks",
+   "title": "Town of Cary historic landmarks",
+   "attribution": "Town of Cary, Historic Preservation",
+   "recordCount": 9,
+   "retrievedAt": "2026-12-17T19:13:38.184Z",
+   "licence": "Used with permission of the Town of Cary, confirmed by the lantrip team on 18 December 2026",
+   "licenceStatus": "open",
+   "sourceModified": "2025-09-04T19:12:48.329Z",
+   "coverage": "Town of Cary",
+   "lastSuccess": "2026-12-17T19:13:38.184Z",
+   "ok": true,
+   "cadence": "monthly",
+   "cadenceDays": 31
   },
   {
    "id": "cary-park-features",

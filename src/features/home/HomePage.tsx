@@ -68,6 +68,11 @@ function Facts() {
   )
 }
 
+const HISTORY_LINKS = [
+  { label: 'Wake County Historical Society', href: 'https://wakehistory.com' },
+  { label: 'Cary historic preservation', href: 'https://www.carync.gov/services-publications/historic-preservation/historic-landmarks' },
+]
+
 function Themes() {
   const { places, status } = usePlaces()
   const showOnlyTheme = useAppStore((s) => s.showOnlyTheme)
@@ -111,6 +116,15 @@ function Themes() {
           )
         })}
       </ul>
+      <p className="mt-3 flex flex-wrap items-center gap-x-4 text-sm text-ink-soft">
+        <span>More local history:</span>
+        {HISTORY_LINKS.map((l) => (
+          <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center desk:min-h-0 ${TEXT_LINK}`}>
+            {l.label}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        ))}
+      </p>
     </Section>
   )
 }

@@ -436,6 +436,21 @@
     "note": "Used with the program's permission (held by the lantrip team). Plaque text, sketch, requestor and notes fields are deliberately not requested."
   },
   {
+    "id": "cary-landmarks",
+    "publisher": "Town of Cary, Historic Preservation",
+    "title": "Town of Cary historic landmarks",
+    "type": "arcgis",
+    "url": "https://services2.arcgis.com/l4TwMwwoiuEVRPw9/arcgis/rest/services/Landmarks/FeatureServer/0",
+    "licence": "Used with permission of the Town of Cary, confirmed by the lantrip team on 18 December 2026",
+    "licenceStatus": "open",
+    "attribution": "Town of Cary, Historic Preservation",
+    "cadence": "monthly",
+    "fields": ["OBJECTID", "PropertyNa", "FullAddres", "BuiltDate", "Designated", "url"],
+    "dir": "cary-landmarks",
+    "enabled": true,
+    "note": "Used with the Town's permission (held by the lantrip team). Picture, Notes and SSN fields are deliberately not requested."
+  },
+  {
     "id": "usgs-nhd-flowlines",
     "publisher": "US Geological Survey",
     "title": "USGS NHD flowlines",

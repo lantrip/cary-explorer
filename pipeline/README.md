@@ -98,6 +98,10 @@ Every feature in `layers/greenways.<h>.geojson` has `{ placeId, status, outsideC
 
 `nc-highway-markers` (NC DNCR Highway Historical Marker Program, Wake County only) feeds one `history` place per marker in the core or nearby area (id `nc-marker-<MarkerId>`, decision 52), used with the program's permission. Only `MarkerId`, `MarkerTitle` (shown in title case), `Location`, `YearCast` and the point are requested; the plaque text is never fetched. The description is our own sentence, and the card links to the program's search page. The layer has no `objectIdField`, so the fetcher uses the field typed OID.
 
+## Town of Cary historic landmarks
+
+`cary-landmarks` (Town of Cary Historic Preservation, 13 points) feeds one `history` place per landmark in the core or nearby area (id `cary-landmark-<name slug>`, decision 53), used with the Town's permission. Only `OBJECTID`, `PropertyNa` (tags stripped), `FullAddres`, `BuiltDate`, `Designated`, `url` and the point are requested; `Picture`, `Notes` and `SSN` never are. The description is our own sentence, and the card links to the Town's page for the landmark, or its historic preservation page when there is none. A landmark that already exists as a place from another source (within 50 m, and one name's significant words contain the other's) is not added twice.
+
 ## Size budgets
 
 `pipeline/budgets.json` holds gzipped byte limits (manifest, catalog, relationships, each layer, each place file, initial data, largest JS bundle). `npm run check:budgets` prints a table and fails when anything is over; CI runs it after the build. See `docs/performance.md`.
