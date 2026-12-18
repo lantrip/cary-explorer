@@ -47,6 +47,8 @@ Design and architecture decisions: [docs/decisions.md](docs/decisions.md)
 
 Per-town source coverage: [docs/source-matrix.md](docs/source-matrix.md)
 
+Sign-in for the planned API server and the app as its client (Keycloak): [docs/auth.md](docs/auth.md)
+
 ## Deployment
 
 The `lantrip/cary-explorer` fork deploys to https://cary.lant.rip behind Keycloak.

@@ -88,6 +88,10 @@ Client: `cary-explorer-oidc-proxy`; callback:
 existing Keycloak SSO session may sign the user back in; end that session in
 Keycloak when a full sign-out is needed.
 
+The same realm also has clients for the planned API server
+(`cary-explorer-api`) and the app as its client (`cary-explorer-frontend`). See
+[auth.md](auth.md).
+
 Client secrets exist as SOPS-encrypted Secrets in both `auth` and `cary-explorer`.
 The versioned reconciliation Job creates or updates only this client. Realm
 imports are create-time only: never delete an existing realm to apply changes.
