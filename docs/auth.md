@@ -143,6 +143,19 @@ Configure the server with environment variables, not constants:
 
 ## The React app
 
+Built in `src/features/auth/` (decision 55). It is off until the build sets these public values:
+
+| Variable | Use |
+|----------|-----|
+| `VITE_API_URL` | Turns sign-in on. `/` for the same address (local proxy), or `https://cary-api.lant.rip` in production. |
+| `VITE_SIGN_OUT_PATH` | Where Keycloak sends people after signing out. Default `/`; production should use `/oauth2/logout` to end the gateway session too. |
+
+To try it locally, start the server on port 8001 (see [server/README.md](../server/README.md)), then run the app on 5173, a port Keycloak allows:
+
+```sh
+VITE_API_URL=/ npm run dev -- --port 5173 --strictPort
+```
+
 Use [`oidc-client-ts`](https://github.com/authts/oidc-client-ts) with [`react-oidc-context`](https://github.com/authts/react-oidc-context). `keycloak-js` also works.
 
 ```ts

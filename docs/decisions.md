@@ -162,7 +162,7 @@ The seven test files (76 tests) pass on these versions.
 
 **Reference's position:** The brief recommends level 2 as the launch shape and defers a database until it is needed.
 
-**Consequence:** Keep provider-specific code small. Do not add deploy config, server setup or hosting choices in this repo. Hand the built `dist/` and data files to the deploy team.
+**Consequence:** Keep provider-specific code small. Do not add deploy config or hosting choices in this repo; the one server here is the community server in `server/` (decision 54). Hand the built `dist/` and data files to the deploy team.
 
 **Applies to:** `package.json` build script, `dist/`, #16, #3 (basemap only), #43 (closed: owned by another team).
 
@@ -560,6 +560,16 @@ Rows are rejected and reported by row, column and reason. The cell text is never
 **Consequence:** The repository now has two toolchains: Node for the app and Python for the server, each with its own CI job. The privacy statement (decision 22) must be updated before the server stores anything about people. Deployment stays with the lantrip team (#162).
 
 **Applies to:** `server/`, `scripts/server-check.sh`, `.github/workflows/ci.yml`, #49, #151, #152.
+
+## 55. Sign-in from the app
+
+**Context:** People who review submissions must be known to the server, and people who send them may have to be (#151). Keycloak already has a public client for the app ([auth.md](auth.md)).
+
+**Decision:** The app signs in with `oidc-client-ts` (authorization code with PKCE), loaded only when someone signs in, so the map stays as light as before. Sign-in is off unless the build sets `VITE_API_URL`, so nothing changes for visitors until the server is online. The sign-in is kept in session storage for one tab. The address from Keycloak is cleaned before anything else loads, so `code` and `state` never reach a shared link. Who is an admin comes from the server (`GET /api/me`), never from the app reading the token. The map works without an account.
+
+**Consequence:** A new tab starts signed out; pressing "Sign in" there usually returns at once, because Keycloak remembers the person. The privacy text has a second version that shows only when sign-in is on (updates decision 22).
+
+**Applies to:** `src/features/auth/`, `src/main.tsx`, `src/features/about/PrivacyNotice.tsx`, `vite.config.ts`, `Dockerfile`, #153.
 
 ## Spike outcomes
 

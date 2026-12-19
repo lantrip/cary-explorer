@@ -1,20 +1,25 @@
 // Privacy text for the Credits & privacy dialog. Hand-written on purpose: it must match what the app actually does.
 // Facts were checked by searching src/ for geolocation, localStorage, sessionStorage, cookie, analytics, sendBeacon, XMLHttpRequest, WebSocket, fetch( and navigator.
 // localStorage is used only by src/features/favorites/favoritesStore.ts (saved place ids).
+// sessionStorage is used only by src/features/auth (the sign-in, when sign-in is built in), and the privacy text then changes: see privacyText.ts.
 // If any of these change (analytics, saved settings, a new third-party request), update this text.
+import { authConfig } from '../auth/authConfig'
 import { visibleForms } from './forms'
+import { privacyCopy } from './privacyText'
 
 export function PrivacyNotice({ headingId }: { headingId: string }) {
+  const copy = privacyCopy(authConfig !== null)
   return (
     <section aria-labelledby={headingId} className="space-y-3">
       <h3 id={headingId} className="font-display text-lg font-semibold text-ink">
         Privacy
       </h3>
       <ul className="list-disc space-y-2 pl-5 text-[14px] leading-relaxed text-ink-soft">
-        <li>There are no accounts, no cookies and no analytics or advertising trackers.</li>
+        <li>{copy.first}</li>
+        {copy.account && <li>{copy.account}</li>}
         <li>
           If you save places, their IDs are stored in this browser only (local storage). They are never sent anywhere.
-          Clear them by unsaving or clearing site data. The app saves nothing else in your browser.
+          Clear them by unsaving or clearing site data. {copy.savesNothing}
         </li>
         <li>
           Location is optional and only requested when you press &quot;Near me&quot;. It is used in your browser to sort

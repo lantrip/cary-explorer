@@ -2,6 +2,9 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import { ACTION_BUTTON, FOCUS_RING, PANEL_META, SECTION_LABEL, TEXT_LINK } from '../../lib/styles'
 import { useAppStore } from '../../store/useAppStore'
+import { AccountControl } from '../auth/AccountControl'
+import { authConfig } from '../auth/authConfig'
+import { privacyCopy } from '../about/privacyText'
 import { FormLinks } from '../about/FormLinks'
 import { HOME_FORMS, showHelpArea } from '../about/forms'
 import { CollectionsEntry } from '../collections/CollectionsPanel'
@@ -189,7 +192,7 @@ const POINTS: { title: string; text: string }[] = [
   },
   {
     title: 'Nothing about you is tracked',
-    text: 'There are no accounts or ads. Places you save stay on your own device.',
+    text: privacyCopy(authConfig !== null).homePoint,
   },
 ]
 
@@ -228,12 +231,15 @@ export function HomePage() {
     <div className="fixed inset-0 z-40 overflow-y-auto overscroll-contain bg-ground">
       <main className="mx-auto w-full max-w-[1040px] px-5 pt-8 pb-[max(2.5rem,env(safe-area-inset-bottom))] desk:px-8 desk:pt-14 desk:pb-16">
         <header>
-          <p className="flex items-center gap-2 text-sm font-semibold text-forest">
-            <span aria-hidden="true" className="inline-flex size-7 items-center justify-center rounded-[8px] bg-forest">
-              <CategoryIcon category="park" size={16} color="#FFFFFF" strokeWidth={1.8} />
-            </span>
-            Cary Explorer
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <p className="flex items-center gap-2 text-sm font-semibold text-forest">
+              <span aria-hidden="true" className="inline-flex size-7 items-center justify-center rounded-[8px] bg-forest">
+                <CategoryIcon category="park" size={16} color="#FFFFFF" strokeWidth={1.8} />
+              </span>
+              Cary Explorer
+            </p>
+            <AccountControl />
+          </div>
           <h1
             ref={heading}
             tabIndex={-1}
