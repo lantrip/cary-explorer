@@ -17,6 +17,7 @@ export function PrivacyNotice({ headingId }: { headingId: string }) {
       <ul className="list-disc space-y-2 pl-5 text-[14px] leading-relaxed text-ink-soft">
         <li>{copy.first}</li>
         {copy.account && <li>{copy.account}</li>}
+        {copy.request && <li>{copy.request}</li>}
         <li>
           If you save places, their IDs are stored in this browser only (local storage). They are never sent anywhere.
           Clear them by unsaving or clearing site data. {copy.savesNothing}

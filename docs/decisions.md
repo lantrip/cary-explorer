@@ -254,7 +254,7 @@ Sources by field: Wake parks layer for `wake-park-*` places (flags, ADDRESS plus
 
 **Context:** The brief asks for attribution and reuse terms for every source, but says nothing about a privacy statement or about enforcing licences in the pipeline (#19). Both are project decisions.
 
-**Decision:** The credits dialog (`?about=1`) carries a privacy statement that describes only what the code does today: no accounts, cookies or analytics, and browser storage only for saved place ids (decision 26); device location only when the visitor presses "Near me", kept in memory in the browser and never sent, stored or put in the link (#42); the app's own data files plus basemap tiles (the tile host sees the visitor's IP), and what the page address holds. It must be re-checked whenever logging (#16), a production basemap (#3) lands, or when location is used for anything beyond sorting and distance. The pipeline refuses to publish a source without a licence: the registry only allows enabled sources with `licenceStatus: "open"`, and `validateRelease` fails on a missing or blank `license`. The credits list is generated from the manifest and catalog, never hand-typed.
+**Decision:** The credits dialog (`?about=1`) carries a privacy statement that describes only what the code does today: no accounts, cookies or analytics, and browser storage only for saved place ids (decision 26); device location only when the visitor presses "Near me", kept in memory in the browser and never sent, stored or put in the link (#42); the app's own data files plus basemap tiles (the tile host sees the visitor's IP), and what the page address holds. It must be re-checked whenever logging (#16), a production basemap (#3) lands, or when location is used for anything beyond sorting and distance. The pipeline refuses to publish a source without a licence: the registry only allows enabled sources with `licenceStatus: "open"`, and `validateRelease` fails on a missing or blank `license`. The credits list is generated from the manifest and catalog, never hand-typed. When sign-in is built in (decision 55), a second version of the text covers accounts, the sign-in kept in session storage, and requests sent to the server (decision 56); with it off, the text stays as described here.
 
 **Applies to:** `src/features/about/`, `pipeline/lib/snapshot-core.mjs`, `pipeline/lib/validate.mjs`, #19.
 
@@ -570,6 +570,16 @@ Rows are rejected and reported by row, column and reason. The cell text is never
 **Consequence:** A new tab starts signed out; pressing "Sign in" there usually returns at once, because Keycloak remembers the person. The privacy text has a second version that shows only when sign-in is on (updates decision 22).
 
 **Applies to:** `src/features/auth/`, `src/main.tsx`, `src/features/about/PrivacyNotice.tsx`, `vite.config.ts`, `Dockerfile`, #153.
+
+## 56. Request inclusion form
+
+**Context:** The lantrip team wants people and private businesses to be able to ask to be included before launch (18 December 2026, #155). The Google "Add a spot" form (decision 49) has the same purpose.
+
+**Decision:** A form in the app sends a place or a private business to the community server, where it waits as pending until an admin approves it. Nothing appears on the map before that. The form exists only when sign-in is built in, and it then replaces the "Add a spot" link; the other Google Forms stay until the team decides (#151). It asks for an address or a point on a small map, warns when a similar name is already on the map, and never blocks sending because of that. Whether people must sign in first is a build setting, on by default.
+
+**Consequence:** The form loads only when opened, so the map stays light. What someone typed is kept in session storage only while they go to sign in, and deleted when they return. Business categories are suggestions for the team until business layers exist (#143).
+
+**Applies to:** `src/features/request/`, `src/features/about/privacyText.ts`, `server/submissions/`, #147, #151, #155.
 
 ## Spike outcomes
 

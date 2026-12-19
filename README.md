@@ -24,10 +24,13 @@ src/
     search/            Search box and Fuse.js index
     places/            Place detail panel
     themes/            Theme catalogue
+    auth/              Sign-in (Keycloak, OIDC)
+    request/           Request inclusion form
   store/               Zustand stores
   types/               Shared types (Place, Source)
   lib/                 Shared helpers
 public/data/           Static GeoJSON served with the app
+server/                Community server (Django)
 pipeline/              Data pipeline (planned; see pipeline/README.md)
 docs/                  Technical notes (project brief is in an external doc)
 ```

@@ -11,8 +11,10 @@ import { usePlaces } from '../places/usePlaces'
 import { BASEMAP_CREDIT, buildCreditsRows, formatCreditDate, showEbirdSection, type CreditsRow } from './credits'
 import { CREDITS_BUTTON_ID } from './CreditsButton'
 import { FormLinks } from './FormLinks'
-import { visibleForms } from './forms'
+import { helpForms, visibleForms } from './forms'
 import { PrivacyNotice } from './PrivacyNotice'
+import { RequestButton } from '../request/RequestButton'
+import { requestEnabled } from '../request/requestStore'
 
 const focusRing = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link'
 const linkClass = `font-medium text-link underline underline-offset-2 hover:text-ink ${focusRing}`
@@ -201,12 +203,15 @@ function OpenDialog() {
             </section>
           )}
 
-          {visibleForms(['addSpot', 'sponsor']).length > 0 && (
+          {(requestEnabled || visibleForms(helpForms(['addSpot', 'sponsor'], requestEnabled)).length > 0) && (
             <section aria-labelledby="about-help" className="space-y-2">
               <h3 id="about-help" className={h3Class}>
                 Help build Cary Explorer
               </h3>
-              <FormLinks ids={['addSpot', 'sponsor']} />
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+                <RequestButton fromAbout />
+                <FormLinks ids={helpForms(['addSpot', 'sponsor'], requestEnabled)} />
+              </div>
             </section>
           )}
 

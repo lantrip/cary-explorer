@@ -149,6 +149,7 @@ Built in `src/features/auth/` (decision 55). It is off until the build sets thes
 |----------|-----|
 | `VITE_API_URL` | Turns sign-in on. `/` for the same address (local proxy), or `https://cary-api.lant.rip` in production. |
 | `VITE_SIGN_OUT_PATH` | Where Keycloak sends people after signing out. Default `/`; production should use `/oauth2/logout` to end the gateway session too. |
+| `VITE_SUBMIT_NEEDS_SIGN_IN` | Whether people must sign in to send a request. Default yes; `false` turns it off. Keep it the same as the server's `SUBMISSIONS_REQUIRE_SIGN_IN`. |
 
 To try it locally, start the server on port 8001 (see [server/README.md](../server/README.md)), then run the app on 5173, a port Keycloak allows:
 
@@ -314,5 +315,5 @@ To rotate the API secret:
 
 ## Before the server ships
 
-- Adding a server changes [decision 13](decisions.md#13-launch-shape-and-deployment) (no server runtime or accounts) and the "static, no backend, no accounts" ground rule in [next-features.md](next-features.md). Record a new decision for the server: language, hosting, what it stores.
-- Update the privacy statement ([decision 22](decisions.md#22-privacy-statement-and-licence-gate)) if the server stores anything about people.
+- The server is built but not online yet. Its language, database and open questions are in [decision 54](decisions.md#54-small-community-server-in-django); putting it online is SAMEERSMR/cary-explorer#162.
+- Check that the privacy text matches what the server stores ([decision 22](decisions.md#22-privacy-statement-and-licence-gate), decisions 55 and 56).

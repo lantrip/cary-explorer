@@ -6,7 +6,9 @@ import { AccountControl } from '../auth/AccountControl'
 import { authConfig } from '../auth/authConfig'
 import { privacyCopy } from '../about/privacyText'
 import { FormLinks } from '../about/FormLinks'
-import { HOME_FORMS, showHelpArea } from '../about/forms'
+import { HOME_FORMS, helpForms, helpIntro, showHelpArea, visibleForms } from '../about/forms'
+import { RequestButton } from '../request/RequestButton'
+import { requestEnabled } from '../request/requestStore'
 import { CollectionsEntry } from '../collections/CollectionsPanel'
 import { formatEventDate, formatEventTimes, useUpcomingEvents } from '../events/events'
 import { FeaturedBlock } from '../featured/FeaturedBlock'
@@ -286,12 +288,15 @@ export function HomePage() {
           </ul>
         </Section>
 
-        {showHelpArea() && (
+        {showHelpArea(undefined, requestEnabled) && (
           <Section id="home-help" title="Help build Cary Explorer">
             <p className="mb-2 max-w-2xl text-sm leading-relaxed text-ink-soft">
-              Know a place we are missing, or run one? Each link opens a short form run by the team. This app does not store what you send.
+              {helpIntro(requestEnabled, visibleForms(helpForms(HOME_FORMS, requestEnabled)).length > 0)}
             </p>
-            <FormLinks ids={HOME_FORMS} />
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <RequestButton />
+              <FormLinks ids={helpForms(HOME_FORMS, requestEnabled)} />
+            </div>
           </Section>
         )}
 
