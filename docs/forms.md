@@ -2,6 +2,8 @@
 
 The app shows four links to Google Forms run by the lantrip team. The app collects nothing itself: each link opens the form in a new tab (decision 49). A link stays hidden until its constant holds a valid form link, so the shipped app shows none of them.
 
+When the app is built with sign-in, the in-app Request inclusion form replaces the Add a spot link (decision 56).
+
 All four constants live in `src/features/about/forms.ts`. Anything that is not https on `docs.google.com/forms/` or `forms.gle` is ignored and the link stays hidden.
 
 ## Turn one on

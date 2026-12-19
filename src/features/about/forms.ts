@@ -64,7 +64,21 @@ export function visibleForms(ids: FormId[], forms: FormConfigs = FORMS): FormId[
 /** The forms the welcome page offers. Not the feature form: that one is per place. */
 export const HOME_FORMS: FormId[] = ['addSpot', 'review', 'sponsor']
 
-/** The welcome page shows its "Help build Cary Explorer" area only when at least one form has a link. */
-export function showHelpArea(forms: FormConfigs = FORMS): boolean {
-  return visibleForms(HOME_FORMS, forms).length > 0
+/** The in-app request form does the job of "Add a spot", so that link goes while the form exists. */
+export function helpForms(ids: FormId[], requestOn: boolean): FormId[] {
+  return requestOn ? ids.filter((id) => id !== 'addSpot') : ids
+}
+
+/** The welcome page shows its "Help build Cary Explorer" area when the request form exists or at least one form has a link. */
+export function showHelpArea(forms: FormConfigs = FORMS, requestOn = false): boolean {
+  return requestOn || visibleForms(HOME_FORMS, forms).length > 0
+}
+
+const GOOGLE_NOTE = 'Each link opens a short form run by the team. This app does not store what you send.'
+
+/** The sentence under "Help build Cary Explorer". With the request form, "does not store" is only true for the Google links. */
+export function helpIntro(requestOn: boolean, googleLinksShown: boolean): string {
+  if (!requestOn) return `Know a place we are missing, or run one? ${GOOGLE_NOTE}`
+  const own = 'Know a place or a local business we are missing? Send it to the team. They review every request before anything appears on the map.'
+  return googleLinksShown ? `${own} ${GOOGLE_NOTE}` : own
 }

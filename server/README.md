@@ -15,8 +15,10 @@ uv sync
 
 ```bash
 cp .env.example .env && set -a && . ./.env && set +a
-uv run python manage.py runserver
+uv run python manage.py runserver 8001
 ```
+
+The app's dev server forwards `/api` to port 8001.
 
 See Endpoints below.
 In production run `gunicorn config.wsgi`.
