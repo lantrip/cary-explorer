@@ -4,6 +4,8 @@ import { useEffect, useRef } from 'react'
 import { useAppStore } from '../../store/useAppStore'
 import { publicUrl } from '../../lib/guards'
 import { ReleaseLine } from '../places/ReleaseLine'
+import { AccountControl, AuthMessage } from '../auth/AccountControl'
+import { authConfig } from '../auth/authConfig'
 import { useRelease } from '../places/release'
 import { usePlaces } from '../places/usePlaces'
 import { BASEMAP_CREDIT, buildCreditsRows, formatCreditDate, showEbirdSection, type CreditsRow } from './credits'
@@ -122,6 +124,15 @@ function OpenDialog() {
         </div>
 
         <div className="space-y-7 overflow-y-auto px-5 py-5">
+          {authConfig && (
+            <section aria-labelledby="about-account" className="space-y-2">
+              <h3 id="about-account" className={h3Class}>
+                Account
+              </h3>
+              <AccountControl />
+            </section>
+          )}
+
           <section aria-labelledby="about-sources" className="space-y-3">
             <h3 id="about-sources" className={h3Class}>
               Data sources
@@ -201,6 +212,7 @@ function OpenDialog() {
 
           <PrivacyNotice headingId="about-privacy" />
         </div>
+        <AuthMessage inDialog />
       </div>
     </dialog>
   )

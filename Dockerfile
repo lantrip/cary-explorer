@@ -5,6 +5,10 @@ RUN npm ci
 COPY index.html tsconfig*.json vite.config.ts ./
 COPY src ./src
 COPY public ./public
+# Public settings, not secrets. Empty keeps sign-in off.
+ARG VITE_API_URL=
+ARG VITE_SIGN_OUT_PATH=
+ENV VITE_API_URL=$VITE_API_URL VITE_SIGN_OUT_PATH=$VITE_SIGN_OUT_PATH
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:stable-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03 AS runtime

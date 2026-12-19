@@ -3,12 +3,14 @@ import { MapView } from '../features/map/MapView'
 import { useUrlSync } from './useUrlSync'
 import { PlacePanel } from '../features/places/PlacePanel'
 import { AboutDialog } from '../features/about/AboutDialog'
+import { AuthMessage } from '../features/auth/AccountControl'
 import { HomePage } from '../features/home/HomePage'
 import { useAppStore } from '../store/useAppStore'
 
 export default function App() {
   useUrlSync()
   const homeOpen = useAppStore((s) => s.homeOpen)
+  const aboutOpen = useAppStore((s) => s.aboutOpen)
   return (
     <>
       {/* While home is open the map keeps loading but is inert: no focus, no clicks, and out of the accessibility tree. */}
@@ -18,6 +20,7 @@ export default function App() {
       </main>
       {homeOpen && <HomePage />}
       <AboutDialog />
+      {!aboutOpen && <AuthMessage />}
     </>
   )
 }
