@@ -2,7 +2,9 @@
 
 [![CI](https://github.com/SAMEERSMR/cary-explorer/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/SAMEERSMR/cary-explorer/actions/workflows/ci.yml)
 
-A public, mobile-friendly map "field guide" for Cary and Wake County, NC, covering parks, trails, birds, water and history. The data is static GeoJSON produced by an offline pipeline; there is no backend or database.
+A public, mobile-friendly map "field guide" for Cary and Wake County, NC, covering parks, trails, birds, water and history. The map is static GeoJSON produced by an offline pipeline and needs no server. A small community server is being added in `server/`.
+
+The API server lives in [server/](server/README.md).
 
 ## Stack
 

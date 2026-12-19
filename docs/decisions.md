@@ -158,7 +158,7 @@ The seven test files (76 tests) pass on these versions.
 
 **Context:** The brief describes three architecture levels: a static viewer, a static viewer plus a small cached service, and a database-backed app.
 
-**Decision:** Build for level 2: a static site plus versioned data files. Add a small cached service only for keyed or on-demand data (eBird, geocoder; see #16). No database, accounts or server runtime for now. Hosting and deployment, including the existing dev server, belong to another team. This repo produces the static build (`npm run build` → `dist/`) and the data artifacts.
+**Decision:** Build for level 2: a static site plus versioned data files. Add a small cached service only for keyed or on-demand data (eBird, geocoder; see #16). No database, accounts or server runtime for now. Hosting and deployment, including the existing dev server, belong to another team. This repo produces the static build (`npm run build` → `dist/`) and the data artifacts. Updated by decision 54: a small community server is being added in `server/`.
 
 **Reference's position:** The brief recommends level 2 as the launch shape and defers a database until it is needed.
 
@@ -548,6 +548,18 @@ Rows are rejected and reported by row, column and reason. The cell text is never
 **Consequence:** The snapshot is committed under `pipeline/sources/cary-landmarks/` and refreshed monthly. Four landmarks (Cary Arts Center, Hillcrest Cemetery, Page-Walker Hotel, White Plains Cemetery) already exist as park or arts places and are skipped; their ids stay reserved in `pipeline/ids.json`. Dropping the permission means setting the source back to `unclear` and `enabled: false`.
 
 **Applies to:** `pipeline/sources.config.json`, `pipeline/lib/landmarks.mjs`, `pipeline/scripts/build-catalog.mjs`, `src/features/home/HomePage.tsx`, `docs/sources.md`.
+
+## 54. Small community server in Django
+
+**Context:** The lantrip team asked for a small server so visitors can send in places, businesses and events, and the team can approve them (18 December 2026). Sign-in is prepared in Keycloak ([auth.md](auth.md)), which leaves the server language open.
+
+**Decision:** Build the server in Python with Django and Django REST Framework, in `server/` in this repository. Django brings database migrations, form checks and an admin toolkit, which are most of what an approval flow needs. The database is PostgreSQL; SQLite is used only for local development. The server has no login of its own: it checks the Keycloak access token on every request and takes the `admin` role from it. The map stays a static site and must keep working when the server is down. This changes decision 13 (no database, accounts or server runtime).
+
+**Still open with the lantrip team (#151):** who hosts and backs up the database, whether people must sign in to submit, how long contact details are kept, and whether these forms replace the Google Forms (decision 49).
+
+**Consequence:** The repository now has two toolchains: Node for the app and Python for the server, each with its own CI job. The privacy statement (decision 22) must be updated before the server stores anything about people. Deployment stays with the lantrip team (#162).
+
+**Applies to:** `server/`, `scripts/server-check.sh`, `.github/workflows/ci.yml`, #49, #151, #152.
 
 ## Spike outcomes
 
